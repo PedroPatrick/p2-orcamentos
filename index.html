@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orçamentos elétricos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3b63">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Orçamentos">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#eceff3;--panel:#fff;--ink:#16202b;--muted:#586473;--line:#d3d9e0;--brand:#1d3b63;--accent:#f4b400;--accent-ink:#1a1500;--note:#fff3cc;--note-ink:#5a4300;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--panel:#1a212a;--ink:#e8ecf1;--muted:#9aa6b3;--line:#2c3641;--brand:#0f2a4d;--note:#3a2f0b;--note-ink:#f1d98a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--panel:#1a212a;--ink:#e8ecf1;--muted:#9aa6b3;--line:#2c3641;--brand:#0f2a4d;--note:#3a2f0b;--note-ink:#f1d98a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{border-left:6px solid var(--accent);padding:2px 0 2px 12px;margin-bottom:12px}
+h1{font:700 30px/1.1 'Barlow Condensed',system-ui,sans-serif;margin:0}
+h2{font:600 22px/1.2 'Barlow Condensed',system-ui,sans-serif;margin:0 0 6px}
+.muted,.sub{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 12px;white-space:nowrap;flex:1 0 auto;font:600 17px 'Barlow Condensed',system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+input[type=text]+input[type=text]{margin-top:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row.on .nm{font-weight:600}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px}
+.step button[data-d="1"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+input.q{width:62px;padding:6px 2px;text-align:center;font:700 26px 'Barlow Condensed',system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.mat,.prow{padding:10px 0;border-top:1px solid var(--line)}
+.mat:first-child,.prow:first-child{border-top:0}
+.mrow{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.mrow2{display:flex;align-items:center;gap:8px;margin-top:8px}.mrow2 .mamt{flex:1}
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.msec{margin-top:18px}
+.msec .mh{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#444;padding-bottom:4px;border-bottom:2px solid #333}
+.doc .mt2{margin:2px 0}.doc .mt2 td{border:0;border-bottom:1px dotted #aaa;padding:5px 2px}
+.doc .mt2 tr.mtot td{border-bottom:0;border-top:1px solid #333;font-weight:700;padding-top:7px}
+.mrow input[type=text]{margin:0}
+.chk{font-size:14px;display:flex;gap:4px;align-items:center;white-space:nowrap}
+.prow{display:grid;grid-template-columns:1fr 110px auto;gap:8px;align-items:center}
+.prow input[type=text]{margin:0}
+.x{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);font-size:20px}
+.btn{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;margin-top:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-size:18px;padding:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.note{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:15px}
+.note .link{color:var(--note-ink);margin:0 0 0 4px;padding:0;font-weight:600}
+.sum{background:var(--brand);color:#fff;border-radius:10px;padding:16px;margin:14px 0}
+.sum .l{display:flex;justify-content:space-between;font-size:15px;opacity:.9;padding:2px 0}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:8px}
+.sum .t b{font:700 46px/1 'Barlow Condensed',system-ui,sans-serif;color:var(--accent)}
+.sum .own{font-size:13px;opacity:.75;margin-bottom:6px}
+.doc{background:#fff;color:#111;border-radius:8px;padding:14px;margin:14px 0;font-size:13px;overflow-x:auto}
+.doc table{width:100%;border-collapse:collapse;margin:8px 0}
+.doc td,.doc th{border:1px solid #333;padding:6px 7px;text-align:left;vertical-align:top}
+.doc th{background:#eee;text-align:center}
+.doc .c{text-align:center}.doc .r{text-align:right;white-space:nowrap}
+.doc .g3 td,.doc .tt td{text-align:center}.doc .tt td{font-weight:600}
+.hd{display:flex;gap:12px;align-items:center;border:1px solid #333;padding:10px}
+.hd img{width:104px;height:auto;flex:none}
+.hdt{flex:1;text-align:center;font-size:12px;line-height:1.4}
+.hdt b{display:block;font:700 19px/1.2 'Barlow Condensed',system-ui,sans-serif;margin-bottom:4px}
+.ob{border:1px solid #333;margin-top:8px}.ob b{display:block;text-align:center;background:#eee;padding:5px;border-bottom:1px solid #333}.ob div{padding:8px;font-size:12.5px}
+textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;line-height:1.4}
+body{-webkit-tap-highlight-color:transparent}
+.stats{display:grid;gap:8px;margin:12px 0}
+.stat{display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:12px 14px;gap:8px}
+.stat span{font-weight:600}.stat small{display:block;opacity:.85;font-weight:400}
+.stat b{font:700 28px 'Barlow Condensed',system-ui,sans-serif}
+.stat.blue{background:#1f5fbf;color:#fff}.stat.yel{background:#f4b400;color:#1a1500}.stat.red{background:#c62828;color:#fff}
+.ap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.aph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);font-size:14px}
+.aph b{font:700 26px 'Barlow Condensed',system-ui,sans-serif;color:var(--ink)}
+.apn{font-weight:600;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{flex:1 1 auto;padding:10px 8px;border-radius:8px;border:2px solid;background:transparent;color:var(--ink);font-weight:600;font-size:14px}
+.chip.blue{border-color:#2563eb}.chip.blue.on{background:#1f5fbf;border-color:#1f5fbf;color:#fff}
+.chip.yel{border-color:#f4b400}.chip.yel.on{background:#f4b400;color:#1a1500}
+.chip.red{border-color:#e04848}.chip.red.on{background:#c62828;border-color:#c62828;color:#fff}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;margin-top:8px;padding:4px 0;font-size:14px}
+input[type=date],input[type=time]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.tgl{display:flex;gap:8px;margin-top:4px}
+.tgl button{flex:1;padding:12px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.tgl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ag{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.ag.today{border-left:6px solid var(--accent)}
+.ag.off{opacity:.75}.ag.off .agn{text-decoration:line-through}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.badge.o{background:#1f5fbf;color:#fff}.badge.s{background:#f4b400;color:#1a1500}
+.agbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.agbtn .btn{margin:0;flex:1 1 140px;text-align:center;text-decoration:none;font-size:15px;padding:10px;width:auto}
+h3.sec{font:600 19px 'Barlow Condensed',system-ui,sans-serif;margin:18px 0 2px;color:var(--muted)}
+.logo-box{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo-box img{width:96px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+[hidden]{display:none!important}
+@media print{header,.tabs,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Orçamentos elétricos</h1><div class="muted" id="coName">Mão de obra e materiais</div></header>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="orc">Orçamento</button>
+<button role="tab" aria-selected="false" data-tab="extra">Outro serviço</button>
+<button role="tab" aria-selected="false" data-tab="prev">Prévia</button>
+<button role="tab" aria-selected="false" data-tab="aprov">Aprovados</button>
+<button role="tab" aria-selected="false" data-tab="agenda">Agenda</button>
+<button role="tab" aria-selected="false" data-tab="pre">Preços</button>
+<button role="tab" aria-selected="false" data-tab="bk">Backup</button>
+</div>
+<div class="note" id="upd" hidden>Nova versão do aplicativo disponível.<button class="link" type="button" id="updGo">Atualizar agora</button></div>
+
+<section id="tab-orc">
+<div id="form">
+<div class="note" id="banner" hidden>Seus preços ainda estão zerados. Abra a aba Preços e informe o valor de cada serviço e do quilômetro.</div>
+<div class="note" id="bkRemind" hidden><span id="bkRemindTxt"></span><button class="link" type="button" id="bkGo">Fazer backup agora</button></div>
+<div class="card">
+<h2>Cliente</h2>
+<input type="text" id="cname" list="clist" placeholder="Nome" aria-label="Nome do cliente" autocomplete="off"><datalist id="clist"></datalist>
+<input type="text" id="cphone" placeholder="Telefone" aria-label="Telefone" inputmode="tel" autocomplete="off">
+<input type="text" id="caddr" placeholder="Endereço" aria-label="Endereço" autocomplete="off">
+<input type="text" id="cbairro" list="bairros" placeholder="Bairro (digite para buscar)" aria-label="Bairro" autocomplete="off"><datalist id="bairros"></datalist>
+<input type="text" id="cdoc" placeholder="CPF/CNPJ (opcional)" aria-label="CPF ou CNPJ do cliente" autocomplete="off">
+</div>
+<div class="card"><h2>Serviços</h2><div id="svcList"></div></div>
+<div class="card"><h2>Materiais</h2><div id="matList"></div>
+<datalist id="matcat"></datalist>
+<button class="btn" type="button" id="addMat">Adicionar material</button></div>
+<div class="card"><h2>Combustível (km percorrido)</h2>
+<label class="f" for="km">Distância até o cliente (km)</label><input type="text" id="km" inputmode="decimal" placeholder="0">
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="round" checked> Contar ida e volta</label>
+<div class="sub" id="kmInfo"></div>
+<div class="sub">O valor do combustível entra no total e não aparece para o cliente.</div>
+</div>
+<div class="card"><h2>Fechamento</h2>
+<label class="f" for="qno">Nº do orçamento</label><input type="text" id="qno" inputmode="numeric">
+<div class="two"><div><label class="f" for="disc">Desconto (R$)</label><input type="text" id="disc" inputmode="decimal" placeholder="0"></div>
+<div><label class="f" for="acr">Acréscimo (R$)</label><input type="text" id="acr" inputmode="decimal" placeholder="0"></div></div></div>
+<div class="sum" id="sum"></div>
+<div class="note" id="msg" hidden></div>
+<button class="btn primary" type="button" id="gen">Ver prévia do orçamento</button>
+<button class="btn" type="button" id="genpdf">Gerar PDF</button>
+</div>
+</section>
+
+<section id="tab-extra" hidden>
+<div class="card"><h2>Outro serviço</h2><div class="sub">Para um serviço que não está na lista. Vale para este orçamento.</div>
+<label class="f" for="x_name">Tipo de serviço</label><input type="text" id="x_name" placeholder="Ex.: Instalação de chuveiro" autocomplete="off">
+<div class="two"><div><label class="f" for="x_price">Valor (R$)</label><input type="text" id="x_price" inputmode="decimal" placeholder="0,00"></div>
+<div><label class="f" for="x_qty">Quantidade</label><input type="text" id="x_qty" inputmode="decimal" value="1"></div></div>
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="x_save"> Salvar também na lista de serviços</label>
+<button class="btn primary" type="button" id="x_add">Adicionar ao orçamento</button><div class="sub" id="x_msg" aria-live="polite"></div></div>
+<div class="card"><h2>Adicionados neste orçamento</h2><div id="extraList"></div></div>
+</section>
+
+<section id="tab-prev" hidden>
+<div id="client">
+<div class="doc" id="sheet"></div>
+<div id="prevAct">
+<div class="card" id="pdfWrap"><button class="btn primary" type="button" id="pdf">Salvar ou enviar PDF</button><div class="sub" id="pdfmsg" aria-live="polite"></div></div>
+<div class="card" id="waWrap"><h2>Texto para WhatsApp</h2><textarea id="wa" readonly aria-label="Texto do orçamento"></textarea>
+<button class="btn primary" type="button" id="copy">Copiar texto</button><div class="sub" id="copied" aria-live="polite"></div></div>
+<div class="actions"><button class="btn primary" type="button" id="approve">Cliente aprovou este orçamento</button><div class="sub" id="apMsg" aria-live="polite"></div><button class="btn" type="button" id="back">Voltar e editar</button><button class="btn" type="button" id="newq">Novo orçamento (próximo nº)</button></div>
+</div>
+</div>
+</section>
+
+<section id="tab-aprov" hidden>
+<div class="stats" id="apSum"></div>
+<div id="apList"></div>
+<div class="sub">Os orçamentos aprovados ficam salvos neste aparelho e neste navegador.</div>
+</section>
+
+<section id="tab-agenda" hidden>
+<div class="card"><h2>Novo agendamento</h2>
+<input type="text" id="ag_name" list="clist" placeholder="Nome do cliente" aria-label="Nome do cliente" autocomplete="off">
+<input type="text" id="ag_phone" inputmode="tel" placeholder="Contato (telefone)" aria-label="Telefone do cliente" autocomplete="off">
+<input type="text" id="ag_addr" placeholder="Endereço" aria-label="Endereço" autocomplete="off">
+<input type="text" id="ag_bairro" list="bairros" placeholder="Bairro (digite para buscar)" aria-label="Bairro" autocomplete="off">
+<label class="f">Tipo</label>
+<div class="tgl"><button type="button" id="ag_t_o" aria-pressed="true">Orçamento</button><button type="button" id="ag_t_s" aria-pressed="false">Serviço</button></div>
+<div class="two"><div><label class="f" for="ag_date">Data</label><input type="date" id="ag_date"></div>
+<div><label class="f" for="ag_time">Hora</label><input type="time" id="ag_time"></div></div>
+<label class="f" for="ag_note">Observação (opcional)</label><input type="text" id="ag_note" autocomplete="off">
+<button class="btn primary" type="button" id="ag_add">Agendar</button><div class="sub" id="agMsg" aria-live="polite"></div></div>
+<div class="note" id="agNote" hidden></div>
+<div id="agList"></div>
+<div class="sub">Os agendamentos ficam salvos neste aparelho e neste navegador.</div>
+</section>
+
+<section id="tab-pre" hidden>
+<div class="card"><h2>Sua empresa</h2>
+<label class="f" for="logoIn">Logo do orçamento</label>
+<div class="logo-box"><img id="logoPrev" alt="Logo atual" hidden><span class="sub" id="logoNone">Nenhum logo carregado. Escolha a imagem do logo abaixo.</span></div>
+<input type="file" id="logoIn" accept="image/*" aria-label="Escolher imagem do logo">
+<button class="link" type="button" id="logoRm" hidden>Remover logo</button>
+<div class="sub" id="logoMsg" aria-live="polite"></div>
+<label class="f" for="company">Nome no cabeçalho do orçamento</label><input type="text" id="company" placeholder="Nome da empresa ou o seu">
+<label class="f" for="e_doc">CPF/CNPJ</label><input type="text" id="e_doc" data-cfg="doc">
+<label class="f" for="e_addr">Endereço</label><input type="text" id="e_addr" data-cfg="addr">
+<label class="f" for="e_phone">Telefone</label><input type="text" id="e_phone" data-cfg="phone" inputmode="tel">
+<label class="f" for="e_wa">WhatsApp para os avisos da agenda (com DDD)</label><input type="text" id="e_wa" data-cfg="waself" inputmode="tel" placeholder="Vazio = usa o telefone acima">
+<label class="f" for="e_email">E-mail</label><input type="text" id="e_email" data-cfg="email" inputmode="email">
+<label class="f" for="e_insta">Instagram</label><input type="text" id="e_insta" data-cfg="insta">
+<label class="f" for="e_val">Validade do orçamento (dias)</label><input type="text" id="e_val" data-cfg="validity" inputmode="numeric">
+<label class="f" for="kmRate">Valor por quilômetro (R$)</label><input type="text" id="kmRate" inputmode="decimal" placeholder="0,00">
+<div class="sub">Esse valor é usado só nas contas. O cliente nunca vê.</div>
+<label class="f" for="obs">Observação no orçamento</label><textarea id="obs" style="min-height:90px"></textarea></div>
+<div class="card"><h2>Serviços e mão de obra</h2><div id="preSvc"></div><button class="btn" type="button" id="addSvc">Adicionar serviço</button></div>
+<div class="card"><h2>Materiais cadastrados</h2><div class="sub">Informe se o preço é por unidade ou por metro. Ao digitar o nome no orçamento, o preço e a unidade já vêm preenchidos.</div><div id="preMat"></div><button class="btn" type="button" id="addPreMat">Adicionar material</button></div>
+<div class="card"><h2>Clientes salvos</h2><div class="sub">Guardados ao ver a prévia do orçamento. Ao digitar o nome no orçamento, os dados do cliente são preenchidos.</div><div id="preCl"></div></div>
+
+<div class="sub">Os preços ficam salvos neste aparelho e neste navegador.</div>
+</section>
+
+<section id="tab-bk" hidden>
+<div class="card" id="bkCard"><h2>Importar e exportar</h2>
+<div class="sub">Salva num arquivo os preços, os dados da empresa, o logo, os clientes, os aprovados e a agenda. Guarde o arquivo fora do telefone (e-mail, Drive, iCloud ou WhatsApp). Para passar os dados do computador para o telefone, ou de um telefone para outro, exporte num e importe no outro.</div>
+<div class="sub" id="bkLast" style="margin-top:6px"></div>
+<button class="btn primary" type="button" id="bkExp">Exportar backup</button>
+<button class="btn" type="button" id="bkImp">Importar backup</button><input type="file" id="bkIn" accept=".json,application/json" hidden>
+<div id="bkConfirm" hidden><div class="note" id="bkInfo"></div><button class="btn primary" type="button" id="bkOk">Confirmar importação</button><button class="btn" type="button" id="bkNo">Cancelar</button></div>
+<div class="sub" id="bkMsg" aria-live="polite"></div></div>
+<div class="card"><h2>Aplicativo</h2>
+<div class="sub" id="appInfo"></div>
+<div class="note" id="instHint" hidden>Para usar sem internet no iPhone: abra este endereço no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois abra sempre pelo ícone.</div>
+<button class="btn" type="button" id="updCheck">Procurar atualização</button><div class="sub" id="updMsg" aria-live="polite"></div></div>
+</section>
+</div>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var money=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+// Aceita "1.500" (milhar), "1.500,50", "12,5" e "12.5"
+var num=function(v){v=String(v==null?'':v).trim().replace(/\s/g,'');if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');var n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+var dec=function(n){return n?String(n).replace('.',','):''};
+
+var PROMO=/lâmpada|luminária|tomada/i;
+var OLDOBS='O valor poderá sofrer ajuste caso haja dificuldade não identificada no ato da visita ou acréscimo de serviço durante a execução.';
+var OBS=OLDOBS+' Todos os trabalhos são realizados seguindo rigorosamente as normas elétricas vigentes, mantendo sempre o padrão exigido para garantir segurança e qualidade.';
+var DEFS={company:'P2 Elétrica | Técnico Eletricista',doc:'',addr:'Avenida F, 601, Jd. Primavera',phone:'(38) 9 8808-8316',email:'',insta:'@p2_eletrica',validity:10,nextNo:8,logo:'',logoR:1};
+function seed(){return{v:3,obs:OBS,company:'',kmRate:1,materials:[],services:[['Troca de lâmpada',18],['Instalação de lâmpada',28],['Instalação de tomada simples',41],['Instalação de tomada dupla',48],['Instalação de tomada tripla',54],['Troca de disjuntor monopolar',90],['Troca de disjuntor bipolar',120],['Troca de disjuntor tripolar',160],['Montagem de infraestrutura',18,'metro'],['Sensor de presença',45],['Corte no gesso para instalar lâmpada',0],['Corte em parede de alvenaria',0]].map(function(a){return{id:uid(),name:a[0],price:a[1],unit:a[2]||'',promo:PROMO.test(a[0])}})}}
+function load(){try{var c=JSON.parse(localStorage.getItem('orc_cfg2'));if(c&&Array.isArray(c.services)&&Array.isArray(c.materials)){if(!c.v){c.v=2;if(!c.kmRate)c.kmRate=1}if(c.v<3){c.v=3;c.services.forEach(function(s){s.promo=PROMO.test(s.name)})}if(typeof c.obs!=='string')c.obs=OBS;return c}}catch(e){}return seed()}
+function save(){try{localStorage.setItem('orc_cfg2',JSON.stringify(cfg));return true}catch(e){return false}}
+function fill(c){Object.keys(DEFS).forEach(function(k){if(c[k]===undefined||c[k]===null||(k==='company'&&!c.company))c[k]=DEFS[k]});if((c.v||0)<4){if(c.obs===OLDOBS)c.obs=OBS;c.v=4}if(c.v<5){[['Lançamento de circuito para tomada',70,5],['Lançamento de circuito do ar-condicionado',90,10]].forEach(function(a){if(!c.services.some(function(x){return x.name===a[0]}))c.services.push({id:uid(),name:a[0],price:a[1],unit:'',promo:false,inc:a[2]})});c.v=5}if(c.v<6){[['Cabo flex 2,5mm²',4.2,'m'],['Cabo flex 10mm²',12.5,'m']].forEach(function(a){if(!c.materials.some(function(x){return x.name===a[0]}))c.materials.push({id:uid(),name:a[0],price:a[1],unit:a[2]})});c.v=6}return c}
+var cfg=fill(load());
+var BAIRROS='Acácias|Alcides Rabelo|Alice Maia|Alterosas|Alto da Boa Vista|Alto Floresta|Alto São João|Amazonas|Antônio Pimenta|Área Rural de Montes Claros|Augusta Mota|Barcelona Park|Bela Paisagem|Bela Vista|Belvedere|Camilo Prates|Cândida Câmara|Canelas|Carmelo|Centro|Chácara Ceres|Chácara Recanto dos Araçás|Chácaras Paineiras|Chácaras Paraíso|Cidade Industrial|Cidade Nova|Cidade Santa Maria|Cintra|Clarindo Lopes|Colorado|Condomínio Pai João|Conjunto Chiquinho Guimarães|Conjunto Ciro dos Anjos|Conjunto Clarice Alves Vieira|Conjunto Cristo Rei|Conjunto Havaí|Conjunto Joaquim Costa|Conjunto Olga Benário|Conjunto Residencial JK|Delfino Magalhães|Distrito Industrial|Dona Gregória|Dos Mangues|Duque de Caxias|Edgar Pereira|Eldorado|Esplanada|Francisco Peres I|Funcionários|Guarujá|Ibituruna|Inconfidentes|Independência|Interlagos|Ipiranga|Jaraguá|Jardim Alegre|Jardim Alvorada|Jardim Brasil|Jardim Itália|Jardim Liberdade|Jardim Olímpico|Jardim Palmeiras|Jardim Panorama|Jardim Parque Morada do Sol|Jardim Planalto|Jardim Primavera|Jardim São Geraldo|Jardim São Luiz|João Alves|João Botelho|João Gordo|José Carlos Vale de Lima|José Correia Machado|Juscelino Kubitschek|Loteamento Jardim Niemeyer|Loteamento Novo Jaraguá|Loteamento Recanto das Águas|Loteamento Reserva Real|Lourdes|Major Prates|Maracanã|Melo|Monte Alegre|Monte Carmelo|Morada da Serra|Morada do Parque|Morada do Sol|Morada do Sol II|Morrinhos|Nossa Senhora Aparecida|Nossa Senhora das Graças|Nossa Senhora de Fátima|Nova América|Nova Morada|Nova Suíça|Novo Delfino|Panorama II|Parque Pampulha|Planalto|Raul Lourenço|Regina Peres|Renascença|Residencial Minas Gerais|Residencial Monte Sião|Residencial Sul Ipês|Residencial Vitória|Roxo Verde|Sagrada Família|Santa Cecília|Santa Eugênia|Santa Laura|Santa Lúcia|Santa Rafaela|Santa Rita I|Santa Rita II|Santo Amaro|Santo Antônio|Santo Expedito|Santo Inácio|Santo Inácio II|Santos Dumont|Santos Reis|São Bento|São Geraldo|São Geraldo II|São José|São Judas Tadeu|São Lucas|São Mateus|Sapucaia|Tancredo Neves|Todos os Santos|Universitário|Vargem Grande II|Veneza Parque|Vera Cruz|Vila Anália|Vila Antônio Narciso|Vila Atlântida|Vila Áurea|Vila Brasília|Vila Campos|Vila Castelo Branco|Vila Exposição|Vila Fenix|Vila Greice|Vila Guilhermina|Vila Ipiranga|Vila Itatiaia|Vila Luiza|Vila Maria Cândida|Vila Mauricéia|Vila Oliveira|Vila Real|Vila Regina|Vila Santa Cruz|Vila Santa Mônica|Vila Senhor do Bonfim|Vila Sion|Vila Sumaré|Vila Telma|Vila Tiradentes|Vila Toncheff|Vila Tupã|Village do Lago I|Village do Lago II'.split('|');
+var b={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',acr:'',name:'',phone:'',addr:'',bairro:'',doc:'',no:''};
+
+function fm(x){return String(x).replace('.',',')}
+function exRate(s){return s.xr>0?s.xr:s.price/s.inc}
+function circInfo(s){var m=b.m[s.id]>0?b.m[s.id]:s.inc,ex=Math.max(0,m-s.inc);return ex>0?fm(m)+' m: '+fm(ex)+' m a mais × '+money(exRate(s))+' = '+money(ex*exRate(s))+' → '+money(s.price+ex*exRate(s))+' por circuito':'Até '+fm(s.inc)+' m, sem acréscimo (metro extra: '+money(exRate(s))+')'}
+function mrow(s,q){if(!(s.inc>0)||!q)return'';return'<div class="mt" style="grid-column:1/-1"><label class="f" for="m_'+s.id+'" style="margin:0 0 4px">Metragem do circuito (m)</label><input type="text" id="m_'+s.id+'" data-mi="'+s.id+'" inputmode="decimal" placeholder="'+fm(s.inc)+'" value="'+(b.m[s.id]?fm(b.m[s.id]):'')+'"><div class="sub minfo">'+circInfo(s)+'</div></div>'}
+function renderSvc(){
+ $('#svcList').innerHTML=cfg.services.length?cfg.services.map(function(s){var q=b.qty[s.id]||0;
+  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' por '+esc(s.unit):' cada')+(s.promo?' · 10% de desconto acima de 5':'')+(s.inc?' · até '+fm(s.inc)+' m':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Adicione na aba Preços.</p>';
+}
+function matAmt(m){var q=num(m.qty),p=num(m.price);return q&&p?fm(q)+' '+(m.unit==='m'?'m':'un')+' × '+money(p)+' = '+money(q*p):''}
+function matSavable(m){var n=m.name.trim().toLowerCase(),p=num(m.price);if(!n||!p)return false;var ex=cfg.materials.filter(function(x){return x.name.toLowerCase()===n})[0];return!ex||ex.price!==p||(ex.unit==='m'?'m':'un')!==(m.unit==='m'?'m':'un')}
+function msvHtml(i,m){return matSavable(m)?'<button type="button" class="link" data-save="'+i+'">Salvar na lista de materiais</button>':''}
+function renderMats(){
+ $('#matList').innerHTML=b.mats.length?b.mats.map(function(m,i){var u=m.unit==='m'?'m':'un';
+  return '<div class="mat" data-i="'+i+'"><input type="text" data-f="name" list="matcat" aria-label="Material" placeholder="Material (ex.: cabo flex 2,5mm²)" value="'+esc(m.name)+'"><div class="mrow"><input type="text" data-f="qty" inputmode="decimal" aria-label="Quantidade" value="'+esc(m.qty)+'"><select data-f="unit" aria-label="Unidade"><option value="un"'+(u==='un'?' selected':'')+'>unidade</option><option value="m"'+(u==='m'?' selected':'')+'>metro</option></select><input type="text" data-f="price" inputmode="decimal" aria-label="Preço" placeholder="'+(u==='m'?'Preço por metro':'Preço por unidade')+'" value="'+esc(m.price)+'"></div><div class="mrow2"><label class="chk"><input type="checkbox" data-f="client"'+(m.client?' checked':'')+'> do cliente</label><span class="sub mamt">'+matAmt(m)+'</span><button type="button" class="x" data-rm="'+i+'" aria-label="Remover material">×</button></div><div class="msv">'+msvHtml(i,m)+'</div></div>'}).join(''):'<p class="muted">Nenhum material adicionado.</p>'}
+function renderCat(){$('#matcat').innerHTML=cfg.materials.filter(function(m){return m.name}).map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')}
+function prow(s,k){return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome" value="'+esc(s.name)+'"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="0,00" value="'+esc(dec(s.price))+'"><button type="button" class="x" data-rm aria-label="Remover">×</button>'+(k==='m'?'<div style="grid-column:1/-1"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(s.unit==='m'?'':' selected')+'>Cobrado por unidade</option><option value="m"'+(s.unit==='m'?' selected':'')+'>Cobrado por metro</option></select></div>':'')+(k==='s'?'<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" data-f="inc" inputmode="decimal" aria-label="Metros inclusos" placeholder="Metros inclusos (circuitos)" value="'+(s.inc?esc(dec(s.inc)):'')+'"><input type="text" data-f="xr" inputmode="decimal" aria-label="Valor do metro extra" placeholder="Metro extra R$ (vazio = proporcional)" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div><label class="chk" style="grid-column:1/-1"><input type="checkbox" data-f="promo"'+(s.promo?' checked':'')+'> 10% de desconto acima de 5 unidades</label>':'')+'</div>'}
+function renderPre(){
+ $('#company').value=cfg.company;$('#kmRate').value=dec(cfg.kmRate);$('#obs').value=cfg.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=cfg[el.dataset.cfg];el.value=v==null?'':v});
+ $('#preSvc').innerHTML=cfg.services.map(function(s){return prow(s,'s')}).join('');
+ $('#preMat').innerHTML=cfg.materials.map(function(s){return prow(s,'m')}).join('');
+ renderLogo();
+}
+
+function calc(){
+ var items=cfg.services.filter(function(s){return(b.qty[s.id]||0)>0}).map(function(s){var q=b.qty[s.id],pr=!!s.promo&&q>5,m=s.inc>0?(b.m[s.id]>0?b.m[s.id]:s.inc):0,up=s.price+(s.inc>0?Math.max(0,m-s.inc)*exRate(s):0),gross=q*up;return{name:s.name,qty:q,unit:s.unit||'',inc:s.inc||0,meters:m,promo:pr,off:pr?gross*0.1:0,labor:pr?gross*0.9:gross}});
+ b.extra.forEach(function(e){if(e.price>0)items.push({name:e.name,qty:e.qty,unit:'',promo:false,off:0,labor:e.qty*e.price})});
+ var labor=items.reduce(function(a,i){return a+i.labor},0);
+ var mats=b.mats.filter(function(m){return m.name.trim()}).map(function(m){var q=num(m.qty),p=num(m.price);return{name:m.name.trim(),q:q,p:p,unit:m.unit==='m'?'m':'un',client:m.client,amt:q*p}});
+ var matsTotal=mats.reduce(function(a,m){return a+(m.client?0:m.amt)},0);
+ var km=num(b.km)*(b.round?2:1),desloc=km*(cfg.kmRate||0),disc=num(b.disc),acr=num(b.acr);
+ var target=labor+desloc,cents=Math.round(target*100),acc=0;
+ if(!items.length&&cents>0)items=[{name:'Serviço elétrico',qty:1,labor:0,amt:cents/100}];
+ else items.forEach(function(it,i){if(i===items.length-1){it.amt=(cents-acc)/100}else{var w=labor>0?it.labor/labor:1/items.length,c=Math.round(cents*w);acc+=c;it.amt=c/100}});
+ return{items:items,promoOff:items.reduce(function(a,i){return a+(i.off||0)},0),labor:labor,mats:mats,matsTotal:matsTotal,km:km,desloc:desloc,disc:disc,acr:acr,sub:target+matsTotal,total:Math.max(0,target+matsTotal-disc+acr)};
+}
+function lbl(i){var q=String(i.qty).replace('.',','),nm=dsc(i);return i.unit==='metro'?q+' m de '+nm:(i.qty>1?q+'x '+nm:nm)}
+function sum(){
+ var c=calc();
+ $('#banner').hidden=cfg.services.some(function(s){return s.price>0})||cfg.kmRate>0;
+ $('#kmInfo').textContent=c.km?('Percurso total: '+String(c.km).replace('.',',')+' km'+(cfg.kmRate?'':'. Defina o valor por km na aba Preços.')):'';
+ $('#sum').innerHTML='<div class="own">Resumo interno, só você vê</div>'+
+  '<div class="l"><span>Mão de obra</span><span>'+money(c.labor)+'</span></div>'+(c.promoOff?'<div class="l"><span>Desconto de quantidade (já incluído)</span><span>− '+money(c.promoOff)+'</span></div>':'')+
+  '<div class="l"><span>Materiais</span><span>'+money(c.matsTotal)+'</span></div>'+
+  '<div class="l"><span>Combustível (km)</span><span>'+money(c.desloc)+'</span></div>'+
+  (c.disc?'<div class="l"><span>Desconto</span><span>− '+money(c.disc)+'</span></div>':'')+(c.acr?'<div class="l"><span>Acréscimo</span><span>+ '+money(c.acr)+'</span></div>':'')+
+  '<div class="t"><span>Total para o cliente</span><b>'+money(c.total)+'</b></div>';
+ $('#coName').textContent=cfg.company||'Mão de obra e materiais';
+ saveDraft();
+}
+// Rascunho do orçamento em andamento: volta se a página fechar ou recarregar
+function saveDraft(){try{localStorage.setItem('orc_draft',JSON.stringify(b))}catch(e){}}
+function loadDraft(){try{var d=JSON.parse(localStorage.getItem('orc_draft'));if(!d||typeof d!=='object')return;
+ ['qty','m'].forEach(function(k){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))b[k]=d[k]});
+ ['extra','mats'].forEach(function(k){if(Array.isArray(d[k]))b[k]=d[k].filter(function(x){return x&&typeof x==='object'})});
+ ['km','disc','acr','name','phone','addr','bairro','doc','no'].forEach(function(k){if(typeof d[k]==='string')b[k]=d[k]});
+ if(typeof d.round==='boolean')b.round=d.round}catch(e){}}
+
+$('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
+$('#svcList').addEventListener('input',function(e){var mi=e.target.dataset.mi;if(mi){b.m[mi]=num(e.target.value);var sv=cfg.services.filter(function(x){return x.id===mi})[0],inf=e.target.closest('.mt').querySelector('.minfo');if(sv&&inf)inf.textContent=circInfo(sv);sum();return}var id=e.target.dataset.qi;if(!id)return;b.qty[id]=num(e.target.value);
+ var row=e.target.closest('.row'),q=b.qty[id];row.classList.toggle('on',q>0);
+ // Mostra ou esconde o campo de metragem sem redesenhar a lista (o cursor continua no campo)
+ var s=cfg.services.filter(function(x){return x.id===id})[0];
+ if(s&&s.inc>0){var mt=row.querySelector('.mt');if(q>0&&!mt)row.insertAdjacentHTML('beforeend',mrow(s,q));else if(!(q>0)&&mt)mt.remove()}
+ sum()});
+$('#addMat').addEventListener('click',function(){b.mats.push({name:'',qty:'1',unit:'un',price:'',client:false});renderMats();var r=document.querySelectorAll('#matList .mat');r[r.length-1].querySelector('input').focus()});
+$('#matList').addEventListener('click',function(e){
+ var sv=e.target.closest('[data-save]');if(sv){var mm=b.mats[Number(sv.dataset.save)],kk=mm.name.trim().toLowerCase(),ex=cfg.materials.filter(function(x){return x.name.toLowerCase()===kk})[0];if(ex){ex.price=num(mm.price);ex.unit=mm.unit==='m'?'m':'un'}else cfg.materials.push({id:uid(),name:mm.name.trim(),price:num(mm.price),unit:mm.unit==='m'?'m':'un'});save();renderCat();renderMats();return}var bt=e.target.closest('[data-rm]');if(!bt)return;b.mats.splice(Number(bt.dataset.rm),1);renderMats();sum()});
+function matInput(e){var row=e.target.closest('.mat');if(!row)return;var i=Number(row.dataset.i),f=e.target.dataset.f;if(!f)return;var m=b.mats[i];
+ if(f==='client')m.client=e.target.checked;else m[f]=e.target.value;
+ if(f==='name'){var v=e.target.value.trim().toLowerCase(),c=cfg.materials.filter(function(x){return x.name.toLowerCase()===v})[0];if(c){if(c.price){m.price=dec(c.price);row.querySelector('[data-f="price"]').value=m.price}m.unit=c.unit==='m'?'m':'un';row.querySelector('[data-f="unit"]').value=m.unit}}
+ row.querySelector('[data-f="price"]').placeholder=m.unit==='m'?'Preço por metro':'Preço por unidade';
+ row.querySelector('.mamt').textContent=matAmt(m);row.querySelector('.msv').innerHTML=msvHtml(i,m);sum()}
+$('#matList').addEventListener('input',matInput);$('#matList').addEventListener('change',matInput);
+[['cname','name'],['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc'],['km','km'],['disc','disc'],['acr','acr'],['qno','no']].forEach(function(p){$('#'+p[0]).addEventListener('input',function(e){b[p[1]]=e.target.value;sum()})});
+$('#round').addEventListener('change',function(e){b.round=e.target.checked;sum()});
+
+$('#tab-pre').addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.cfg){cfg[t.dataset.cfg]=t.dataset.cfg==='validity'?(num(t.value)||10):t.value;save();return}
+ if(t.id==='obs'){cfg.obs=t.value;save();return}
+ if(t.id==='company'){cfg.company=t.value;save();return}
+ if(t.id==='kmRate'){cfg.kmRate=num(t.value);save();return}
+ var row=t.closest('.prow');if(!row)return;var list=row.dataset.k==='s'?cfg.services:cfg.materials;
+ var it=list.filter(function(x){return x.id===row.dataset.id})[0];if(!it)return;
+ if(t.dataset.f==='name')it.name=t.value;else if(t.dataset.f==='promo')it.promo=t.checked;else if(t.dataset.f==='inc')it.inc=num(t.value);else if(t.dataset.f==='xr')it.xr=num(t.value);else if(t.dataset.f==='unit')it.unit=t.value;else it.price=num(t.value);save()});
+$('#tab-pre').addEventListener('click',function(e){var t=e.target;
+ var cr=t.closest('[data-clrm]');if(cr){cl.splice(Number(cr.dataset.clrm),1);saveCl();renderCl();renderPreCl();return}
+ if(t.id==='addSvc'||t.id==='addPreMat'){var s=t.id==='addSvc';(s?cfg.services:cfg.materials).push({id:uid(),name:'',price:0});save();renderPre();var r=document.querySelectorAll(s?'#preSvc .prow':'#preMat .prow');r[r.length-1].querySelector('input').focus();return}
+ var bt=t.closest('[data-rm]');if(!bt)return;var row=bt.closest('.prow'),isS=row.dataset.k==='s',id=row.dataset.id;
+ if(isS){cfg.services=cfg.services.filter(function(x){return x.id!==id});delete b.qty[id]}else cfg.materials=cfg.materials.filter(function(x){return x.id!==id});
+ save();renderPre()});
+
+var TABS=['orc','extra','prev','aprov','agenda','pre','bk'];
+function showTab(n){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.tab===n))});
+ TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});
+ if(n==='pre'){renderPre();renderPreCl()}
+ else if(n==='bk'){renderBk();renderApp()}
+ else if(n==='aprov')renderAp();
+ else if(n==='agenda')renderAg();
+ else if(n==='extra')renderExtra();
+ else if(n==='prev'){var ok=build();$('#prevAct').hidden=!ok;if(!ok)$('#sheet').innerHTML='<p>Selecione ao menos um serviço ou material na aba Orçamento para ver a prévia.</p>'}
+ else{renderSvc();renderCat();sum();bkCheck()}
+ window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(function(bt){bt.addEventListener('click',function(){showTab(bt.dataset.tab)})});
+function loadAp(){try{var a=JSON.parse(localStorage.getItem('orc_aprov'));if(Array.isArray(a))return a}catch(e){}return[]}
+var ap=loadAp(),rmId=null;
+function saveAp(){try{localStorage.setItem('orc_aprov',JSON.stringify(ap))}catch(e){}}
+function apCard(x){
+ return'<div class="ap" data-id="'+esc(x.id)+'"><div class="aph"><span>'+esc(x.date)+(x.no?' · Orçamento nº '+esc(x.no):'')+'</span><b>'+money(x.total)+'</b></div><div class="apn">'+esc(x.name||'Sem nome')+'</div>'+
+ (agAddr(x)?'<div class="sub">'+esc(agAddr(x))+'</div>':'')+(x.phone?'<div class="sub">'+esc(x.phone)+'</div>':'')+
+ '<div class="chips"><button type="button" class="chip blue'+(x.done?' on':'')+'" aria-pressed="'+!!x.done+'" data-a="done">Serviço executado</button><button type="button" class="chip yel'+(x.pay==='paid'?' on':'')+'" aria-pressed="'+(x.pay==='paid')+'" data-a="paid">Serviço pago</button><button type="button" class="chip red'+(x.pay==='wait'?' on':'')+'" aria-pressed="'+(x.pay==='wait')+'" data-a="wait">Aguardando pagamento</button></div>'+
+ '<button type="button" class="link" data-a="sched">Agendar serviço</button> &nbsp; <button type="button" class="link" data-a="rm">'+(rmId===x.id?'Toque de novo para remover':'Remover')+'</button></div>'}
+function renderAp(){
+ var paid=0,wait=0,pc=0,wc=0,dc=0;
+ ap.forEach(function(x){if(x.done)dc++;if(x.pay==='paid'){paid+=x.total;pc++}else if(x.pay==='wait'){wait+=x.total;wc++}});
+ $('#apSum').innerHTML='<div class="stat blue"><span>Serviços executados</span><b>'+dc+'</b></div>'+
+  '<div class="stat yel"><span>Pagos<small>'+pc+' serviço(s)</small></span><b>'+money(paid)+'</b></div>'+
+  '<div class="stat red"><span>Aguardando pagamento<small>'+wc+' serviço(s)</small></span><b>'+money(wait)+'</b></div>';
+ $('#apList').innerHTML=ap.length?ap.map(apCard).join(''):'<p class="muted">Nenhum orçamento aprovado ainda. Na aba Prévia, toque em “Cliente aprovou este orçamento”.</p>'}
+$('#apList').addEventListener('click',function(e){
+ var bt=e.target.closest('[data-a]'),card=e.target.closest('.ap');if(!bt||!card)return;
+ var x=ap.filter(function(q){return q.id===card.dataset.id})[0],a=bt.dataset.a;if(!x)return;
+ if(a==='sched'){agPrefill(x);return}
+ if(a==='rm'){if(rmId===x.id){ap=ap.filter(function(q){return q.id!==x.id});rmId=null}else{rmId=x.id;setTimeout(function(){if(rmId===x.id){rmId=null;renderAp()}},4000)}}
+ else{rmId=null;if(a==='done')x.done=!x.done;else x.pay=x.pay===a?'':a}
+ saveAp();renderAp()});
+$('#approve').addEventListener('click',function(){
+ var out=$('#apMsg');if(!last)return;
+ if(ap.some(function(q){return q.no===last.no&&q.total===last.c.total&&q.name===last.cl.name})){out.textContent='Este orçamento já está na aba Aprovados.';return}
+ // Endereço e bairro ficam separados para o agendamento não misturar os dois
+ ap.unshift({id:uid(),no:last.no,date:new Date().toLocaleDateString('pt-BR'),name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total,done:false,pay:''});
+ saveAp();out.textContent='';showTab('aprov')});
+function loadCl(){try{var a=JSON.parse(localStorage.getItem('orc_clients'));if(Array.isArray(a))return a}catch(e){}return[]}
+var cl=loadCl();
+function saveCl(){try{localStorage.setItem('orc_clients',JSON.stringify(cl))}catch(e){}}
+function renderCl(){
+ $('#clist').innerHTML=cl.map(function(x){return'<option value="'+esc(x.name)+'">'}).join('');
+ var seen={},all=[];BAIRROS.concat(cl.map(function(x){return x.bairro||''})).forEach(function(n){n=String(n).trim();if(n&&!seen[n.toLowerCase()]){seen[n.toLowerCase()]=1;all.push(n)}});
+ all.sort(function(a,c){return a.localeCompare(c,'pt-BR')});
+ $('#bairros').innerHTML=all.map(function(n){return'<option value="'+esc(n)+'">'}).join('')}
+function rememberClient(){
+ var n=(b.name||'').trim();if(!n)return;var k=n.toLowerCase();
+ cl=cl.filter(function(x){return x.name.toLowerCase()!==k});
+ cl.unshift({name:n,phone:b.phone,addr:b.addr,bairro:b.bairro,doc:b.doc});cl=cl.slice(0,300);saveCl();renderCl()}
+function findCl(name){var k=String(name||'').trim().toLowerCase();return k?cl.filter(function(x){return x.name.toLowerCase()===k})[0]:null}
+$('#cname').addEventListener('input',function(e){
+ var r=findCl(e.target.value);if(!r)return;
+ [['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc']].forEach(function(q){b[q[1]]=r[q[1]]||'';$('#'+q[0]).value=b[q[1]]});sum()});
+function renderPreCl(){
+ $('#preCl').innerHTML=cl.length?cl.map(function(x,i){return'<div class="row"><div><div class="nm">'+esc(x.name)+'</div><div class="sub">'+esc([x.phone,[x.addr,x.bairro].filter(Boolean).join(' - ')].filter(Boolean).join(' | '))+'</div></div><button type="button" class="x" data-clrm="'+i+'" aria-label="Remover '+esc(x.name)+'">×</button></div>'}).join(''):'<p class="muted">Nenhum cliente salvo ainda.</p>'}
+function loadAg(){try{var a=JSON.parse(localStorage.getItem('orc_agenda'));if(Array.isArray(a))return a}catch(e){}return[]}
+var ag=loadAg(),agType='o',rmkId=null,cnfId=null;
+function saveAg(){try{localStorage.setItem('orc_agenda',JSON.stringify(ag))}catch(e){}}
+function pad2(n){return String(n).padStart(2,'0')}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function fd(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function fdate(s){var p=s.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);return fd(s)+' ('+d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')+')'}
+// Número do WhatsApp; vazio quando não há telefone válido configurado
+function waNum(){var n=String(cfg.waself||cfg.phone||'').replace(/\D/g,'');if(n.length<10)return'';return n.length<=11?'55'+n:n}
+function agAddr(x){return[x.addr,x.bairro].filter(Boolean).join(' - ')}
+function agCmp(a,c){return(a.date+' '+a.time).localeCompare(c.date+' '+c.time)}
+function agMsg(x){
+ var kind=x.status==='off'?'AGENDAMENTO CANCELADO':(x.prev?'AGENDAMENTO REMARCADO':'NOVO AGENDAMENTO');
+ var t='*'+(cfg.company||'Agenda')+'*\n*'+kind+'* ('+(x.type==='srv'?'Serviço':'Orçamento')+')\nData: '+fd(x.date)+' às '+x.time+'\n';
+ if(x.prev&&x.status!=='off')t+='Antes: '+x.prev+'\n';
+ t+='Cliente: '+x.name+'\n'+(x.phone?'Contato: '+x.phone+'\n':'')+(agAddr(x)?'Endereço: '+agAddr(x)+'\n':'')+(x.note?'Obs: '+x.note+'\n':'');
+ return t.replace(/\n$/,'')}
+function agCard(x,tdy){
+ var off=x.status==='off',isT=x.date===tdy&&!off,tag=off?'Cancelado':(isT?'Hoje':'');
+ var h='<div class="ag'+(isT?' today':'')+(off?' off':'')+'" data-id="'+esc(x.id)+'"><div class="aph"><span><span class="badge '+(x.type==='srv'?'s':'o')+'">'+(x.type==='srv'?'Serviço':'Orçamento')+'</span> '+tag+'</span><b>'+esc(x.time)+'</b></div><div class="aph"><span>'+esc(fdate(x.date))+'</span></div><div class="apn agn">'+esc(x.name)+'</div>'+(agAddr(x)?'<div class="sub">'+esc(agAddr(x))+'</div>':'')+(x.phone?'<div class="sub">'+esc(x.phone)+'</div>':'')+(x.note?'<div class="sub">Obs: '+esc(x.note)+'</div>':'');
+ var wn=waNum(),wa=wn?'<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(agMsg(x))+'">Avisar no WhatsApp</a>':'<button type="button" class="btn primary" data-g="nowa">Avisar no WhatsApp</button>';
+ if(rmkId===x.id)h+='<div class="two"><div><label class="f">Nova data</label><input type="date" data-rd value="'+esc(x.date)+'"></div><div><label class="f">Nova hora</label><input type="time" data-rt value="'+esc(x.time)+'"></div></div><div class="agbtn"><button type="button" class="btn primary" data-g="rsave">Salvar nova data</button><button type="button" class="btn" data-g="rcancel">Voltar</button></div>';
+ else if(off)h+='<div class="agbtn">'+wa+'<button type="button" class="btn" data-g="react">Reativar</button><button type="button" class="btn" data-g="del">'+(cnfId===x.id?'Toque de novo para apagar':'Apagar')+'</button></div>';
+ else h+='<div class="agbtn">'+wa+'<button type="button" class="btn" data-g="ics">Salvar no calendário</button><button type="button" class="btn" data-g="rmk">Remarcar</button><button type="button" class="btn" data-g="cancel">'+(cnfId===x.id?'Toque de novo para cancelar':'Cancelar')+'</button></div>';
+ return h+'</div>'}
+function renderAg(){
+ var t=todayStr(),act=ag.filter(function(x){return x.status!=='off'}).sort(agCmp),off=ag.filter(function(x){return x.status==='off'}).sort(agCmp);
+ var sec=function(title,list){return list.length?'<h3 class="sec">'+title+'</h3>'+list.map(function(x){return agCard(x,t)}).join(''):''};
+ var html=sec('Hoje',act.filter(function(x){return x.date===t}))+sec('Próximos',act.filter(function(x){return x.date>t}))+sec('Anteriores',act.filter(function(x){return x.date<t}).reverse())+sec('Cancelados',off);
+ $('#agList').innerHTML=html||'<p class="muted">Nenhum agendamento ainda.</p>'}
+function setAgType(t){agType=t;$('#ag_t_o').setAttribute('aria-pressed',String(t==='o'));$('#ag_t_s').setAttribute('aria-pressed',String(t==='s'))}
+function agPrefill(x){
+ // Aprovados antigos guardavam endereço e bairro juntos: nesse caso usa o cadastro do cliente
+ var r=findCl(x.name),old=x.bairro===undefined;
+ $('#ag_name').value=x.name||'';$('#ag_phone').value=x.phone||(r&&r.phone)||'';
+ $('#ag_addr').value=old&&r?(r.addr||''):(x.addr||'');$('#ag_bairro').value=old?(r&&r.bairro||''):(x.bairro||'');
+ setAgType('s');showTab('agenda')}
+$('#ag_t_o').addEventListener('click',function(){setAgType('o')});
+$('#ag_t_s').addEventListener('click',function(){setAgType('s')});
+$('#ag_name').addEventListener('input',function(e){var r=findCl(e.target.value);if(!r)return;$('#ag_phone').value=r.phone||'';$('#ag_addr').value=r.addr||'';$('#ag_bairro').value=r.bairro||''});
+$('#ag_add').addEventListener('click',function(){
+ var m=$('#agMsg'),name=$('#ag_name').value.trim(),date=$('#ag_date').value,time=$('#ag_time').value;
+ if(!name||!date||!time){m.textContent='Informe o nome, a data e a hora.';return}
+ var x={id:uid(),name:name,phone:$('#ag_phone').value.trim(),addr:$('#ag_addr').value.trim(),bairro:$('#ag_bairro').value.trim(),type:agType==='s'?'srv':'orc',date:date,time:time,note:$('#ag_note').value.trim(),status:'on',seq:0,prev:''};
+ ag.push(x);saveAg();
+ // Atualiza o cadastro do cliente sem apagar dados que ficaram em branco no agendamento
+ var k=name.toLowerCase(),old=findCl(name)||{};
+ cl=cl.filter(function(q){return q.name.toLowerCase()!==k});cl.unshift({name:name,phone:x.phone||old.phone||'',addr:x.addr||old.addr||'',bairro:x.bairro||old.bairro||'',doc:old.doc||''});cl=cl.slice(0,300);saveCl();renderCl();
+ ['ag_name','ag_phone','ag_addr','ag_bairro','ag_note','ag_date','ag_time'].forEach(function(id){$('#'+id).value=''});
+ m.textContent=waNum()?'Agendado. Toque em “Avisar no WhatsApp” para receber o aviso.':'Agendado.';renderAg()});
+function ie(v){return String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+// Salva um arquivo. No celular abre a folha de compartilhar (Salvar em Arquivos, WhatsApp, e-mail...).
+// Resultado: shared, dl (baixado pelo navegador), declined ou fail
+var MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+function saveFile(name,blob,done){
+ var f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+ if(MOBILE&&f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+  navigator.share({files:[f]}).then(function(){done('shared')},function(err){done(err&&err.name==='AbortError'?'declined':'fail')});return}
+ try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);done('dl')}catch(e){done('fail')}}
+function agIcs(x){
+ var d=x.date.split('-'),tm=x.time.split(':'),en=new Date(+d[0],d[1]-1,+d[2],+tm[0]+1,+tm[1]);
+ var de=''+en.getFullYear()+pad2(en.getMonth()+1)+pad2(en.getDate())+'T'+pad2(en.getHours())+pad2(en.getMinutes())+'00';
+ var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),loc=[x.addr,x.bairro,'Montes Claros MG'].filter(Boolean).join(', ');
+ var desc='Contato: '+(x.phone||'')+(x.note?'\nObs: '+x.note:'');
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//P2 Eletrica//Orcamentos//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+x.id+'@p2eletrica','SEQUENCE:'+(x.seq||0),'DTSTAMP:'+stamp,'DTSTART:'+d.join('')+'T'+tm.join('')+'00','DTEND:'+de,'SUMMARY:'+ie((x.type==='srv'?'Serviço: ':'Orçamento: ')+x.name),'LOCATION:'+ie(loc),'DESCRIPTION:'+ie(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Lembrete de visita','TRIGGER:-PT60M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var slug=x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';
+ var n=$('#agNote');saveFile('Agenda-'+slug+'-'+x.date+'.ics',new Blob([ics],{type:'text/calendar'}),function(r){n.textContent={shared:'Pronto. Se escolheu Salvar em Arquivos, abra o arquivo para adicionar ao calendário.',dl:'Arquivo gerado. Abra o arquivo baixado para adicionar ao calendário.',declined:'Cancelado.',fail:'Não foi possível salvar o arquivo neste aparelho.'}[r];n.hidden=false})}
+$('#agList').addEventListener('click',function(e){
+ var bt=e.target.closest('[data-g]'),card=e.target.closest('.ag');if(!bt||!card)return;
+ var x=ag.filter(function(q){return q.id===card.dataset.id})[0],g=bt.dataset.g;if(!x)return;
+ var arm=function(){cnfId=x.id;setTimeout(function(){if(cnfId===x.id){cnfId=null;renderAg()}},4000)};
+ if(g==='nowa'){var nt=$('#agNote');nt.textContent='Para enviar avisos, informe seu WhatsApp com DDD na aba Preços.';nt.hidden=false;nt.scrollIntoView({block:'center'});return}
+ if(g==='ics'){agIcs(x);return}
+ if(g==='cancel'){if(cnfId===x.id){x.status='off';cnfId=null;saveAg()}else arm()}
+ else if(g==='del'){if(cnfId===x.id){ag=ag.filter(function(q){return q.id!==x.id});cnfId=null;saveAg()}else arm()}
+ else if(g==='react'){x.status='on';saveAg()}
+ else if(g==='rmk'){rmkId=x.id}
+ else if(g==='rcancel'){rmkId=null}
+ else if(g==='rsave'){var nd=card.querySelector('[data-rd]').value,nt2=card.querySelector('[data-rt]').value;if(nd&&nt2){if(nd!==x.date||nt2!==x.time){x.prev=fd(x.date)+' '+x.time;x.date=nd;x.time=nt2;x.seq=(x.seq||0)+1;saveAg()}rmkId=null}}
+ renderAg()});
+function renderExtra(){
+ $('#extraList').innerHTML=b.extra.length?b.extra.map(function(e,i){return'<div class="row"><div><div class="nm">'+esc(e.name)+'</div><div class="sub">'+String(e.qty).replace('.',',')+' × '+money(e.price)+' = '+money(e.qty*e.price)+'</div></div><button type="button" class="x" data-xrm="'+i+'" aria-label="Remover '+esc(e.name)+'">×</button></div>'}).join(''):'<p class="muted">Nenhum serviço avulso neste orçamento.</p>'}
+$('#x_add').addEventListener('click',function(){
+ var name=$('#x_name').value.trim(),price=num($('#x_price').value),qty=num($('#x_qty').value)||1,msg=$('#x_msg');
+ if(!name||!price){msg.textContent='Informe o tipo de serviço e o valor.';return}
+ b.extra.push({name:name,price:price,qty:qty});
+ if($('#x_save').checked){cfg.services.push({id:uid(),name:name,price:price,unit:'',promo:false});save()}
+ $('#x_name').value='';$('#x_price').value='';$('#x_qty').value='1';$('#x_save').checked=false;
+ msg.textContent='Adicionado ao orçamento.';renderExtra();sum()});
+$('#extraList').addEventListener('click',function(e){var bt=e.target.closest('[data-xrm]');if(!bt)return;b.extra.splice(Number(bt.dataset.xrm),1);renderExtra();sum()});
+
+/* ---------- Logo ---------- */
+var LOGO_OK=/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/;
+function renderLogo(){var has=!!cfg.logo;$('#logoPrev').hidden=!has;if(has)$('#logoPrev').src=cfg.logo;else $('#logoPrev').removeAttribute('src');$('#logoNone').hidden=has;$('#logoRm').hidden=!has}
+$('#logoIn').addEventListener('change',function(e){
+ var f=e.target.files&&e.target.files[0],out=$('#logoMsg');out.textContent='';if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){var im=new Image();
+  im.onload=function(){
+   // Reduz para no máximo 600 px e converte para JPEG com fundo branco (arquivo leve)
+   var s=Math.min(1,600/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),cv=document.createElement('canvas');
+   cv.width=w;cv.height=h;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+   var prev=[cfg.logo,cfg.logoR];cfg.logo=cv.toDataURL('image/jpeg',0.9);cfg.logoR=w/h;
+   if(save()){out.textContent='Logo salvo.'}else{cfg.logo=prev[0];cfg.logoR=prev[1];out.textContent='Sem espaço para salvar o logo neste aparelho.'}
+   renderLogo()};
+  im.onerror=function(){out.textContent='Não foi possível ler essa imagem. Tente um arquivo JPG ou PNG.'};
+  im.src=rd.result};
+ rd.onerror=function(){out.textContent='Não foi possível ler o arquivo.'};
+ rd.readAsDataURL(f);e.target.value=''});
+$('#logoRm').addEventListener('click',function(){cfg.logo='';cfg.logoR=1;save();renderLogo();$('#logoMsg').textContent='Logo removido.'});
+
+/* ---------- Backup ---------- */
+var pend=null;
+function renderBk(){$('#bkLast').textContent=cfg.lastBk?'Último backup: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum backup feito ainda neste aparelho.'}
+function bkCheck(){
+ var has=ap.length||cl.length||ag.length,days=cfg.lastBk?(Date.now()-new Date(cfg.lastBk).getTime())/864e5:Infinity;
+ var show=!!has&&days>15;$('#bkRemind').hidden=!show;
+ if(show)$('#bkRemindTxt').textContent=cfg.lastBk?'Seu último backup foi há '+Math.floor(days)+' dias.':'Você ainda não fez backup dos seus dados.'}
+$('#bkGo').addEventListener('click',function(){showTab('bk')});
+$('#bkExp').addEventListener('click',function(){
+ var out=$('#bkMsg'),data={app:'orcamentos-p2',ver:1,date:new Date().toISOString(),cfg:cfg,aprovados:ap,clientes:cl,agenda:ag};
+ saveFile('Backup-Orcamentos-'+todayStr()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}),function(r){
+  if(r==='shared'||r==='dl'){cfg.lastBk=new Date().toISOString();save();renderBk();bkCheck();out.textContent=(r==='shared'?'Backup enviado.':'Backup baixado. Confira a pasta de downloads.')+' Guarde o arquivo fora deste aparelho.'}
+  else out.textContent=r==='declined'?'Cancelado.':'Não foi possível salvar o backup neste aparelho.'})});
+$('#bkImp').addEventListener('click',function(){$('#bkMsg').textContent='';$('#bkIn').click()});
+$('#bkIn').addEventListener('change',function(e){
+ var f=e.target.files&&e.target.files[0],out=$('#bkMsg');e.target.value='';if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){var d=null;try{d=JSON.parse(rd.result)}catch(x){}
+  if(!d||d.app!=='orcamentos-p2'||!d.cfg||!Array.isArray(d.cfg.services)||!Array.isArray(d.cfg.materials)){out.textContent='Este arquivo não é um backup válido deste aplicativo.';return}
+  pend=d;var dt=new Date(d.date),arr=function(a){return Array.isArray(a)?a.length:0};
+  $('#bkInfo').textContent='Backup de '+(isNaN(dt)?'data desconhecida':dt.toLocaleString('pt-BR'))+': '+d.cfg.services.length+' serviço(s), '+arr(d.clientes)+' cliente(s), '+arr(d.aprovados)+' aprovado(s) e '+arr(d.agenda)+' agendamento(s). Importar substitui todos os dados atuais deste aparelho.';
+  $('#bkConfirm').hidden=false;$('#bkConfirm').scrollIntoView({block:'center'})};
+ rd.onerror=function(){out.textContent='Não foi possível ler o arquivo.'};
+ rd.readAsText(f)});
+$('#bkNo').addEventListener('click',function(){pend=null;$('#bkConfirm').hidden=true;$('#bkMsg').textContent='Importação cancelada.'});
+function str(v){return v==null?'':String(v)}
+function sid(v){return str(v).replace(/[^\w-]/g,'')||uid()}
+function objs(a){return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'}):[]}
+$('#bkOk').addEventListener('click',function(){
+ var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
+ // Confere cada campo antes de gravar, para um arquivo alterado não quebrar o app
+ var c=d.cfg;
+ c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,inc:+s.inc||0,xr:+s.xr||0}});
+ c.materials=objs(c.materials).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:s.unit==='m'?'m':'un'}});
+ ['company','doc','addr','phone','waself','email','insta','obs'].forEach(function(k){if(c[k]!=null)c[k]=str(c[k])});
+ c.kmRate=+c.kmRate||0;c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
+ if(!LOGO_OK.test(str(c.logo)))c.logo='';if(c.lastBk&&isNaN(new Date(c.lastBk)))delete c.lastBk;
+ cfg=fill(c);
+ ap=objs(d.aprovados).map(function(x){return{id:sid(x.id),no:str(x.no),date:str(x.date),name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
+ cl=objs(d.clientes).filter(function(x){return x.name}).map(function(x){return{name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc)}});
+ ag=objs(d.agenda).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{2}:\d{2}$/.test(x.time)}).map(function(x){return{id:sid(x.id),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),type:x.type==='srv'?'srv':'orc',date:x.date,time:x.time,note:str(x.note),status:x.status==='off'?'off':'on',seq:+x.seq||0,prev:str(x.prev)}});
+ var ok=save();saveAp();saveCl();saveAg();
+ b.qty={};b.m={};if(!b.no||b.no===String(DEFS.nextNo))b.no=String(cfg.nextNo);$('#qno').value=b.no;
+ renderPre();renderPreCl();renderCl();renderSvc();renderCat();sum();bkCheck();
+ $('#bkMsg').textContent=ok?'Backup importado. Seus dados foram restaurados.':'Os dados foram carregados, mas não couberam no armazenamento deste aparelho.'});
+
+function n2(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dsc(i){return i.name+(i.inc?' ('+(i.meters>i.inc?fm(i.meters)+' m':'até '+fm(i.inc)+' m')+')':'')+(i.promo?' (10% de desconto)':'')}
+function qrows(c){return c.items.map(function(i){return[String(i.qty).replace('.',','),i.unit==='metro'?'m':'un',dsc(i),n2(i.amt)]})}
+function mrows(c){return c.mats.map(function(x){return[x.name+(x.client?' (fornecido pelo cliente)':''),fm(x.q)+' '+x.unit]})}
+function hlines(){return[cfg.doc&&'CPF/CNPJ: '+cfg.doc,cfg.addr,cfg.phone&&'Telefone(s): '+cfg.phone,cfg.email&&'E-mail: '+cfg.email,cfg.insta&&'Instagram: '+cfg.insta].filter(Boolean)}
+var last=null;
+function build(){
+ var c=calc(),m=$('#msg');
+ if(!c.items.length&&!c.mats.length){m.textContent='Selecione ao menos um serviço ou material.';m.hidden=false;last=null;return false}
+ m.hidden=true;
+ var now=new Date(),end=new Date(now.getTime()+(cfg.validity||10)*864e5),f=function(d){return d.toLocaleDateString('pt-BR')};
+ var L=last={c:c,date:f(now),valid:f(end),no:b.no||String(cfg.nextNo),cl:{name:b.name,phone:b.phone,addr:[b.addr,b.bairro].filter(Boolean).join(' - '),street:b.addr,bairro:b.bairro,doc:b.doc}};
+ var h='<div class="hd">'+(cfg.logo?'<img src="'+esc(cfg.logo)+'" alt="Logo">':'')+'<div class="hdt"><b>'+esc(cfg.company)+'</b>'+hlines().map(function(x){return'<div>'+esc(x)+'</div>'}).join('')+'</div></div>';
+ h+='<table class="g3"><tr><td>Orçamento nº: '+esc(L.no)+'</td><td>Emitido em: '+L.date+'</td><td>Válido até: '+L.valid+'</td></tr></table>';
+ h+='<table><tr><td colspan="2"><b>Cliente:</b> '+esc(L.cl.name)+'</td></tr><tr><td colspan="2"><b>Endereço:</b> '+esc(L.cl.addr)+'</td></tr><tr><td><b>Fone:</b> '+esc(L.cl.phone)+'</td><td><b>CPF/CNPJ:</b> '+esc(L.cl.doc)+'</td></tr></table>';
+ if(c.items.length)h+='<table><thead><tr><th>Quant.</th><th>Unid.</th><th>Descrição</th><th>Total</th></tr></thead><tbody>'+qrows(c).map(function(r){return'<tr><td class="c">'+r[0]+'</td><td class="c">'+r[1]+'</td><td>'+esc(r[2])+'</td><td class="r">'+r[3]+'</td></tr>'}).join('')+'</tbody></table>';
+ if(c.mats.length)h+='<div class="msec"><div class="mh">Materiais</div><table class="mt2"><tbody>'+mrows(c).map(function(r){return'<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td></tr>'}).join('')+(c.matsTotal>0?'<tr class="mtot"><td>Total de materiais</td><td class="r">'+money(c.matsTotal)+'</td></tr>':'')+'</tbody></table></div>';
+ h+='<table class="tt"><tr><th>Subtotal</th><th>Desconto</th><th>Acréscimo</th><th>Total</th></tr><tr><td>'+money(c.sub)+'</td><td>'+money(c.disc)+'</td><td>'+money(c.acr)+'</td><td>'+money(c.total)+'</td></tr></table>';
+ if(cfg.obs)h+='<div class="ob"><b>OBSERVAÇÕES</b><div>'+esc(cfg.obs)+'</div></div>';
+ var t='*'+cfg.company+'*\nOrçamento nº '+L.no+' - '+L.date+' (válido até '+L.valid+')\n'+(L.cl.name?'Cliente: '+L.cl.name+'\n':'')+'\n';
+ c.items.forEach(function(i){t+='• '+lbl(i)+': '+money(i.amt)+'\n'});
+ if(c.mats.length){t+='\n*Materiais*\n';c.mats.forEach(function(x){t+='• '+fm(x.q)+' '+x.unit+' - '+x.name+(x.client?' (fornecido pelo cliente)':'')+'\n'});if(c.matsTotal>0)t+='Total de materiais: '+money(c.matsTotal)+'\n'}
+ if(c.disc)t+='\nDesconto: - '+money(c.disc);
+ if(c.acr)t+='\nAcréscimo: + '+money(c.acr);
+ t+='\n*Total: '+money(c.total)+'*'+(cfg.obs?'\n\nObservação: '+cfg.obs:'');
+ $('#sheet').innerHTML=h;$('#wa').value=t;$('#copied').textContent='';$('#pdfmsg').textContent='';
+ rememberClient();return true}
+$('#gen').addEventListener('click',function(){if(build())showTab('prev')});
+function fileName(){var n=(b.name||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';return 'Orcamento-'+n+'-'+new Date().toLocaleDateString('pt-BR').split('/').join('-')+'.pdf'}
+function makePdf(L){
+ var c=L.c,d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=14,X=W-M,w=X-M,y=14;
+ var m=function(n){return money(n).replace(/\u00a0/g,' ')};
+ d.setDrawColor(40);d.setLineWidth(0.3);d.setTextColor(0);
+ var bx=function(x,y0,ww,hh,fill){if(fill){d.setFillColor(fill);d.rect(x,y0,ww,hh,'FD')}else d.rect(x,y0,ww,hh)};
+ var hl=hlines(),hh=Math.max(40,18+(hl.length-1)*5+7),lw=0,lh=0;
+ bx(M,y,w,hh);
+ if(cfg.logo){var R=cfg.logoR||1;lh=hh-6;lw=lh*R;if(lw>44){lw=44;lh=lw/R}try{d.addImage(cfg.logo,cfg.logo.indexOf('image/png')>-1?'PNG':'JPEG',M+3,y+(hh-lh)/2,lw,lh)}catch(e){lw=0}}
+ var x0=lw?M+lw+8:M+4,cx=x0+(X-x0)/2;
+ d.setFont('helvetica','bold');d.setFontSize(15);d.text(cfg.company,cx,y+11,{align:'center',maxWidth:X-x0-4});
+ d.setFont('helvetica','normal');d.setFontSize(10);hl.forEach(function(x,i){d.text(x,cx,y+18+i*5,{align:'center'})});
+ y+=hh+4;
+ var cw=w/3;['Orçamento nº: '+L.no,'Emitido em: '+L.date,'Válido até: '+L.valid].forEach(function(t,i){bx(M+i*cw,y,cw,8);d.text(t,M+i*cw+cw/2,y+5.4,{align:'center'})});y+=12;
+ var row=function(label,val,x,ww){bx(x,y,ww,7);d.setFont('helvetica','bold');d.text(label,x+2,y+4.8);var lw2=d.getTextWidth(label)+3;d.setFont('helvetica','normal');d.text(String(val||''),x+lw2,y+4.8,{maxWidth:ww-lw2-2})};
+ row('Cliente:',L.cl.name,M,w);y+=7;row('Endereço:',L.cl.addr,M,w);y+=7;row('Fone:',L.cl.phone,M,w/2);row('CPF/CNPJ:',L.cl.doc,M+w/2,w/2);y+=12;
+ var cols=[18,18,118,28],xs=[],xx=M;cols.forEach(function(k){xs.push(xx);xx+=k});
+ var th=function(){d.setFont('helvetica','bold');d.setFontSize(10);['Quant.','Unid.','Descrição','Total'].forEach(function(t,i){bx(xs[i],y,cols[i],8,235);d.text(t,xs[i]+cols[i]/2,y+5.4,{align:'center'})});y+=8;d.setFont('helvetica','normal')};
+ th();
+ qrows(c).forEach(function(r){var ls=d.splitTextToSize(r[2],cols[2]-4),rh=Math.max(8,ls.length*4.8+3.4);if(y+rh>262){d.addPage();y=14;th()}
+  cols.forEach(function(k,i){bx(xs[i],y,k,rh)});
+  d.text(r[0],xs[0]+cols[0]/2,y+5.4,{align:'center'});d.text(r[1],xs[1]+cols[1]/2,y+5.4,{align:'center'});d.text(ls,xs[2]+2,y+5.4);
+  d.text(r[3],xs[3]+cols[3]-2,y+5.4,{align:'right'});y+=rh});
+ if(c.mats.length){
+  y+=10;if(y>240){d.addPage();y=14}
+  d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(70);d.text('MATERIAIS',M,y);d.setTextColor(0);y+=2;d.setDrawColor(40);d.line(M,y,X,y);y+=5.5;
+  d.setFont('helvetica','normal');d.setFontSize(10);d.setDrawColor(200);
+  mrows(c).forEach(function(r){var ls=d.splitTextToSize(r[0],w-40);if(y+ls.length*4.8>275){d.addPage();y=14}d.text(ls,M,y);d.text(r[1],X,y,{align:'right'});y+=ls.length*4.8+1.2;d.line(M,y-3,X,y-3);y+=1.5});
+  if(c.matsTotal>0){d.setFont('helvetica','bold');d.setDrawColor(40);d.line(M,y-1,X,y-1);y+=4;d.text('Total de materiais',M,y);d.text(m(c.matsTotal),X,y,{align:'right'});y+=2}
+  d.setDrawColor(40)}
+ y+=6;if(y>235){d.addPage();y=14}
+ var tw=w/4;['Subtotal','Desconto','Acréscimo','Total'].forEach(function(t,i){var v=[c.sub,c.disc,c.acr,c.total][i];
+  d.setFont('helvetica','bold');d.setFontSize(10);bx(M+i*tw,y,tw,8,235);d.text(t,M+i*tw+tw/2,y+5.4,{align:'center'});
+  bx(M+i*tw,y+8,tw,9);d.setFont('helvetica',i===3?'bold':'normal');d.setFontSize(i===3?12:10);d.text(m(v),M+i*tw+tw/2,y+14,{align:'center'})});
+ y+=24;
+ if(cfg.obs){d.setFontSize(9.5);d.setFont('helvetica','normal');var o=d.splitTextToSize(cfg.obs,w-6),oh=8+o.length*4.4+5;if(y+oh>285){d.addPage();y=14}
+  bx(M,y,w,8,235);d.setFont('helvetica','bold');d.setFontSize(10);d.text('OBSERVAÇÕES',M+w/2,y+5.4,{align:'center'});
+  bx(M,y+8,w,o.length*4.4+5);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text(o,M+3,y+13.5)}
+ return d.output('blob')}
+function savePdf(){var out=$('#pdfmsg');out.textContent='';
+ if(!last)return;
+ if(!window.jspdf){out.textContent='O gerador de PDF não carregou. Feche e abra o aplicativo de novo.';return}
+ var blob;try{blob=makePdf(last)}catch(e){out.textContent='Não foi possível montar o PDF.';return}
+ saveFile(fileName(),blob,function(r){out.textContent={shared:'PDF pronto.',dl:'PDF gerado. Confira a pasta de downloads.',declined:'Cancelado.',fail:'Não foi possível salvar o PDF neste aparelho.'}[r]})}
+$('#pdf').addEventListener('click',savePdf);
+$('#genpdf').addEventListener('click',function(){if(build()){showTab('prev');savePdf()}});
+$('#newq').addEventListener('click',function(){
+ cfg.nextNo=(parseInt(last&&last.no,10)||parseInt(b.no,10)||cfg.nextNo||0)+1;save();
+ b.qty={};b.m={};b.extra=[];b.mats=[];b.km='';b.disc='';b.acr='';b.name='';b.phone='';b.addr='';b.doc='';b.bairro='';b.no=String(cfg.nextNo);
+ ['cname','cphone','caddr','cbairro','cdoc','km','disc','acr'].forEach(function(id){$('#'+id).value=''});$('#qno').value=b.no;
+ showTab('orc');renderMats();sum()});
+$('#back').addEventListener('click',function(){showTab('orc')});
+$('#copy').addEventListener('click',function(){var ta=$('#wa'),ok=false;ta.select();
+ try{ok=document.execCommand('copy')}catch(e){}
+ try{if(navigator.clipboard){navigator.clipboard.writeText(ta.value);ok=true}}catch(e){}
+ $('#copied').textContent=ok?'Texto copiado.':'Não foi possível copiar. Segure o texto e escolha Copiar.'});
+
+loadDraft();if(!b.no)b.no=String(cfg.nextNo);
+[['cname','name'],['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc'],['km','km'],['disc','disc'],['acr','acr'],['qno','no']].forEach(function(q){$('#'+q[0]).value=b[q[1]]||''});$('#round').checked=b.round;
+renderSvc();renderMats();renderCat();renderCl();sum();bkCheck();
+
+/* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
+var APP_VER='1.0.0',swReg=null;
+var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function renderApp(){
+ $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');
+ $('#instHint').hidden=STANDALONE||!MOBILE}
+var wantReload=false;
+function showUpd(reg){$('#upd').hidden=false;$('#updGo').onclick=function(){wantReload=true;if(reg.waiting)reg.waiting.postMessage('skip');else location.reload()}}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.register('sw.js').then(function(reg){swReg=reg;
+  if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg);
+  reg.addEventListener('updatefound',function(){var w=reg.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(reg)})})},function(){});
+ var reloading=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloading||!wantReload)return;reloading=true;location.reload()})}
+$('#updCheck').addEventListener('click',function(){var m=$('#updMsg');
+ if(!navigator.onLine){m.textContent='Sem internet agora. O aplicativo procura atualizações sozinho quando houver conexão.';return}
+ if(!swReg){m.textContent='Abra o aplicativo pelo endereço na internet para receber atualizações.';return}
+ m.textContent='Procurando…';swReg.update().then(function(){m.textContent=swReg.waiting||swReg.installing?'Nova versão encontrada. Toque em “Atualizar agora” no topo.':'Você já está na versão mais nova.'},function(){m.textContent='Não foi possível procurar agora. Tente de novo mais tarde.'})});
+addEventListener('online',renderApp);addEventListener('offline',renderApp);
+// Pede ao sistema para não apagar os dados do aplicativo
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+})();
+</script>
+</body>
+</html>

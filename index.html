@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orçamentos elétricos</title>
+<meta name="claude:search" content="Ferramenta para montar orçamentos de serviços elétricos de mão de obra e materiais, com o deslocamento embutido no valor. Gera prévia, PDF e texto para WhatsApp, guarda orçamentos salvos e aprovados, agenda de visitas e tabela de preços editável. Visual de ferramenta de campo em azul e amarelo.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d3b63">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -256,6 +257,7 @@ h3.sec{font:600 19px 'Barlow Condensed',system-ui,sans-serif;margin:18px 0 2px;c
 <div class="card"><h2>Aplicativo</h2>
 <div class="sub" id="appInfo"></div>
 <div class="note" id="instHint" hidden>Para usar sem internet no iPhone: abra este endereço no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois abra sempre pelo ícone.</div>
+<div class="note" id="claudeHint" hidden>Esta é a versão dentro do Claude e recebe as atualizações sozinha. Para usar no iPhone sem internet, instale o aplicativo: abra <a href="https://pedropatrick.github.io/p2-orcamentos/" target="_blank" rel="noopener">pedropatrick.github.io/p2-orcamentos</a> no Safari. Os dados de cada lugar são separados: use Exportar e Importar para passar de um para o outro.</div>
 <button class="btn" type="button" id="updCheck">Procurar atualização</button><div class="sub" id="updMsg" aria-live="polite"></div></div>
 </section>
 </div>
@@ -492,7 +494,11 @@ function ie(v){return String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').re
 // Salva um arquivo. No celular abre a folha de compartilhar (Salvar em Arquivos, WhatsApp, e-mail...).
 // Resultado: shared, dl (baixado pelo navegador), declined ou fail
 var MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+// Dentro do Claude os arquivos são salvos pelo recurso de downloads da página
+var IN_CLAUDE=!!(window.claude&&window.claude.use),dl=null;
+try{if(IN_CLAUDE)window.claude.use('downloads').then(function(x){dl=x},function(){})}catch(e){}
 function saveFile(name,blob,done){
+ if(IN_CLAUDE){if(!dl){done('fail');return}dl.save({filename:name,data:blob}).then(function(){done('ok')},function(err){done(err&&err.code==='declined'?'declined':'fail')});return}
  var f=null;try{f=new File([blob],name,{type:blob.type})}catch(e){}
  if(MOBILE&&f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
   navigator.share({files:[f]}).then(function(){done('shared')},function(err){done(err&&err.name==='AbortError'?'declined':'fail')});return}
@@ -504,7 +510,7 @@ function agIcs(x){
  var desc='Contato: '+(x.phone||'')+(x.note?'\nObs: '+x.note:'');
  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//P2 Eletrica//Orcamentos//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+x.id+'@p2eletrica','SEQUENCE:'+(x.seq||0),'DTSTAMP:'+stamp,'DTSTART:'+d.join('')+'T'+tm.join('')+'00','DTEND:'+de,'SUMMARY:'+ie((x.type==='srv'?'Serviço: ':'Orçamento: ')+x.name),'LOCATION:'+ie(loc),'DESCRIPTION:'+ie(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Lembrete de visita','TRIGGER:-PT60M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  var slug=x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';
- var n=$('#agNote');saveFile('Agenda-'+slug+'-'+x.date+'.ics',new Blob([ics],{type:'text/calendar'}),function(r){n.textContent={shared:'Pronto. Se escolheu Salvar em Arquivos, abra o arquivo para adicionar ao calendário.',dl:'Arquivo gerado. Abra o arquivo baixado para adicionar ao calendário.',declined:'Cancelado.',fail:'Não foi possível salvar o arquivo neste aparelho.'}[r];n.hidden=false})}
+ var n=$('#agNote');saveFile('Agenda-'+slug+'-'+x.date+'.ics',new Blob([ics],{type:'text/calendar'}),function(r){n.textContent={ok:'Arquivo salvo. Abra o arquivo para adicionar ao calendário.',shared:'Pronto. Se escolheu Salvar em Arquivos, abra o arquivo para adicionar ao calendário.',dl:'Arquivo gerado. Abra o arquivo baixado para adicionar ao calendário.',declined:'Cancelado.',fail:'Não foi possível salvar o arquivo neste aparelho.'}[r];n.hidden=false})}
 $('#agList').addEventListener('click',function(e){
  var bt=e.target.closest('[data-g]'),card=e.target.closest('.ag');if(!bt||!card)return;
  var x=ag.filter(function(q){return q.id===card.dataset.id})[0],g=bt.dataset.g;if(!x)return;
@@ -606,7 +612,7 @@ $('#bkGo').addEventListener('click',function(){showTab('bk')});
 $('#bkExp').addEventListener('click',function(){
  var out=$('#bkMsg'),data={app:'orcamentos-p2',ver:1,date:new Date().toISOString(),cfg:cfg,salvos:sv,aprovados:ap,clientes:cl,agenda:ag};
  saveFile('Backup-Orcamentos-'+todayStr()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}),function(r){
-  if(r==='shared'||r==='dl'){cfg.lastBk=new Date().toISOString();save();renderBk();bkCheck();out.textContent=(r==='shared'?'Backup enviado.':'Backup baixado. Confira a pasta de downloads.')+' Guarde o arquivo fora deste aparelho.'}
+  if(r==='ok'||r==='shared'||r==='dl'){cfg.lastBk=new Date().toISOString();save();renderBk();bkCheck();out.textContent=(r==='ok'?'Backup salvo.':r==='shared'?'Backup enviado.':'Backup baixado. Confira a pasta de downloads.')+' Guarde o arquivo fora deste aparelho.'}
   else out.textContent=r==='declined'?'Cancelado.':'Não foi possível salvar o backup neste aparelho.'})});
 $('#bkImp').addEventListener('click',function(){$('#bkMsg').textContent='';$('#bkIn').click()});
 $('#bkIn').addEventListener('change',function(e){
@@ -714,7 +720,7 @@ function savePdf(){var out=$('#pdfmsg');out.textContent='';
  saveQuote({pdf:true});
  if(!window.jspdf){out.textContent='O gerador de PDF não carregou. Feche e abra o aplicativo de novo.';return}
  var blob;try{blob=makePdf(last)}catch(e){out.textContent='Não foi possível montar o PDF.';return}
- saveFile(fileName(),blob,function(r){out.textContent={shared:'PDF pronto.',dl:'PDF gerado. Confira a pasta de downloads.',declined:'Cancelado.',fail:'Não foi possível salvar o PDF neste aparelho.'}[r]})}
+ saveFile(fileName(),blob,function(r){out.textContent={ok:'PDF pronto e salvo.',shared:'PDF pronto.',dl:'PDF gerado. Confira a pasta de downloads.',declined:'Cancelado.',fail:'Não foi possível salvar o PDF neste aparelho.'}[r]})}
 $('#pdf').addEventListener('click',savePdf);
 $('#genpdf').addEventListener('click',function(){if(build()){showTab('prev');savePdf()}});
 $('#newq').addEventListener('click',function(){
@@ -735,11 +741,11 @@ fillForm();
 renderSvc();renderMats();renderCat();renderCl();sum();bkCheck();
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.1.0',swReg=null;
+var APP_VER='1.1.1',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');
- $('#instHint').hidden=STANDALONE||!MOBILE}
+ $('#instHint').hidden=STANDALONE||!MOBILE||IN_CLAUDE;$('#claudeHint').hidden=!IN_CLAUDE;$('#updCheck').hidden=IN_CLAUDE}
 var wantReload=false;
 function showUpd(reg){$('#upd').hidden=false;$('#updGo').onclick=function(){wantReload=true;if(reg.waiting)reg.waiting.postMessage('skip');else location.reload()}}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){

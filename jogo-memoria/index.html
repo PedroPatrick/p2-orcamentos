@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo da memória das cores</title>
+<meta name="claude:search" content="Jogo da memória de cores com cinco botões coloridos em um console redondo. O jogo acende uma sequência de cores que cresce a cada rodada e o jogador repete na mesma ordem. Mostra nome e recorde do jogador e, ao errar, o pódio com os três melhores. Parecido com o clássico jogo eletrônico de repetir sequências de luzes e sons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1d1f;--bg2:#16292c;--ink:#f3f0e8;--dim:#a9b8b6;--acc:#ffd23f;
+--c0:#e63946;--c1:#2f80ed;--c2:#ffd23f;--c3:#2bb673;--c4:#9b5de5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;
+background-image:radial-gradient(circle at 50% 38%,#1d3a3d 0,var(--bg) 62%)}
+button,input{font:inherit}
+.hide{display:none!important}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px max(16px,4vw)}
+
+/* tela inicial */
+#start{width:100%;max-width:420px;text-align:center}
+#start svg{width:min(220px,60vw);display:block;margin:0 auto 18px}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 22px;font-weight:700}
+form{display:grid;gap:12px}
+label{font-size:15px;color:var(--dim);text-align:start}
+input{width:100%;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid #2f4a4d;background:var(--bg2);color:var(--ink);outline:none}
+input:focus{border-color:var(--acc)}
+.btn{min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#1a1400;font-weight:700;font-size:19px;cursor:pointer;padding:0 22px;box-shadow:0 4px 0 #b8901a}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8901a}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid #3a5558}
+.btn:focus-visible,input:focus-visible,.pad:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.err{color:#ff8a8a;font-size:15px;min-height:1.2em;margin:0}
+
+/* jogo */
+#game{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.bar{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bar div{background:var(--bg2);border-radius:14px;padding:8px 12px;text-align:center}
+.bar small{display:block;color:var(--dim);font-size:14px}
+.bar b{font-size:24px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bRec{color:var(--acc)}
+#msg{font-size:20px;min-height:1.5em;text-align:center;margin:0}
+.wrap{position:relative;width:min(440px,88vw,62vh);aspect-ratio:1}
+#board{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.pad{cursor:pointer;transition:filter .12s,opacity .12s;opacity:.55;outline:none}
+.pad.on{opacity:1;filter:brightness(1.35)}
+.locked .pad{cursor:default}
+#hub{position:absolute;inset:36%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#hub span{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1}
+#hub small{font-size:14px;color:var(--dim)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* fim de jogo */
+#over{position:fixed;inset:0;background:rgba(5,12,13,.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.card{background:var(--bg2);border-radius:22px;padding:26px 22px;width:100%;max-width:400px;text-align:center;border:2px solid #2f4a4d}
+.card h2{font-size:32px;line-height:1.05;margin:0 0 4px}
+.card p{margin:0 0 16px;color:var(--dim)}
+.card .new{color:var(--acc);font-weight:600}
+ol{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+ol li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 14px;text-align:start}
+ol li i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1a1400}
+ol li:nth-child(1) i{background:#ffd23f}ol li:nth-child(2) i{background:#cfd8dc}ol li:nth-child(3) i{background:#d9925b}
+ol li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+ol li b{font-size:22px}
+ol li.me{outline:2px solid var(--acc)}
+.empty{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.pad,.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <svg viewBox="-110 -110 220 220" aria-hidden="true" id="logo"></svg>
+    <h1>Memória das cores</h1>
+    <form id="fStart">
+      <label for="nome">Nome do jogador</label>
+      <input id="nome" name="nome" maxlength="18" autocomplete="nickname" placeholder="Digite seu nome" required>
+      <p class="err" id="nErr"></p>
+      <button class="btn" type="submit" id="bGo">Jogar</button>
+    </form>
+  </section>
+
+  <section id="game" class="hide">
+    <div class="bar">
+      <div><small>Jogador</small><b id="bName"></b></div>
+      <div><small>Recorde</small><b id="bRec">0</b></div>
+      <div><small>Rodada</small><b id="bRound">0</b></div>
+    </div>
+    <p id="msg">Preste atenção…</p>
+    <div class="wrap locked" id="wrap">
+      <svg id="board" viewBox="-110 -110 220 220" role="group" aria-label="Cinco botões de cores"></svg>
+      <div id="hub"><span id="hScore">0</span><small>pontos</small></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="bExit" type="button">Trocar jogador</button>
+    </div>
+  </section>
+</main>
+
+<div id="over" class="hide" role="dialog" aria-modal="true" aria-labelledby="oTitle">
+  <div class="card">
+    <h2 id="oTitle">Errou!</h2>
+    <p id="oSub"></p>
+    <ol id="top"></ol>
+    <div class="row">
+      <button class="btn" id="bAgain" type="button">Jogar de novo</button>
+      <button class="btn ghost" id="bSwap" type="button">Trocar jogador</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const COLORS=[
+  {n:'Vermelho',c:'var(--c0)',hex:'#e63946',f:329.63},
+  {n:'Azul',c:'var(--c1)',hex:'#2f80ed',f:392.00},
+  {n:'Amarelo',c:'var(--c2)',hex:'#ffd23f',f:440.00},
+  {n:'Verde',c:'var(--c3)',hex:'#2bb673',f:523.25},
+  {n:'Roxo',c:'var(--c4)',hex:'#9b5de5',f:587.33}
+];
+const KEY='memoria-cores-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* placar salvo neste navegador: { scores:{nome:recorde}, last:'nome' } */
+let db={scores:{},last:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.scores)db=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+
+/* desenho do console: 5 fatias de rosca */
+function arc(r1,r2,a0,a1){
+  const p=(r,a)=>[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)];
+  const [x0,y0]=p(r2,a0),[x1,y1]=p(r2,a1),[x2,y2]=p(r1,a1),[x3,y3]=p(r1,a0);
+  return `M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z`;
+}
+function console5(withPads){
+  const gap=0.05,step=Math.PI*2/5,start=-Math.PI/2-step/2;
+  const slices=COLORS.map((k,i)=>{
+    const a0=start+i*step+gap,a1=start+(i+1)*step-gap;
+    const d=arc(44,96,a0,a1),hl=arc(86,94,a0+0.02,a1-0.02);
+    return withPads
+      ?`<g class="pad" data-i="${i}" tabindex="0" role="button" aria-label="${k.n}"><path d="${d}" fill="${k.c}"/><path d="${hl}" fill="#fff" opacity=".22"/></g>`
+      :`<path d="${d}" fill="${k.c}"/><path d="${hl}" fill="#fff" opacity=".22"/>`;
+  }).join('');
+  return `<circle r="108" fill="#0a1415"/><circle r="104" fill="#26393b"/><path d="M-104 0A104 104 0 0 1 104 0" fill="#2f4648"/>
+  ${slices}<circle r="40" fill="#0a1415"/><circle r="37" fill="#1c2f31"/>`;
+}
+$('logo').innerHTML=console5(false)+'<circle r="12" fill="#ffd23f"/>';
+$('board').innerHTML=console5(true);
+const pads=[...document.querySelectorAll('.pad')];
+
+/* som */
+let ac=null;
+function beep(i,ms){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type='triangle';o.frequency.value=i<0?110:COLORS[i].f;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+ms/1000);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+ms/1000+0.05);
+  }catch(e){}
+}
+
+/* estado */
+const st={name:'',seq:[],pos:0,busy:true,run:0};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const rec=n=>db.scores[n]||0;
+
+function show(scr){
+  $('start').classList.toggle('hide',scr!=='start');
+  $('game').classList.toggle('hide',scr!=='game');
+  $('over').classList.toggle('hide',scr!=='over');
+}
+function hud(){
+  $('bName').textContent=st.name;
+  $('bRec').textContent=rec(st.name);
+  $('bRound').textContent=st.seq.length;
+  $('hScore').textContent=Math.max(0,st.seq.length-1);
+}
+function lock(b){st.busy=b;$('wrap').classList.toggle('locked',b)}
+
+/* próxima cor: sorteada, nunca igual à anterior */
+function nextColor(){
+  const last=st.seq[st.seq.length-1];
+  let c;do{c=Math.floor(Math.random()*5)}while(c===last);
+  return c;
+}
+async function flash(i,ms){
+  pads[i].classList.add('on');beep(i,ms);
+  await wait(ms);pads[i].classList.remove('on');
+}
+async function playSeq(){
+  const run=st.run;lock(true);
+  $('msg').textContent='Preste atenção…';
+  const speed=Math.max(260,620-st.seq.length*25);
+  await wait(650);
+  for(const i of st.seq){
+    if(run!==st.run)return;
+    await flash(i,speed);await wait(speed*0.35);
+  }
+  if(run!==st.run)return;
+  st.pos=0;lock(false);
+  $('msg').textContent='Sua vez!';
+}
+function newRound(){
+  st.seq.push(nextColor());hud();playSeq();
+}
+function startGame(){
+  st.run++;st.seq=[];st.pos=0;st.old=rec(st.name);show('game');newRound();
+}
+function press(i){
+  if(st.busy)return;
+  if(i!==st.seq[st.pos])return lose();
+  flash(i,220);st.pos++;
+  if(st.pos===st.seq.length){
+    lock(true);
+    const pts=st.seq.length;
+    $('hScore').textContent=pts;
+    if(pts>rec(st.name)){db.scores[st.name]=pts;save();hud();$('hScore').textContent=pts}
+    $('msg').textContent='Boa!';
+    setTimeout(newRound,700);
+  }
+}
+function lose(){
+  lock(true);st.run++;beep(-1,600);
+  const pts=st.seq.length-1,old=st.old;
+  if(pts>rec(st.name)){db.scores[st.name]=pts;save()}
+  hud();$('hScore').textContent=pts;
+  pads.forEach(p=>p.classList.add('on'));setTimeout(()=>pads.forEach(p=>p.classList.remove('on')),350);
+  $('oTitle').textContent='Errou!';
+  $('oSub').innerHTML=pts>old&&pts>0
+    ?`<span class="new">Novo recorde: ${pts} ${pts===1?'ponto':'pontos'}!</span>`
+    :`Você fez ${pts} ${pts===1?'ponto':'pontos'}. Seu recorde é ${rec(st.name)}.`;
+  const top=Object.entries(db.scores).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('top').innerHTML=top.length
+    ?top.map(([n,s],k)=>`<li class="${n===st.name?'me':''}"><i>${k+1}</i><span>${esc(n)}</span><b>${s}</b></li>`).join('')
+    :'<li class="empty"><i>–</i><span>Ninguém pontuou ainda</span><b></b></li>';
+  setTimeout(()=>{show('over');$('bAgain').focus()},600);
+}
+
+/* eventos */
+pads.forEach(p=>{
+  const i=+p.dataset.i;
+  p.addEventListener('pointerdown',e=>{e.preventDefault();press(i)});
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(i)}});
+});
+addEventListener('keydown',e=>{const n=+e.key;if(!$('game').classList.contains('hide')&&n>=1&&n<=5)press(n-1)});
+$('fStart').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('nome').value.trim().replace(/\s+/g,' ');
+  if(!n){$('nErr').textContent='Digite um nome para começar.';return}
+  $('nErr').textContent='';
+  st.name=n;db.last=n;save();
+  beep(2,1);startGame();
+});
+$('bAgain').addEventListener('click',startGame);
+const toStart=()=>{st.run++;lock(true);$('nome').value=st.name;show('start');$('nome').focus()};
+$('bSwap').addEventListener('click',toStart);
+$('bExit').addEventListener('click',toStart);
+
+/* volta ao início com o nome preenchido após recarregar */
+const boot=d=>{$('nome').value=(d&&d.name)||db.last||'';show('start')};
+window.claude?.hot?.snapshot(()=>({name:st.name||$('nome').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

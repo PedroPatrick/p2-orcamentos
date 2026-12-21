@@ -125,27 +125,83 @@ h3.sec{font:600 19px 'Barlow Condensed',system-ui,sans-serif;margin:18px 0 2px;c
 .pbar .btn{margin:0;flex:1 1 0;width:auto}
 .pbar.ok{background:#1f7a3a}
 body.haspbar{padding-bottom:130px}
+/* Navegação embaixo, como aplicativo */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 14px rgba(0,0,0,.08)}
+.bnav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px 'Barlow',system-ui,sans-serif;color:var(--muted);padding:2px 0;cursor:pointer}
+.bnav svg{width:24px;height:24px;padding:3px 14px;box-sizing:content-box;border-radius:99px}
+.bnav button[aria-selected="true"]{color:var(--ink)}.bnav button[aria-selected="true"] svg{background:var(--accent);color:#1d3b63}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.pbar{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
+body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+/* Tela inicial */
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:20px 18px 16px;margin-top:4px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170' viewBox='0 0 240 170'%3E%3Cg fill='none' stroke='%23f4b400' stroke-opacity='.25' stroke-width='2'%3E%3Cpath d='M0 28h70l18 18h60l18-18h74'/%3E%3Cpath d='M20 170v-44l22-22h62l18 18h118'/%3E%3Cpath d='M150 170v-22l18-18h72'/%3E%3Cpath d='M190 0v40l-20 20h-40'/%3E%3C/g%3E%3Cg fill='%23f4b400' fill-opacity='.45'%3E%3Ccircle cx='88' cy='46' r='4'/%3E%3Ccircle cx='148' cy='46' r='4'/%3E%3Ccircle cx='122' cy='122' r='4'/%3E%3Ccircle cx='168' cy='130' r='4'/%3E%3Ccircle cx='130' cy='60' r='4'/%3E%3C/g%3E%3C/svg%3E") right -20px top -6px/250px no-repeat,linear-gradient(140deg,#1d3b63 0%,#132a47 60%,#0e1f35 100%);box-shadow:0 8px 24px rgba(16,36,62,.25)}
+.htop{display:flex;align-items:center;gap:14px;position:relative}
+.hlogo{width:76px;height:76px;flex:0 0 auto;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px #f4b400}
+.hlogo img{max-width:100%;max-height:100%;display:block}
+.hlogo svg{width:46px;height:46px;color:#f4b400}.hlogo.def{background:#0e1f35}
+.hname{font:700 27px/1.05 'Barlow Condensed',system-ui,sans-serif}
+.hsub{font-size:14px;opacity:.8;margin-top:4px}
+.hgreet{position:relative;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;opacity:.95}.hgreet b{color:#f4b400}
+.hnew{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 10px;padding:16px;border:0;border-radius:16px;background:var(--accent);color:#1a1500;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(244,180,0,.35)}
+.hnew .ic{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:#1d3b63;color:#f4b400;display:grid;place-items:center}.hnew .ic svg{width:30px;height:30px}
+.hnew b{display:block;font:700 25px/1.05 'Barlow Condensed',system-ui,sans-serif}.hnew small{font-size:14px;opacity:.8}
+.hnew:active,.tile:active,.hs:active,.hcont:active{transform:scale(.98)}
+.hcont{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.hcont b{grid-column:1;font-size:16px}.hcont .go{grid-column:2;grid-row:1/3;align-self:center;font-weight:700;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:122px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(29,59,99,.1);color:#1d3b63}.tile .ic svg{width:24px;height:24px}
+.tile b{font:600 19px/1.1 'Barlow Condensed',system-ui,sans-serif}.tile small{font-size:13px;color:var(--muted)}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.hs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid #1f7a3a;border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.hs.warn{border-left-color:#e08a00}.hs small,.hs span{font-size:13px;color:var(--muted)}.hs b{font:700 24px/1.1 'Barlow Condensed',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile .ic{background:rgba(244,180,0,.14);color:#f4b400}}
+/* Serviços executados */
+.exsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.exsum .es{border-radius:12px;padding:12px 14px;color:#fff}.exsum .es small{display:block;font-size:13px;opacity:.9}.exsum .es b{font:700 26px/1.1 'Barlow Condensed',system-ui,sans-serif}.exsum .es span{font-size:13px;opacity:.9}
+.exsum .es.tot{grid-column:1/-1;background:linear-gradient(140deg,#1d3b63,#0e1f35)}.exsum .es.tot b{color:#f4b400;font-size:32px}
+.exsum .es.ok{background:#1f7a3a}.exsum .es.wt{background:#b86e00}
+.exf{margin-top:0}.exf button{padding:10px}
+.ap.ex{border-left:6px solid #e08a00}.ap.ex.paid{border-left-color:#1f7a3a}
+.paytgl button{font-size:15px;padding:10px 6px}
+.paytgl button[data-a="paid"][aria-pressed="true"]{background:#1f7a3a;border-color:#1f7a3a;color:#fff}
+.paytgl button[data-a="wait"][aria-pressed="true"]{background:#e08a00;border-color:#e08a00;color:#fff}
+.exl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}.exl a.link{display:inline-block}
+.badge.e{background:#1f7a3a;color:#fff}.badge.w{background:#e08a00;color:#fff}
 [hidden]{display:none!important}
-@media print{header,.tabs,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
+@media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><h1>Orçamentos elétricos</h1><div class="muted" id="coName">Mão de obra e materiais</div></header>
-<div class="tabs" role="tablist">
-<button role="tab" aria-selected="true" data-tab="orc">Orçamento</button>
-<button role="tab" aria-selected="false" data-tab="prev">Prévia</button>
-<button role="tab" aria-selected="false" data-tab="saved">Salvos</button>
-<button role="tab" aria-selected="false" data-tab="aprov" hidden>Aprovados</button>
-<button role="tab" aria-selected="false" data-tab="agenda" hidden>Agenda</button>
-<button role="tab" aria-selected="false" data-tab="pre">Preços</button>
-<button role="tab" aria-selected="false" data-tab="bk">Backup</button>
-</div>
+<nav class="bnav" id="bnav" aria-label="Menu"><button type="button" data-tab="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button type="button" data-tab="orc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg><span>Orçamento</span></button><button type="button" data-tab="saved" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Salvos</span></button><button type="button" data-tab="aprov" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Executados</span></button><button type="button" data-tab="pre" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg><span>Preços</span></button></nav>
 <div class="note" id="upd" hidden>Nova versão do aplicativo disponível.<button class="link" type="button" id="updGo">Atualizar agora</button></div>
 
-<section id="tab-orc">
-<div id="form">
+<section id="tab-home" hidden>
+<div class="hero">
+<div class="htop"><div class="hlogo" id="hLogo"></div><div class="hid"><div class="hname" id="hName"></div><div class="hsub" id="hSub"></div></div></div>
+<div class="hgreet"><b id="hHi"></b> <span id="hDate"></span></div>
+</div>
 <div class="note" id="autoNew" hidden>O último orçamento não estava salvo e foi guardado em <b>Salvos</b>. A tela foi limpa para um novo orçamento.</div>
+<div class="note" id="hBk" hidden><span id="hBkTxt"></span><button class="link" type="button" data-go="bk">Fazer backup agora</button></div>
+<button class="hnew" type="button" id="hNew"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></svg></span><span><b>Novo orçamento</b><small>Monte e envie na hora, com ou sem internet</small></span></button>
+<button class="hcont" type="button" id="hCont" hidden><span class="sub">Orçamento em andamento</span><b id="hContN"></b><span class="go">Continuar ›</span></button>
+<div class="hgrid">
+<button class="tile" type="button" data-go="saved"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>Orçamentos salvos</b><small id="hSv"></small></button>
+<button class="tile" type="button" data-go="aprov"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>Serviços executados</b><small id="hEx"></small></button>
+<button class="tile" type="button" data-go="pre"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><b>Preços e serviços</b><small>Tabela, empresa e logo</small></button>
+<button class="tile" type="button" data-go="bk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><b>Backup</b><small id="hBkS"></small></button>
+</div>
+<h3 class="sec">Resumo do mês</h3>
+<div class="hstats">
+<button class="hs" type="button" data-go="aprov" data-per="m"><small>Executado no mês</small><b id="hMon"></b><span id="hMonN"></span></button>
+<button class="hs warn" type="button" data-go="aprov" data-f="wait"><small>A receber</small><b id="hWait"></b><span id="hWaitN"></span></button>
+</div>
+</section>
+
+<section id="tab-orc" hidden>
+<div id="form">
 <div class="newtop" id="newTop" hidden><div class="sub" id="newTopMsg"></div><button class="btn" type="button" id="newq2">Limpar tela / novo</button></div>
 <div class="note" id="banner" hidden>Seus preços ainda estão zerados. Abra a aba Preços e informe o valor de cada serviço e do quilômetro.</div>
 <div class="note" id="bkRemind" hidden><span id="bkRemindTxt"></span><button class="link" type="button" id="bkGo">Fazer backup agora</button></div>
@@ -201,14 +257,14 @@ body.haspbar{padding-bottom:130px}
 <div class="card" id="pdfWrap"><button class="btn primary" type="button" id="pdf">Salvar ou enviar PDF</button><div class="sub" id="pdfmsg" aria-live="polite"></div></div>
 <div class="card" id="waWrap"><h2>Texto para WhatsApp</h2><textarea id="wa" readonly aria-label="Texto do orçamento"></textarea>
 <button class="btn primary" type="button" id="copy">Copiar texto</button><div class="sub" id="copied" aria-live="polite"></div></div>
-<div class="actions"><button class="btn primary" type="button" id="approve" hidden>Cliente aprovou este orçamento</button><div class="sub" id="apMsg" aria-live="polite"></div><button class="btn" type="button" id="back">Voltar e editar</button><button class="btn" type="button" id="newq">Novo orçamento (próximo nº)</button></div>
+<div class="actions"><button class="btn" type="button" id="approve">✓ Marcar como serviço executado</button><div class="sub" id="apMsg" aria-live="polite"></div><button class="btn" type="button" id="back">Voltar e editar</button><button class="btn" type="button" id="newq">Novo orçamento (próximo nº)</button></div>
 </div>
 </div>
 </section>
 
 <section id="tab-saved" hidden>
 <div class="card"><h2>Orçamentos salvos</h2>
-<div class="sub">Salve pelo botão “Salvar orçamento”. Ao gerar o PDF ou aprovar, o orçamento é salvo automaticamente. Toque em “Abrir e editar” para alterar e gerar o PDF de novo.</div>
+<div class="sub">Salve pelo botão “Salvar orçamento”. Ao gerar o PDF, o orçamento é salvo automaticamente. Toque em “Abrir e editar” para alterar e gerar o PDF de novo. Quando terminar o serviço, toque em “Serviço executado”.</div>
 <input type="text" id="svSearch" placeholder="Buscar por nome ou nº" aria-label="Buscar orçamento salvo" autocomplete="off" style="margin-top:10px"></div>
 <div class="note" id="svNote" hidden></div>
 <div id="svList"></div>
@@ -216,9 +272,14 @@ body.haspbar{padding-bottom:130px}
 </section>
 
 <section id="tab-aprov" hidden>
-<div class="stats" id="apSum"></div>
+<div class="card"><h2>Serviços executados</h2>
+<div class="sub">Para incluir um serviço aqui, toque em “Serviço executado” no orçamento, na aba Salvos ou na Prévia.</div>
+<label class="f" for="exPer">Período</label><select id="exPer"><option value="all">Todo o período</option><option value="m">Este mês</option><option value="pm">Mês passado</option><option value="y">Este ano</option></select></div>
+<div class="exsum" id="apSum"></div>
+<div class="tgl exf" id="exF"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="paid" aria-pressed="false">Pagos</button><button type="button" data-f="wait" aria-pressed="false">Aguardando</button></div>
+<input type="text" id="exSearch" placeholder="Buscar por nome, bairro ou nº" aria-label="Buscar serviço" autocomplete="off" style="margin-top:10px">
 <div id="apList"></div>
-<div class="sub">Os orçamentos aprovados ficam salvos neste aparelho e neste navegador.</div>
+<div class="sub">Os serviços executados ficam neste aparelho e entram no backup.</div>
 </section>
 
 <section id="tab-agenda" hidden>
@@ -437,10 +498,12 @@ $('#tab-pre').addEventListener('click',function(e){var t=e.target;
  if(isS)pd.services=pd.services.filter(function(x){return x.id!==id});else pd.materials=pd.materials.filter(function(x){return x.id!==id});
  pdTouch();renderPre()});
 
-var TABS=['orc','prev','saved','aprov','agenda','pre','bk'];
+var TABS=['home','orc','prev','saved','aprov','agenda','pre','bk'];
 function showTab(n){
- document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.tab===n))});
- TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});
+ var nb=n==='prev'?'orc':n==='bk'?'home':n;
+ document.querySelectorAll('#bnav button').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.tab===nb))});
+ TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});$('header').hidden=n==='home';
+ if(n==='home')renderHome();
  if(n==='pre'){if(!pdDirty)pd=null;renderPre();renderPreCl()}
  else if(n==='bk'){renderBk();renderApp()}
  else if(n==='saved')renderSaved();
@@ -449,36 +512,53 @@ function showTab(n){
  else if(n==='prev'){var ok=build();$('#prevAct').hidden=!ok;if(!ok)$('#sheet').innerHTML='<p>Selecione ao menos um serviço ou material na aba Orçamento para ver a prévia.</p>'}
  else{renderSvc();renderExtra();renderCat();sum();bkCheck()}
  window.scrollTo(0,0)}
-document.querySelectorAll('.tabs button').forEach(function(bt){bt.addEventListener('click',function(){showTab(bt.dataset.tab)})});
+document.querySelectorAll('#bnav button').forEach(function(bt){bt.addEventListener('click',function(){showTab(bt.dataset.tab)})});
 function loadAp(){try{var a=JSON.parse(localStorage.getItem('orc_aprov'));if(Array.isArray(a))return a}catch(e){}return[]}
 var ap=loadAp(),rmId=null;
 function saveAp(){try{localStorage.setItem('orc_aprov',JSON.stringify(ap))}catch(e){}}
-function apCard(x){
- return'<div class="ap" data-id="'+esc(x.id)+'"><div class="aph"><span>'+esc(x.date)+(x.no?' · Orçamento nº '+esc(x.no):'')+'</span><b>'+money(x.total)+'</b></div><div class="apn">'+esc(x.name||'Sem nome')+'</div>'+
- (agAddr(x)?'<div class="sub">'+esc(agAddr(x))+'</div>':'')+(x.phone?'<div class="sub">'+esc(x.phone)+'</div>':'')+
- '<div class="chips"><button type="button" class="chip blue'+(x.done?' on':'')+'" aria-pressed="'+!!x.done+'" data-a="done">Serviço executado</button><button type="button" class="chip yel'+(x.pay==='paid'?' on':'')+'" aria-pressed="'+(x.pay==='paid')+'" data-a="paid">Serviço pago</button><button type="button" class="chip red'+(x.pay==='wait'?' on':'')+'" aria-pressed="'+(x.pay==='wait')+'" data-a="wait">Aguardando pagamento</button></div>'+
- (findSaved(x.no)?'<button type="button" class="link" data-a="open">Abrir orçamento</button> &nbsp; ':'')+'<button type="button" class="link" data-a="sched">Agendar serviço</button> &nbsp; <button type="button" class="link" data-a="rm">'+(rmId===x.id?'Toque de novo para remover':'Remover')+'</button></div>'}
+function apDate(x){if(x.dt){var d=new Date(x.dt);if(!isNaN(d))return d}var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x.date||'');return m?new Date(+m[3],m[2]-1,+m[1]):null}
+function inPer(x,p){if(p==='all')return true;var d=apDate(x),n=new Date();if(!d)return false;
+ if(p==='m')return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();
+ if(p==='pm'){var q=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getFullYear()===q.getFullYear()&&d.getMonth()===q.getMonth()}
+ return d.getFullYear()===n.getFullYear()}
+function isPaid(x){return x.pay==='paid'}
+function cliWa(p){var n=String(p||'').replace(/\D/g,'');if(n.length<10)return'';return n.length<=11?'55'+n:n}
+function cobrarMsg(x){return'Olá'+(x.name?', '+x.name.split(' ')[0]:'')+'! Tudo bem? Passando para lembrar do pagamento do serviço elétrico'+(x.no?' (orçamento nº '+x.no+')':'')+', no valor de '+money(x.total).replace(/\u00a0/g,' ')+'. Qualquer dúvida, estou à disposição. Obrigado!\n'+cfg.company}
+var exF='all';
+function apCard(x){var p=isPaid(x),wn=cliWa(x.phone),bai=x.bairro!==undefined?x.bairro:x.addr;
+ return'<div class="ap ex'+(p?' paid':'')+'" data-id="'+esc(x.id)+'"><div class="aph"><span>'+(x.no?'Nº '+esc(x.no)+' · ':'')+esc(x.date)+'</span><b>'+money(x.total)+'</b></div><div class="apn">'+esc(x.name||'Sem nome')+'</div>'+
+ (bai?'<div class="sub">'+esc(bai)+'</div>':'')+
+ '<div class="tgl paytgl"><button type="button" data-a="paid" aria-pressed="'+p+'">✓ Pago</button><button type="button" data-a="wait" aria-pressed="'+!p+'">Aguardando pagamento</button></div>'+
+ '<div class="exl">'+(!p&&wn?'<a class="link" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(cobrarMsg(x))+'">Cobrar no WhatsApp</a>':'')+
+ (findSaved(x.no)?'<button type="button" class="link" data-a="open">Abrir orçamento</button>':'')+'<button type="button" class="link" data-a="rm">'+(rmId===x.id?'Toque de novo para remover':'Remover')+'</button></div></div>'}
 function renderAp(){
- var paid=0,wait=0,pc=0,wc=0,dc=0;
- ap.forEach(function(x){if(x.done)dc++;if(x.pay==='paid'){paid+=x.total;pc++}else if(x.pay==='wait'){wait+=x.total;wc++}});
- $('#apSum').innerHTML='<div class="stat blue"><span>Serviços executados</span><b>'+dc+'</b></div>'+
-  '<div class="stat yel"><span>Pagos<small>'+pc+' serviço(s)</small></span><b>'+money(paid)+'</b></div>'+
-  '<div class="stat red"><span>Aguardando pagamento<small>'+wc+' serviço(s)</small></span><b>'+money(wait)+'</b></div>';
- $('#apList').innerHTML=ap.length?ap.map(apCard).join(''):'<p class="muted">Nenhum orçamento aprovado ainda. Na aba Prévia, toque em “Cliente aprovou este orçamento”.</p>'}
+ var per=$('#exPer').value,f=$('#exSearch').value.trim().toLowerCase(),tot=0,paid=0,wait=0,pc=0,wc=0;
+ var inP=ap.filter(function(x){return inPer(x,per)});
+ inP.forEach(function(x){tot+=x.total;if(isPaid(x)){paid+=x.total;pc++}else{wait+=x.total;wc++}});
+ var pl=function(n){return n+' serviço'+(n===1?'':'s')};
+ $('#apSum').innerHTML='<div class="es tot"><small>Total de serviços executados</small><b>'+money(tot)+'</b> <span>'+pl(inP.length)+'</span></div>'+
+  '<div class="es ok"><small>Recebido</small><b>'+money(paid)+'</b><br><span>'+pl(pc)+'</span></div>'+
+  '<div class="es wt"><small>A receber</small><b>'+money(wait)+'</b><br><span>'+pl(wc)+'</span></div>';
+ document.querySelectorAll('#exF button').forEach(function(bt){bt.setAttribute('aria-pressed',String(bt.dataset.f===exF))});
+ var list=inP.filter(function(x){return(exF==='all'||(exF==='paid')===isPaid(x))&&(!f||[x.name,x.bairro,x.addr,x.no].join(' ').toLowerCase().indexOf(f)>-1)});
+ $('#apList').innerHTML=list.length?list.map(apCard).join(''):'<p class="muted">'+(ap.length?'Nenhum serviço encontrado com esses filtros.':'Nenhum serviço executado ainda. Abra a aba Salvos e toque em “Serviço executado” no orçamento do cliente.')+'</p>'}
+$('#exF').addEventListener('click',function(e){var bt=e.target.closest('[data-f]');if(!bt)return;exF=bt.dataset.f;renderAp()});
+$('#exPer').addEventListener('change',renderAp);$('#exSearch').addEventListener('input',renderAp);
 $('#apList').addEventListener('click',function(e){
  var bt=e.target.closest('[data-a]'),card=e.target.closest('.ap');if(!bt||!card)return;
  var x=ap.filter(function(q){return q.id===card.dataset.id})[0],a=bt.dataset.a;if(!x)return;
- if(a==='sched'){agPrefill(x);return}
  if(a==='open'){var sq=findSaved(x.no);if(sq)openSaved(sq,true);return}
  if(a==='rm'){if(rmId===x.id){ap=ap.filter(function(q){return q.id!==x.id});rmId=null}else{rmId=x.id;setTimeout(function(){if(rmId===x.id){rmId=null;renderAp()}},4000)}}
- else{rmId=null;if(a==='done')x.done=!x.done;else x.pay=x.pay===a?'':a}
+ else{rmId=null;x.pay=a;x.done=true}
  saveAp();renderAp()});
+// Coloca (ou atualiza, pelo nº) um orçamento na lista de serviços executados
+function markDone(o){var x=o.no?ap.filter(function(q){return q.no===o.no})[0]:null,now=new Date();
+ if(x){x.name=o.name;x.addr=o.addr;x.bairro=o.bairro;x.phone=o.phone;x.total=o.total;x.done=true;return false}
+ ap.unshift({id:uid(),no:o.no,date:now.toLocaleDateString('pt-BR'),dt:now.toISOString(),name:o.name,addr:o.addr,bairro:o.bairro,phone:o.phone,total:o.total,done:true,pay:'wait'});return true}
 $('#approve').addEventListener('click',function(){
- var out=$('#apMsg');if(!last)return;
- if(ap.some(function(q){return q.no===last.no&&q.total===last.c.total&&q.name===last.cl.name})){out.textContent='Este orçamento já está na aba Aprovados.';return}
- // Endereço e bairro ficam separados para o agendamento não misturar os dois
- ap.unshift({id:uid(),no:last.no,date:new Date().toLocaleDateString('pt-BR'),name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total,done:false,pay:''});
- saveQuote({});saveAp();out.textContent='';showTab('aprov')});
+ if(!last)return;saveQuote({});
+ markDone({no:last.no,name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total});
+ saveAp();$('#apMsg').textContent='';exF='all';showTab('aprov')});
 function loadCl(){try{var a=JSON.parse(localStorage.getItem('orc_clients'));if(Array.isArray(a))return a}catch(e){}return[]}
 var cl=loadCl();
 function saveCl(){try{localStorage.setItem('orc_clients',JSON.stringify(cl))}catch(e){}}
@@ -627,10 +707,10 @@ function openSaved(q,force){
  var c=calc(),m=$('#msg');
  if(Math.abs(c.total-q.total)>=0.01){m.textContent='Atenção: os preços da tabela mudaram desde que este orçamento foi salvo. Total salvo: '+money(q.total)+'. Total com os preços de hoje: '+money(c.total)+'.';m.hidden=false}
  else{m.textContent='Orçamento nº '+q.no+' aberto. Altere o que precisar e salve ou gere o PDF de novo.';m.hidden=false}}
-function svCard(q){var apv=ap.some(function(x){return x.no===q.no});
+function svCard(q){var apx=ap.filter(function(x){return x.no===q.no})[0];
  return'<div class="ap sv" data-id="'+esc(q.id)+'"><div class="aph"><span>Nº '+esc(q.no)+' · '+esc(stamp(q.updated))+'</span><b>'+money(+q.total||0)+'</b></div><div class="apn">'+esc(q.name||'Sem nome')+'</div>'+(q.addr?'<div class="sub">'+esc(q.addr)+'</div>':'')+
- '<div style="margin-top:6px">'+(q.pdf?'<span class="badge p">PDF gerado</span> ':'')+(apv?'<span class="badge a">Aprovado</span>':'')+'</div>'+
- '<div class="agbtn"><button type="button" class="btn primary" data-s="open">'+(svOpen===q.id?'Toque de novo: o orçamento atual será salvo antes':'Abrir e editar')+'</button><button type="button" class="btn" data-s="rm">'+(svRm===q.id?'Toque de novo para apagar':'Apagar')+'</button></div></div>'}
+ '<div style="margin-top:6px">'+(q.pdf?'<span class="badge p">PDF gerado</span> ':'')+(apx?(isPaid(apx)?'<span class="badge e">Executado · pago</span>':'<span class="badge w">Executado · aguardando pagamento</span>'):'')+'</div>'+
+ '<div class="agbtn"><button type="button" class="btn primary" data-s="open">'+(svOpen===q.id?'Toque de novo: o orçamento atual será salvo antes':'Abrir e editar')+'</button>'+(apx?'':'<button type="button" class="btn" data-s="done">✓ Serviço executado</button>')+'<button type="button" class="btn" data-s="rm">'+(svRm===q.id?'Toque de novo para apagar':'Apagar')+'</button></div></div>'}
 function renderSaved(){var f=$('#svSearch').value.trim().toLowerCase();
  var list=sv.filter(function(q){return!f||String(q.name||'').toLowerCase().indexOf(f)>-1||String(q.no).indexOf(f)>-1});
  $('#svList').innerHTML=list.length?list.map(svCard).join(''):'<p class="muted">'+(sv.length?'Nenhum orçamento encontrado.':'Nenhum orçamento salvo ainda.')+'</p>'}
@@ -638,6 +718,8 @@ $('#svSearch').addEventListener('input',renderSaved);
 $('#svList').addEventListener('click',function(e){var bt=e.target.closest('[data-s]'),card=e.target.closest('.sv');if(!bt||!card)return;
  var q=sv.filter(function(x){return x.id===card.dataset.id})[0];if(!q)return;
  if(bt.dataset.s==='open'){openSaved(q,svOpen===q.id);return}
+ if(bt.dataset.s==='done'){var qb=q.b||{};markDone({no:q.no,name:q.name,addr:qb.addr||'',bairro:qb.bairro||'',phone:qb.phone||'',total:+q.total||0});saveAp();renderSaved();
+  var nt=$('#svNote');nt.textContent='Orçamento nº '+q.no+' foi para Serviços executados, como aguardando pagamento.';nt.hidden=false;return}
  if(svRm===q.id){sv=sv.filter(function(x){return x!==q});svRm=null;saveSv();renderSvState()}else{svRm=q.id;setTimeout(function(){if(svRm===q.id){svRm=null;renderSaved()}},4000)}
  renderSaved()});
 
@@ -666,8 +748,8 @@ var pend=null;
 function renderBk(){$('#bkLast').textContent=cfg.lastBk?'Último backup: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum backup feito ainda neste aparelho.'}
 function bkCheck(){
  var has=sv.length||ap.length||cl.length||ag.length,days=cfg.lastBk?(Date.now()-new Date(cfg.lastBk).getTime())/864e5:Infinity;
- var show=!!has&&days>15;$('#bkRemind').hidden=!show;
- if(show)$('#bkRemindTxt').textContent=cfg.lastBk?'Seu último backup foi há '+Math.floor(days)+' dias.':'Você ainda não fez backup dos seus dados.'}
+ var show=!!has&&days>15;$('#bkRemind').hidden=!show;$('#hBk').hidden=!show;
+ if(show)$('#hBkTxt').textContent=$('#bkRemindTxt').textContent=cfg.lastBk?'Seu último backup foi há '+Math.floor(days)+' dias.':'Você ainda não fez backup dos seus dados.'}
 $('#bkGo').addEventListener('click',function(){showTab('bk')});
 $('#bkExp').addEventListener('click',function(){
  var out=$('#bkMsg'),data={app:'orcamentos-p2',ver:1,date:new Date().toISOString(),cfg:cfg,salvos:sv,aprovados:ap,clientes:cl,agenda:ag};
@@ -711,7 +793,7 @@ $('#bkOkP').addEventListener('click',function(){
 $('#bkOk').addEventListener('click',function(){
  var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
  cfg=fill(cleanCfg(d.cfg));pd=null;pdDirty=false;pdKeep();
- ap=objs(d.aprovados).map(function(x){return{id:sid(x.id),no:str(x.no),date:str(x.date),name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
+ ap=objs(d.aprovados).map(function(x){return{id:sid(x.id),no:str(x.no),date:str(x.date),dt:x.dt&&!isNaN(new Date(x.dt))?new Date(x.dt).toISOString():undefined,name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
  cl=objs(d.clientes).filter(function(x){return x.name}).map(function(x){return{name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc)}});
  ag=objs(d.agenda).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{2}:\d{2}$/.test(x.time)}).map(function(x){return{id:sid(x.id),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),type:x.type==='srv'?'srv':'orc',date:x.date,time:x.time,note:str(x.note),status:x.status==='off'?'off':'on',seq:+x.seq||0,prev:str(x.prev)}});
  sv=objs(d.salvos).filter(function(x){return x.no!=null}).map(function(x){var t=new Date(x.updated);return{id:sid(x.id),no:str(x.no),created:str(x.created),updated:isNaN(t)?new Date().toISOString():t.toISOString(),pdf:x.pdf&&!isNaN(new Date(x.pdf))?str(x.pdf):'',name:str(x.name),addr:str(x.addr),total:+x.total||0,b:cleanB(x.b)}});
@@ -810,6 +892,28 @@ $('#copy').addEventListener('click',function(){var ta=$('#wa'),ok=false;ta.selec
  try{if(navigator.clipboard){navigator.clipboard.writeText(ta.value);ok=true}}catch(e){}
  $('#copied').textContent=ok?'Texto copiado.':'Não foi possível copiar. Segure o texto e escolha Copiar.'});
 
+/* ---------- Início ---------- */
+var BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></svg>';
+function renderHome(){
+ var h=new Date().getHours(),lg=$('#hLogo');
+ if(cfg.logo){lg.className='hlogo';lg.innerHTML='<img src="'+esc(cfg.logo)+'" alt="Logo">'}else{lg.className='hlogo def';lg.innerHTML=BOLT}
+ $('#hName').textContent=cfg.company||'Orçamentos elétricos';
+ $('#hSub').textContent=[cfg.phone,cfg.insta].filter(Boolean).join(' · ')||'Orçamentos elétricos';
+ $('#hHi').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'!';
+ var dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#hDate').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
+ var hc=hasContent();$('#hCont').hidden=!hc;if(hc)$('#hContN').textContent='Nº '+curNo()+(b.name.trim()?' · '+b.name.trim():'')+' · '+money(calc().total);
+ $('#hSv').textContent=sv.length?sv.length+' orçamento'+(sv.length===1?'':'s'):'Nenhum ainda';
+ var mon=ap.filter(function(x){return inPer(x,'m')}),wt=ap.filter(function(x){return!isPaid(x)}),sm=function(a){return a.reduce(function(t,x){return t+x.total},0)};
+ $('#hEx').textContent=ap.length?ap.length+' serviço'+(ap.length===1?'':'s'):'Nenhum ainda';
+ $('#hMon').textContent=money(sm(mon));$('#hMonN').textContent=mon.length+' serviço'+(mon.length===1?'':'s');
+ $('#hWait').textContent=money(sm(wt));$('#hWaitN').textContent=wt.length+' serviço'+(wt.length===1?'':'s');
+ $('#hBkS').textContent=cfg.lastBk?'Último: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum feito ainda';
+ bkCheck()}
+$('#hNew').addEventListener('click',function(){var s2=hasContent()?newQuote():false;showTab('orc');$('#newTopMsg').textContent=s2?'O anterior foi guardado em Salvos.':''});
+$('#hCont').addEventListener('click',function(){showTab('orc')});
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;
+ if(g.dataset.go==='aprov'){exF=g.dataset.f||'all';$('#exPer').value=g.dataset.per||'all';$('#exSearch').value=''}
+ showTab(g.dataset.go)});
 function fillForm(){[['cname','name'],['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc'],['km','km'],['disc','disc'],['acr','acr'],['qno','no']].forEach(function(q){$('#'+q[0]).value=b[q[1]]||''});$('#round').checked=b.round}
 loadDraft();if(!b.no)b.no=String(cfg.nextNo);
 try{var opd=JSON.parse(localStorage.getItem('orc_pd'));if(opd&&Array.isArray(opd.services)&&Array.isArray(opd.materials)){pd=opd;pdDirty=true}}catch(e){}
@@ -817,9 +921,10 @@ fillForm();
 renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
 (function(){var t=0;try{t=+localStorage.getItem('orc_draft_t_prev')||0}catch(e){}
  if(t&&Date.now()-t>IDLE_MS&&hasContent()){var sv2=newQuote();$('#newTopMsg').textContent='';if(sv2){var n=$('#autoNew');n.hidden=false}}})();
+showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.2.3',swReg=null;
+var APP_VER='1.3.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

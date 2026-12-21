@@ -1,6 +1,6 @@
 // Service worker: guarda o aplicativo no aparelho para funcionar sem internet.
 // A cada nova versão do app, mude VERSION aqui e APP_VER no index.html.
-const VERSION = '1.1.1';
+const VERSION = '1.2.0';
 const CACHE = 'orc-p2-' + VERSION;
 const FILES = [
   './',

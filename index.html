@@ -18,7 +18,9 @@
 :root{--bg:#eceff3;--panel:#fff;--ink:#16202b;--muted:#586473;--line:#d3d9e0;--brand:#1d3b63;--accent:#f4b400;--accent-ink:#1a1500;--note:#fff3cc;--note-ink:#5a4300;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--panel:#1a212a;--ink:#e8ecf1;--muted:#9aa6b3;--line:#2c3641;--brand:#0f2a4d;--note:#3a2f0b;--note-ink:#f1d98a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#11161c;--panel:#1a212a;--ink:#e8ecf1;--muted:#9aa6b3;--line:#2c3641;--brand:#0f2a4d;--note:#3a2f0b;--note-ink:#f1d98a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,label,input,select,textarea{touch-action:manipulation}
+.newtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.newtop .btn{width:auto;margin:0;padding:10px 14px;font-size:15px;flex:0 0 auto}.newtop .sub{flex:1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
@@ -143,6 +145,8 @@ body.haspbar{padding-bottom:130px}
 
 <section id="tab-orc">
 <div id="form">
+<div class="note" id="autoNew" hidden>O último orçamento não estava salvo e foi guardado em <b>Salvos</b>. A tela foi limpa para um novo orçamento.</div>
+<div class="newtop" id="newTop" hidden><div class="sub" id="newTopMsg"></div><button class="btn" type="button" id="newq2">Limpar tela / novo</button></div>
 <div class="note" id="banner" hidden>Seus preços ainda estão zerados. Abra a aba Preços e informe o valor de cada serviço e do quilômetro.</div>
 <div class="note" id="bkRemind" hidden><span id="bkRemindTxt"></span><button class="link" type="button" id="bkGo">Fazer backup agora</button></div>
 <div class="card">
@@ -359,7 +363,7 @@ function renderPct(c){['disc','acr'].forEach(function(k){var p=c[k+'P'];
  document.querySelectorAll('.pct[data-k="'+k+'"] button').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.p===p))});
  $('#'+k+'Info').textContent=p?p+'% de '+money(c.sub)+' = '+money(c[k]):''})}
 // Rascunho do orçamento em andamento: volta se a página fechar ou recarregar
-function saveDraft(){try{localStorage.setItem('orc_draft',JSON.stringify(b))}catch(e){}}
+function saveDraft(){try{localStorage.setItem('orc_draft',JSON.stringify(b));localStorage.setItem('orc_draft_t',String(Date.now()))}catch(e){}}
 // Limpa um orçamento vindo do armazenamento ou de um backup
 function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',acr:'',discP:0,acrP:0,name:'',phone:'',addr:'',bairro:'',doc:'',no:''};if(!d||typeof d!=='object')return o;
  ['qty','m'].forEach(function(k){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.keys(d[k]).forEach(function(i){var v=+d[k][i];if(v>0)o[k][i]=v})});
@@ -368,7 +372,8 @@ function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',
  ['km','disc','acr','name','phone','addr','bairro','doc','no'].forEach(function(k){if(typeof d[k]==='string')o[k]=d[k]});
  if(typeof d.round==='boolean')o.round=d.round;
  ['discP','acrP'].forEach(function(k){if([10,20,30].indexOf(+d[k])>-1)o[k]=+d[k]});return o}
-function loadDraft(){try{b=cleanB(JSON.parse(localStorage.getItem('orc_draft')))}catch(e){}}
+var IDLE_MS=30*60*1000;
+function loadDraft(){try{localStorage.setItem('orc_draft_t_prev',localStorage.getItem('orc_draft_t')||'');b=cleanB(JSON.parse(localStorage.getItem('orc_draft')))}catch(e){}}
 
 $('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
 $('#svcList').addEventListener('input',function(e){var mi=e.target.dataset.mi;if(mi){b.m[mi]=num(e.target.value);var sv=cfg.services.filter(function(x){return x.id===mi})[0],inf=e.target.closest('.mt').querySelector('.minfo');if(sv&&inf)inf.textContent=circInfo(sv);sum();return}var id=e.target.dataset.qi;if(!id)return;b.qty[id]=num(e.target.value);
@@ -606,7 +611,7 @@ function saveQuote(o){var no=curNo(),q=findSaved(no),now=new Date().toISOString(
  q.updated=now;q.name=b.name.trim();q.addr=[b.addr,b.bairro].filter(Boolean).join(' - ');q.total=c.total;q.b=cleanB(JSON.parse(JSON.stringify(b)));
  if(o&&o.pdf)q.pdf=now;
  var ok=saveSv();renderSvState();return ok}
-function renderSvState(){var el=$('#svState');if(!el)return;var q=findSaved(curNo());
+function renderSvState(){var nt=$("#newTop");if(nt){nt.hidden=!hasContent();if(!nt.hidden)$("#autoNew").hidden=true;if(nt.hidden)$('#newTopMsg').textContent=''}var el=$('#svState');if(!el)return;var q=findSaved(curNo());
  if(!hasContent()){el.textContent='';el.className='svst';return}
  if(q&&!isDirty()){el.textContent='✓ Orçamento nº '+q.no+' salvo em '+stamp(q.updated);el.className='svst ok'}
  else{el.textContent=q?'Há alterações não salvas no orçamento nº '+q.no:'Orçamento ainda não salvo';el.className='svst no'}}
@@ -790,12 +795,15 @@ function savePdf(){var out=$('#pdfmsg');out.textContent='';
  saveFile(fileName(),blob,function(r){out.textContent={ok:'PDF pronto e salvo.',shared:'PDF pronto.',dl:'PDF gerado. Confira a pasta de downloads.',declined:'Cancelado.',fail:'Não foi possível salvar o PDF neste aparelho.'}[r]})}
 $('#pdf').addEventListener('click',savePdf);
 $('#genpdf').addEventListener('click',function(){if(build()){showTab('prev');savePdf()}});
-$('#newq').addEventListener('click',function(){
- if(hasContent()&&isDirty())saveQuote({});
- cfg.nextNo=(parseInt(last&&last.no,10)||parseInt(b.no,10)||cfg.nextNo||0)+1;save();
+// Começa um orçamento em branco. O que estava na tela vai para Salvos antes de limpar.
+function newQuote(){
+ var had=hasContent(),saved=false;if(had&&isDirty()){saveQuote({});saved=true}
+ if(had)cfg.nextNo=Math.max(cfg.nextNo||1,(parseInt(last&&last.no,10)||parseInt(b.no,10)||0)+1);save();last=null;
  b.qty={};b.m={};b.extra=[];b.mats=[];b.km='';b.disc='';b.acr='';b.discP=0;b.acrP=0;b.name='';b.phone='';b.addr='';b.doc='';b.bairro='';b.no=String(cfg.nextNo);
  ['cname','cphone','caddr','cbairro','cdoc','km','disc','acr'].forEach(function(id){$('#'+id).value=''});$('#qno').value=b.no;
- showTab('orc');renderMats();sum()});
+ renderSvc();renderExtra();renderMats();sum();return saved}
+$('#newq').addEventListener('click',function(){newQuote();showTab('orc')});
+$('#newq2').addEventListener('click',function(){var sv2=newQuote();window.scrollTo(0,0);$('#newTopMsg').textContent=sv2?'O anterior foi guardado em Salvos.':''});
 $('#back').addEventListener('click',function(){showTab('orc')});
 $('#copy').addEventListener('click',function(){var ta=$('#wa'),ok=false;ta.select();
  try{ok=document.execCommand('copy')}catch(e){}
@@ -807,9 +815,11 @@ loadDraft();if(!b.no)b.no=String(cfg.nextNo);
 try{var opd=JSON.parse(localStorage.getItem('orc_pd'));if(opd&&Array.isArray(opd.services)&&Array.isArray(opd.materials)){pd=opd;pdDirty=true}}catch(e){}
 fillForm();
 renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
+(function(){var t=0;try{t=+localStorage.getItem('orc_draft_t_prev')||0}catch(e){}
+ if(t&&Date.now()-t>IDLE_MS&&hasContent()){var sv2=newQuote();$('#newTopMsg').textContent='';if(sv2){var n=$('#autoNew');n.hidden=false}}})();
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.2.2',swReg=null;
+var APP_VER='1.2.3',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

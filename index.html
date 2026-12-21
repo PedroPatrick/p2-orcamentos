@@ -719,6 +719,9 @@ function n2(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumF
 function dsc(i){return i.name+(i.inc?' ('+(i.meters>i.inc?fm(i.meters)+' m':'até '+fm(i.inc)+' m')+')':'')+(i.promo?' (10% de desconto)':'')}
 function qrows(c){return c.items.map(function(i){return[String(i.qty).replace('.',','),i.unit==='metro'?'m':'un',dsc(i),n2(i.amt)]})}
 function mrows(c){return c.mats.map(function(x){return[x.name+(x.client?' (fornecido pelo cliente)':''),fm(x.q)+' '+x.unit]})}
+// O cliente não vê a lista de materiais: só uma linha com o valor total
+var MAT_TXT='Fornecimento de materiais elétricos necessários para a execução do serviço',MAT_CLI='Materiais por conta do cliente';
+function matLine(c){if(!c.mats.length)return null;return c.matsTotal>0?[MAT_TXT,money(c.matsTotal)]:[MAT_CLI,'']}
 function hlines(){return[cfg.doc&&'CPF/CNPJ: '+cfg.doc,cfg.addr,cfg.phone&&'Telefone(s): '+cfg.phone,cfg.email&&'E-mail: '+cfg.email,cfg.insta&&'Instagram: '+cfg.insta].filter(Boolean)}
 var last=null;
 function build(){
@@ -731,12 +734,12 @@ function build(){
  h+='<table class="g3"><tr><td>Orçamento nº: '+esc(L.no)+'</td><td>Emitido em: '+L.date+'</td><td>Válido até: '+L.valid+'</td></tr></table>';
  h+='<table><tr><td colspan="2"><b>Cliente:</b> '+esc(L.cl.name)+'</td></tr><tr><td colspan="2"><b>Endereço:</b> '+esc(L.cl.addr)+'</td></tr><tr><td><b>Fone:</b> '+esc(L.cl.phone)+'</td><td><b>CPF/CNPJ:</b> '+esc(L.cl.doc)+'</td></tr></table>';
  if(c.items.length)h+='<table><thead><tr><th>Quant.</th><th>Unid.</th><th>Descrição</th><th>Total</th></tr></thead><tbody>'+qrows(c).map(function(r){return'<tr><td class="c">'+r[0]+'</td><td class="c">'+r[1]+'</td><td>'+esc(r[2])+'</td><td class="r">'+r[3]+'</td></tr>'}).join('')+'</tbody></table>';
- if(c.mats.length)h+='<div class="msec"><div class="mh">Materiais</div><table class="mt2"><tbody>'+mrows(c).map(function(r){return'<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td></tr>'}).join('')+(c.matsTotal>0?'<tr class="mtot"><td>Total de materiais</td><td class="r">'+money(c.matsTotal)+'</td></tr>':'')+'</tbody></table></div>';
+ var ml=matLine(c);if(ml)h+='<div class="msec"><div class="mh">Materiais</div><table class="mt2"><tbody><tr class="mtot"><td>'+esc(ml[0])+'</td><td class="r">'+ml[1]+'</td></tr></tbody></table></div>';
  h+='<table class="tt"><tr><th>Subtotal</th><th>Desconto</th><th>Acréscimo</th><th>Total</th></tr><tr><td>'+money(c.sub)+'</td><td>'+money(c.disc)+(c.discP?' ('+c.discP+'%)':'')+'</td><td>'+money(c.acr)+(c.acrP?' ('+c.acrP+'%)':'')+'</td><td>'+money(c.total)+'</td></tr></table>';
  if(cfg.obs)h+='<div class="ob"><b>OBSERVAÇÕES</b><div>'+esc(cfg.obs)+'</div></div>';
  var t='*'+cfg.company+'*\nOrçamento nº '+L.no+' - '+L.date+' (válido até '+L.valid+')\n'+(L.cl.name?'Cliente: '+L.cl.name+'\n':'')+'\n';
  c.items.forEach(function(i){t+='• '+lbl(i)+': '+money(i.amt)+'\n'});
- if(c.mats.length){t+='\n*Materiais*\n';c.mats.forEach(function(x){t+='• '+fm(x.q)+' '+x.unit+' - '+x.name+(x.client?' (fornecido pelo cliente)':'')+'\n'});if(c.matsTotal>0)t+='Total de materiais: '+money(c.matsTotal)+'\n'}
+ if(ml)t+='\n*Materiais*\n'+ml[0]+(ml[1]?': '+ml[1]:'')+'\n';
  if(c.disc)t+='\nDesconto'+(c.discP?' ('+c.discP+'%)':'')+': - '+money(c.disc);
  if(c.acr)t+='\nAcréscimo'+(c.acrP?' ('+c.acrP+'%)':'')+': + '+money(c.acr);
  t+='\n*Total: '+money(c.total)+'*'+(cfg.obs?'\n\nObservação: '+cfg.obs:'');
@@ -769,10 +772,7 @@ function makePdf(L){
  if(c.mats.length){
   y+=10;if(y>240){d.addPage();y=14}
   d.setFont('helvetica','bold');d.setFontSize(9);d.setTextColor(70);d.text('MATERIAIS',M,y);d.setTextColor(0);y+=2;d.setDrawColor(40);d.line(M,y,X,y);y+=5.5;
-  d.setFont('helvetica','normal');d.setFontSize(10);d.setDrawColor(200);
-  mrows(c).forEach(function(r){var ls=d.splitTextToSize(r[0],w-40);if(y+ls.length*4.8>275){d.addPage();y=14}d.text(ls,M,y);d.text(r[1],X,y,{align:'right'});y+=ls.length*4.8+1.2;d.line(M,y-3,X,y-3);y+=1.5});
-  if(c.matsTotal>0){d.setFont('helvetica','bold');d.setDrawColor(40);d.line(M,y-1,X,y-1);y+=4;d.text('Total de materiais',M,y);d.text(m(c.matsTotal),X,y,{align:'right'});y+=2}
-  d.setDrawColor(40)}
+  var ml2=matLine(c);d.setFont('helvetica','bold');d.setFontSize(10);var ls2=d.splitTextToSize(ml2[0],w-40);d.text(ls2,M,y);if(ml2[1])d.text(m(c.matsTotal),X,y,{align:'right'});y+=ls2.length*4.8-2}
  y+=6;if(y>235){d.addPage();y=14}
  var tw=w/4;['Subtotal','Desconto','Acréscimo','Total'].forEach(function(t,i){var v=[c.sub,c.disc,c.acr,c.total][i];
   d.setFont('helvetica','bold');d.setFontSize(10);bx(M+i*tw,y,tw,8,235);d.text(t,M+i*tw+tw/2,y+5.4,{align:'center'});
@@ -809,7 +809,7 @@ fillForm();
 renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.2.1',swReg=null;
+var APP_VER='1.2.2',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

@@ -259,7 +259,7 @@ body.haspbar{padding-bottom:130px}
 
 <button class="btn primary" type="button" id="preSave2">Salvar alterações</button>
 <div class="sub" id="preSaveMsg" aria-live="polite" style="margin-top:6px"></div>
-<div class="sub">Os preços ficam salvos neste aparelho e neste navegador.</div>
+<div class="sub">Os preços ficam salvos só neste aparelho. Para usar os mesmos preços no computador e no iPhone: aqui, depois de salvar, vá em <b>Backup → Exportar backup</b>; no outro aparelho, <b>Importar backup → Importar só os preços</b>.</div>
 </section>
 
 <section id="tab-bk" hidden>
@@ -268,7 +268,7 @@ body.haspbar{padding-bottom:130px}
 <div class="sub" id="bkLast" style="margin-top:6px"></div>
 <button class="btn primary" type="button" id="bkExp">Exportar backup</button>
 <button class="btn" type="button" id="bkImp">Importar backup</button><input type="file" id="bkIn" accept=".json,application/json" hidden>
-<div id="bkConfirm" hidden><div class="note" id="bkInfo"></div><button class="btn primary" type="button" id="bkOk">Confirmar importação</button><button class="btn" type="button" id="bkNo">Cancelar</button></div>
+<div id="bkConfirm" hidden><div class="note" id="bkInfo"></div><button class="btn primary" type="button" id="bkOkP">Importar só os preços</button><div class="sub" style="margin:4px 0 8px">Troca serviços, materiais, valores, dados da empresa e logo. Mantém os orçamentos salvos e os clientes deste aparelho.</div><button class="btn" type="button" id="bkOk">Importar tudo</button><div class="sub" style="margin:4px 0 8px">Substitui todos os dados deste aparelho pelos do arquivo.</div><button class="btn" type="button" id="bkNo">Cancelar</button></div>
 <div class="sub" id="bkMsg" aria-live="polite"></div></div>
 <div class="card"><h2>Aplicativo</h2>
 <div class="sub" id="appInfo"></div>
@@ -676,7 +676,7 @@ $('#bkIn').addEventListener('change',function(e){
  rd.onload=function(){var d=null;try{d=JSON.parse(rd.result)}catch(x){}
   if(!d||d.app!=='orcamentos-p2'||!d.cfg||!Array.isArray(d.cfg.services)||!Array.isArray(d.cfg.materials)){out.textContent='Este arquivo não é um backup válido deste aplicativo.';return}
   pend=d;var dt=new Date(d.date),arr=function(a){return Array.isArray(a)?a.length:0};
-  $('#bkInfo').textContent='Backup de '+(isNaN(dt)?'data desconhecida':dt.toLocaleString('pt-BR'))+': '+d.cfg.services.length+' serviço(s), '+arr(d.salvos)+' orçamento(s) salvo(s), '+arr(d.clientes)+' cliente(s), '+arr(d.aprovados)+' aprovado(s) e '+arr(d.agenda)+' agendamento(s). Importar substitui todos os dados atuais deste aparelho.';
+  $('#bkInfo').textContent='Backup de '+(isNaN(dt)?'data desconhecida':dt.toLocaleString('pt-BR'))+': '+d.cfg.services.length+' serviço(s), '+arr(d.salvos)+' orçamento(s) salvo(s), '+arr(d.clientes)+' cliente(s), '+arr(d.aprovados)+' aprovado(s) e '+arr(d.agenda)+' agendamento(s). Escolha o que importar.';
   $('#bkConfirm').hidden=false;$('#bkConfirm').scrollIntoView({block:'center'})};
  rd.onerror=function(){out.textContent='Não foi possível ler o arquivo.'};
  rd.readAsText(f)});
@@ -684,16 +684,28 @@ $('#bkNo').addEventListener('click',function(){pend=null;$('#bkConfirm').hidden=
 function str(v){return v==null?'':String(v)}
 function sid(v){return str(v).replace(/[^\w-]/g,'')||uid()}
 function objs(a){return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'}):[]}
-$('#bkOk').addEventListener('click',function(){
- var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
+function cleanCfg(c){
  // Confere cada campo antes de gravar, para um arquivo alterado não quebrar o app
- var c=d.cfg;
  c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,inc:+s.inc||0,xr:+s.xr||0}});
  c.materials=objs(c.materials).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:s.unit==='m'?'m':'un'}});
  ['company','doc','addr','phone','waself','email','insta','obs'].forEach(function(k){if(c[k]!=null)c[k]=str(c[k])});
  c.kmRate=+c.kmRate||0;c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
  if(!LOGO_OK.test(str(c.logo)))c.logo='';if(c.lastBk&&isNaN(new Date(c.lastBk)))delete c.lastBk;
- cfg=fill(c);pd=null;pdDirty=false;pdKeep();
+ return c}
+var PRICE_KEYS=PRE_KEYS.concat(['logo','logoR']);
+$('#bkOkP').addEventListener('click',function(){
+ var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
+ var c=cleanCfg(d.cfg),n=JSON.parse(JSON.stringify(cfg));
+ PRICE_KEYS.forEach(function(k){if(c[k]!==undefined)n[k]=c[k]});
+ cfg=fill(n);pd=null;pdDirty=false;pdKeep();var ok=save();
+ // Quantidades de itens que não existem mais saem do orçamento aberto
+ var ids={};cfg.services.concat(cfg.materials).forEach(function(x){ids[x.id]=1});
+ Object.keys(b.qty).forEach(function(k){if(!ids[k])delete b.qty[k]});Object.keys(b.m).forEach(function(k){if(!ids[k])delete b.m[k]});
+ renderPre();renderSvc();renderCat();sum();
+ $('#bkMsg').textContent=ok?'Preços importados. Orçamentos salvos e clientes foram mantidos.':'Não coube no armazenamento deste aparelho.'});
+$('#bkOk').addEventListener('click',function(){
+ var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
+ cfg=fill(cleanCfg(d.cfg));pd=null;pdDirty=false;pdKeep();
  ap=objs(d.aprovados).map(function(x){return{id:sid(x.id),no:str(x.no),date:str(x.date),name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
  cl=objs(d.clientes).filter(function(x){return x.name}).map(function(x){return{name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc)}});
  ag=objs(d.agenda).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{2}:\d{2}$/.test(x.time)}).map(function(x){return{id:sid(x.id),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),type:x.type==='srv'?'srv':'orc',date:x.date,time:x.time,note:str(x.note),status:x.status==='off'?'off':'on',seq:+x.seq||0,prev:str(x.prev)}});
@@ -797,7 +809,7 @@ fillForm();
 renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.2.0',swReg=null;
+var APP_VER='1.2.1',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

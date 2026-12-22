@@ -117,7 +117,10 @@ h3.sec{font:600 19px 'Barlow Condensed',system-ui,sans-serif;margin:18px 0 2px;c
 .sv .agbtn .btn{flex:1 1 120px}
 .pct{margin-top:0}
 .pct button{font-size:17px}
-#xForm{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+#xForm,#tForm{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.tchips{flex-wrap:wrap}#tMod button{padding:10px 4px;font-size:15px}.tchips button{flex:1 1 30%;padding:10px 4px}
+.tcalc{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px;line-height:1.5}.tcalc:empty{display:none}.tcalc b{font-size:18px}
+.xrow .xab{display:inline-block;margin-top:2px}
 .xrow .sub{font-style:italic}
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--brand);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.25)}
 .pbar .in{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -214,7 +217,22 @@ body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 <input type="text" id="cdoc" placeholder="CPF/CNPJ (opcional)" aria-label="CPF ou CNPJ do cliente" autocomplete="off">
 </div>
 <div class="card"><h2>Serviços</h2><div id="svcList"></div><div id="extraList"></div>
-<button class="btn" type="button" id="xOpen">+ Adicionar outro serviço</button>
+<div id="xBtns"><button class="btn" type="button" id="xOpen">+ Adicionar outro serviço</button>
+<button class="btn" type="button" id="tOpen">⏱ Serviço por tempo (manutenção, reparo)</button>
+<button class="btn" type="button" id="vAdd">+ Visita técnica / diagnóstico</button></div>
+<div id="tForm" hidden>
+<h3 class="sec" style="margin-top:12px">Serviço por tempo</h3>
+<label class="f" for="t_name">Descrição (o cliente vê)</label><input type="text" id="t_name" placeholder="Ex.: Reparo em cabo do chuveiro" autocomplete="off">
+<label class="f">Tempo estimado</label>
+<div class="tgl tchips" id="tH"><button type="button" data-h="0.5">30 min</button><button type="button" data-h="1">1 h</button><button type="button" data-h="1.5">1h30</button><button type="button" data-h="2">2 h</button><button type="button" data-h="3">3 h</button><button type="button" data-h="4">4 h</button></div>
+<input type="text" id="t_hours" inputmode="decimal" placeholder="Ou digite as horas (ex.: 2,5)" style="margin-top:8px">
+<label class="f">Condições</label>
+<div class="tgl" id="tMod"><button type="button" data-m="hard" aria-pressed="false">Difícil</button><button type="button" data-m="urg" aria-pressed="false">Urgente</button><button type="button" data-m="min" aria-pressed="false">Mínimo</button></div>
+<div class="sub" style="margin-top:4px">Difícil: escada alta, forro, local apertado, instalação antiga. Urgente: noite, fim de semana, feriado. Mínimo: garante o valor mínimo da visita; já vem ligado quando é o único serviço do orçamento.</div>
+<div class="tcalc" id="tCalc"></div>
+<label class="f" for="t_price">Valor final (R$), pode ajustar</label><input type="text" id="t_price" inputmode="decimal" placeholder="0,00">
+<div class="two"><button class="btn" type="button" id="t_cancel">Cancelar</button><button class="btn primary" type="button" id="t_add">Adicionar</button></div>
+<div class="sub" id="t_msg" aria-live="polite"></div></div>
 <div id="xForm" hidden>
 <label class="f" for="x_name">Serviço</label><input type="text" id="x_name" placeholder="Ex.: Instalação de chuveiro" autocomplete="off">
 <div class="two"><div><label class="f" for="x_price">Valor (R$)</label><input type="text" id="x_price" inputmode="decimal" placeholder="0,00"></div>
@@ -318,6 +336,20 @@ body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 <label class="f" for="kmRate">Valor por quilômetro (R$)</label><input type="text" id="kmRate" inputmode="decimal" placeholder="0,00">
 <div class="sub">Esse valor é usado só nas contas. O cliente nunca vê.</div>
 <label class="f" for="obs">Observação no orçamento</label><textarea id="obs" style="min-height:90px"></textarea></div>
+<div class="card"><h2>Serviços por tempo</h2>
+<div class="sub">Para manutenção, reparo e serviços fora da tabela. No orçamento, use “Serviço por tempo”. O cliente vê só a descrição e o valor.</div>
+<div class="two"><div><label class="f" for="e_hr">Valor da hora técnica (R$)</label><input type="text" id="e_hr" data-cfg="hourRate" data-n="1" inputmode="decimal"></div>
+<div><label class="f" for="e_min">Valor mínimo / visita (R$)</label><input type="text" id="e_min" data-cfg="minVisit" data-n="1" inputmode="decimal"></div></div>
+<div class="two"><div><label class="f" for="e_hard">Adicional difícil (%)</label><input type="text" id="e_hard" data-cfg="addHard" data-n="1" inputmode="decimal"></div>
+<div><label class="f" for="e_urg">Adicional urgente (%)</label><input type="text" id="e_urg" data-cfg="addUrg" data-n="1" inputmode="decimal"></div></div>
+<button class="link" type="button" id="hcOpen">Não sei meu valor da hora: calcular</button>
+<div id="hcBox" hidden>
+<label class="f" for="hc_inc">Quanto quer ganhar por mês (R$)</label><input type="text" id="hc_inc" inputmode="decimal" placeholder="Ex.: 5.000">
+<label class="f" for="hc_cost">Custos do mês: combustível, MEI, celular, ferramentas (R$)</label><input type="text" id="hc_cost" inputmode="decimal" placeholder="Ex.: 1.500">
+<label class="f" for="hc_h">Horas que você cobra por mês</label><input type="text" id="hc_h" inputmode="decimal" value="110">
+<div class="sub">Não conte o mês inteiro: parte do tempo vai em deslocamento, compras e orçamentos. Cerca de 5 a 6 horas por dia útil dá umas 110 horas.</div>
+<div class="tcalc" id="hcRes"></div>
+<button class="btn" type="button" id="hcUse" hidden>Usar este valor da hora</button></div></div>
 <div class="card"><h2>Serviços e mão de obra</h2><div id="preSvc"></div><button class="btn" type="button" id="addSvc">Adicionar serviço</button></div>
 <div class="card"><h2>Materiais cadastrados</h2><div class="sub">Informe se o preço é por unidade ou por metro. Ao digitar o nome no orçamento, o preço e a unidade já vêm preenchidos.</div><div id="preMat"></div><button class="btn" type="button" id="addPreMat">Adicionar material</button></div>
 <div class="card"><h2>Clientes salvos</h2><div class="sub">Guardados ao ver a prévia do orçamento. Ao digitar o nome no orçamento, os dados do cliente são preenchidos.</div><div id="preCl"></div></div>
@@ -358,7 +390,7 @@ var dec=function(n){return n?String(n).replace('.',','):''};
 var PROMO=/lâmpada|luminária|tomada/i;
 var OLDOBS='O valor poderá sofrer ajuste caso haja dificuldade não identificada no ato da visita ou acréscimo de serviço durante a execução.';
 var OBS=OLDOBS+' Todos os trabalhos são realizados seguindo rigorosamente as normas elétricas vigentes, mantendo sempre o padrão exigido para garantir segurança e qualidade.';
-var DEFS={company:'P2 Elétrica | Técnico Eletricista',doc:'',addr:'Avenida F, 601, Jd. Primavera',phone:'(38) 9 8808-8316',email:'',insta:'@p2_eletrica',validity:10,nextNo:8,logo:'',logoR:1};
+var DEFS={company:'P2 Elétrica | Técnico Eletricista',doc:'',addr:'Avenida F, 601, Jd. Primavera',phone:'(38) 9 8808-8316',email:'',insta:'@p2_eletrica',validity:10,nextNo:8,logo:'',logoR:1,hourRate:60,minVisit:100,addHard:25,addUrg:50};
 function seed(){return{v:3,obs:OBS,company:'',kmRate:1,materials:[],services:[['Troca de lâmpada',18],['Instalação de lâmpada',28],['Instalação de tomada simples',41],['Instalação de tomada dupla',48],['Instalação de tomada tripla',54],['Troca de disjuntor monopolar',90],['Troca de disjuntor bipolar',120],['Troca de disjuntor tripolar',160],['Montagem de infraestrutura',18,'metro'],['Sensor de presença',45],['Corte no gesso para instalar lâmpada',0],['Corte em parede de alvenaria',0]].map(function(a){return{id:uid(),name:a[0],price:a[1],unit:a[2]||'',promo:PROMO.test(a[0])}})}}
 function load(){try{var c=JSON.parse(localStorage.getItem('orc_cfg2'));if(c&&Array.isArray(c.services)&&Array.isArray(c.materials)){if(!c.v){c.v=2;if(!c.kmRate)c.kmRate=1}if(c.v<3){c.v=3;c.services.forEach(function(s){s.promo=PROMO.test(s.name)})}if(typeof c.obs!=='string')c.obs=OBS;return c}}catch(e){}return seed()}
 function save(){try{localStorage.setItem('orc_cfg2',JSON.stringify(cfg));return true}catch(e){return false}}
@@ -384,7 +416,7 @@ function renderMats(){
 function renderCat(){$('#matcat').innerHTML=cfg.materials.filter(function(m){return m.name}).map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')}
 function prow(s,k){return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome" value="'+esc(s.name)+'"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="0,00" value="'+esc(dec(s.price))+'"><button type="button" class="x" data-rm aria-label="Remover">×</button>'+(k==='m'?'<div style="grid-column:1/-1"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(s.unit==='m'?'':' selected')+'>Cobrado por unidade</option><option value="m"'+(s.unit==='m'?' selected':'')+'>Cobrado por metro</option></select></div>':'')+(k==='s'?'<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" data-f="inc" inputmode="decimal" aria-label="Metros inclusos" placeholder="Metros inclusos (circuitos)" value="'+(s.inc?esc(dec(s.inc)):'')+'"><input type="text" data-f="xr" inputmode="decimal" aria-label="Valor do metro extra" placeholder="Metro extra R$ (vazio = proporcional)" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div><label class="chk" style="grid-column:1/-1"><input type="checkbox" data-f="promo"'+(s.promo?' checked':'')+'> 10% de desconto acima de 5 unidades</label>':'')+'</div>'}
 function renderPre(){var P=pd||cfg;
- $('#company').value=P.company;$('#kmRate').value=dec(P.kmRate);$('#obs').value=P.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=P[el.dataset.cfg];el.value=v==null?'':v});
+ $('#company').value=P.company;$('#kmRate').value=dec(P.kmRate);$('#obs').value=P.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=P[el.dataset.cfg];el.value=v==null?'':el.dataset.n?dec(v):v});
  $('#preSvc').innerHTML=P.services.map(function(s){return prow(s,'s')}).join('');
  $('#preMat').innerHTML=P.materials.map(function(s){return prow(s,'m')}).join('');
  $('#preClaude').hidden=!IN_CLAUDE;renderPreBar();
@@ -393,7 +425,7 @@ function renderPre(){var P=pd||cfg;
 
 function calc(){
  var items=cfg.services.filter(function(s){return(b.qty[s.id]||0)>0}).map(function(s){var q=b.qty[s.id],pr=!!s.promo&&q>5,m=s.inc>0?(b.m[s.id]>0?b.m[s.id]:s.inc):0,up=s.price+(s.inc>0?Math.max(0,m-s.inc)*exRate(s):0),gross=q*up;return{name:s.name,qty:q,unit:s.unit||'',inc:s.inc||0,meters:m,promo:pr,off:pr?gross*0.1:0,labor:pr?gross*0.9:gross}});
- b.extra.forEach(function(e){if(e.price>0)items.push({name:e.name,qty:e.qty,unit:'',promo:false,off:0,labor:e.qty*e.price})});
+ b.extra.forEach(function(e){if(e.price>0)items.push({name:e.name+(e.ab?' (abatida no valor do serviço)':''),qty:e.qty,unit:'',promo:false,off:0,labor:e.ab?0:e.qty*e.price})});
  var labor=items.reduce(function(a,i){return a+i.labor},0);
  var mats=b.mats.filter(function(m){return m.name.trim()}).map(function(m){var q=num(m.qty),p=num(m.price);return{name:m.name.trim(),q:q,p:p,unit:m.unit==='m'?'m':'un',client:m.client,amt:q*p}});
  var matsTotal=mats.reduce(function(a,m){return a+(m.client?0:m.amt)},0);
@@ -428,7 +460,7 @@ function saveDraft(){try{localStorage.setItem('orc_draft',JSON.stringify(b));loc
 // Limpa um orçamento vindo do armazenamento ou de um backup
 function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',acr:'',discP:0,acrP:0,name:'',phone:'',addr:'',bairro:'',doc:'',no:''};if(!d||typeof d!=='object')return o;
  ['qty','m'].forEach(function(k){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.keys(d[k]).forEach(function(i){var v=+d[k][i];if(v>0)o[k][i]=v})});
- if(Array.isArray(d.extra))o.extra=d.extra.filter(function(x){return x&&typeof x==='object'}).map(function(x){return{name:String(x.name||''),price:+x.price||0,qty:+x.qty||1}});
+ if(Array.isArray(d.extra))o.extra=d.extra.filter(function(x){return x&&typeof x==='object'}).map(function(x){var o2={name:String(x.name||''),price:+x.price||0,qty:+x.qty||1};if(x.t)o2.t=String(x.t);if(x.v)o2.v=true;if(x.ab)o2.ab=true;return o2});
  if(Array.isArray(d.mats))o.mats=d.mats.filter(function(x){return x&&typeof x==='object'}).map(function(x){return{name:String(x.name||''),qty:String(x.qty==null?'':x.qty),unit:x.unit==='m'?'m':'un',price:String(x.price==null?'':x.price),client:!!x.client}});
  ['km','disc','acr','name','phone','addr','bairro','doc','no'].forEach(function(k){if(typeof d[k]==='string')o[k]=d[k]});
  if(typeof d.round==='boolean')o.round=d.round;
@@ -460,7 +492,7 @@ document.querySelectorAll('.pct').forEach(function(el){el.addEventListener('clic
 ['disc','acr'].forEach(function(k){$('#'+k).addEventListener('input',function(){if(num(b[k])>0&&b[k+'P']){b[k+'P']=0;sum()}})});
 
 /* ---------- Preços: as alterações ficam pendentes até tocar em "Salvar alterações" ---------- */
-var PRE_KEYS=['company','doc','addr','phone','waself','email','insta','validity','kmRate','obs','services','materials'];
+var PRE_KEYS=['company','doc','addr','phone','waself','email','insta','validity','kmRate','obs','services','materials','hourRate','minVisit','addHard','addUrg'];
 var pd=null,pdDirty=false;
 function pdFrom(c){var o={};PRE_KEYS.forEach(function(k){o[k]=c[k]});return JSON.parse(JSON.stringify(o))}
 function pdStart(){if(!pd)pd=pdFrom(cfg)}
@@ -484,7 +516,7 @@ $('#preSave').addEventListener('click',pdSave);$('#preSave2').addEventListener('
 $('#tab-pre').addEventListener('input',function(e){var t=e.target;
  if(t.id==='logoIn')return;
  if(t.dataset.cfg||t.id==='obs'||t.id==='company'||t.id==='kmRate'||t.closest('.prow'))pdStart();else return;
- if(t.dataset.cfg){pd[t.dataset.cfg]=t.dataset.cfg==='validity'?(num(t.value)||10):t.value;pdTouch();return}
+ if(t.dataset.cfg){pd[t.dataset.cfg]=t.dataset.cfg==='validity'?(num(t.value)||10):t.dataset.n?num(t.value):t.value;pdTouch();return}
  if(t.id==='obs'){pd.obs=t.value;pdTouch();return}
  if(t.id==='company'){pd.company=t.value;pdTouch();return}
  if(t.id==='kmRate'){pd.kmRate=num(t.value);pdTouch();return}
@@ -662,8 +694,8 @@ $('#agList').addEventListener('click',function(e){
  else if(g==='rsave'){var nd=card.querySelector('[data-rd]').value,nt2=card.querySelector('[data-rt]').value;if(nd&&nt2){if(nd!==x.date||nt2!==x.time){x.prev=fd(x.date)+' '+x.time;x.date=nd;x.time=nt2;x.seq=(x.seq||0)+1;saveAg()}rmkId=null}}
  renderAg()});
 function renderExtra(){
- $('#extraList').innerHTML=b.extra.map(function(e,i){return'<div class="row on xrow"><div><div class="nm">'+esc(e.name)+'</div><div class="sub">Outro serviço · '+String(e.qty).replace('.',',')+' × '+money(e.price)+' = '+money(e.qty*e.price)+'</div></div><button type="button" class="x" data-xrm="'+i+'" aria-label="Remover '+esc(e.name)+'">×</button></div>'}).join('')}
-function xShow(on){$('#xForm').hidden=!on;$('#xOpen').hidden=on;$('#x_msg').textContent='';if(on)$('#x_name').focus()}
+ $('#extraList').innerHTML=b.extra.map(function(e,i){return'<div class="row on xrow"><div><div class="nm">'+esc(e.name)+'</div><div class="sub">'+(e.t?'Por tempo · '+esc(e.t)+' · '+money(e.price):e.v?(e.ab?'Visita abatida: o cliente vê R$ 0,00':'Visita técnica · '+money(e.price)):'Outro serviço · '+String(e.qty).replace('.',',')+' × '+money(e.price)+' = '+money(e.qty*e.price))+'</div>'+(e.v?'<label class="chk xab"><input type="checkbox" data-xab="'+i+'"'+(e.ab?' checked':'')+'> Abater (cliente fechou o serviço)</label>':'')+'</div><button type="button" class="x" data-xrm="'+i+'" aria-label="Remover '+esc(e.name)+'">×</button></div>'}).join('')}
+function xShow(on){$('#xForm').hidden=!on;$('#xBtns').hidden=on;$('#x_msg').textContent='';if(on)$('#x_name').focus()}
 $('#xOpen').addEventListener('click',function(){xShow(true)});
 $('#x_cancel').addEventListener('click',function(){$('#x_name').value='';$('#x_price').value='';$('#x_qty').value='1';$('#x_save').checked=false;xShow(false)});
 $('#x_add').addEventListener('click',function(){
@@ -673,6 +705,48 @@ $('#x_add').addEventListener('click',function(){
  if($('#x_save').checked){var ns={id:uid(),name:name,price:price,unit:'',promo:false};cfg.services.push(ns);save();if(pd){pd.services.push(JSON.parse(JSON.stringify(ns)));pdKeep()}}
  $('#x_name').value='';$('#x_price').value='';$('#x_qty').value='1';$('#x_save').checked=false;
  xShow(false);renderExtra();sum()});
+$('#extraList').addEventListener('change',function(e){var c=e.target.closest('[data-xab]');if(!c)return;var x=b.extra[Number(c.dataset.xab)];if(x){x.ab=c.checked;renderExtra();sum()}});
+/* ---------- Serviço por tempo e visita técnica ---------- */
+var tst={h:0,hard:false,urg:false,min:true},tAuto='';
+function fmH(h){var H=Math.floor(h),M=Math.round((h-H)*60);return H?(M?H+'h'+String(M).padStart(2,'0'):H+' h'):M+' min'}
+function tCalc(){
+ var hr=+cfg.hourRate||0,mn=+cfg.minVisit||0,h=tst.h,el=$('#tCalc');
+ if(!hr){el.innerHTML='Informe o <b>valor da hora técnica</b> na aba Preços, no quadro “Serviços por tempo”.';return 0}
+ if(!h){el.innerHTML='Escolha o tempo estimado.';return 0}
+ var base=h*hr,pc=(tst.hard?+cfg.addHard||0:0)+(tst.urg?+cfg.addUrg||0:0),v=base*(1+pc/100),fin=tst.min?Math.max(v,mn):v,r=Math.ceil(fin/5-1e-9)*5;
+ var l=[fmH(h)+' × '+money(hr)+' = '+money(base)];
+ if(pc)l.push('+ '+pc+'% ('+[tst.hard&&'difícil',tst.urg&&'urgente'].filter(Boolean).join(' e ')+') = '+money(v));
+ if(tst.min&&mn>v)l.push('Abaixo do mínimo: vale o mínimo de '+money(mn));
+ l.push('<b>Valor sugerido: '+money(r)+'</b>'+(Math.abs(r-fin)>0.001?' (arredondado)':''));
+ el.innerHTML=l.join('<br>');return r}
+function tRefresh(){
+ var typed=num($('#t_hours').value)>0;
+ document.querySelectorAll('#tH [data-h]').forEach(function(bt){bt.setAttribute('aria-pressed',String(!typed&&+bt.dataset.h===tst.h))});
+ document.querySelectorAll('#tMod [data-m]').forEach(function(bt){bt.setAttribute('aria-pressed',String(!!tst[bt.dataset.m]));bt.textContent=bt.dataset.m==='hard'?'Difícil +'+(cfg.addHard||0)+'%':bt.dataset.m==='urg'?'Urgente +'+(cfg.addUrg||0)+'%':'Mínimo '+money(+cfg.minVisit||0)});
+ var r=tCalc(),pi=$('#t_price');if(r&&(!pi.value||pi.value===tAuto)){tAuto=dec(r);pi.value=tAuto}}
+function tShow(on){$('#tForm').hidden=!on;$('#xBtns').hidden=on;$('#t_msg').textContent='';if(on){tst.min=!calc().items.some(function(i){return i.labor>0});tRefresh();$('#t_name').focus()}}
+function tReset(){tst={h:0,hard:false,urg:false,min:true};tAuto='';['t_name','t_hours','t_price'].forEach(function(id){$('#'+id).value=''})}
+$('#tOpen').addEventListener('click',function(){tShow(true)});
+$('#t_cancel').addEventListener('click',function(){tReset();tShow(false)});
+$('#tH').addEventListener('click',function(e){var bt=e.target.closest('[data-h]');if(!bt)return;tst.h=+bt.dataset.h;$('#t_hours').value='';tRefresh()});
+$('#t_hours').addEventListener('input',function(e){var v=num(e.target.value);if(v>0)tst.h=v;tRefresh()});
+$('#tMod').addEventListener('click',function(e){var bt=e.target.closest('[data-m]');if(!bt)return;tst[bt.dataset.m]=!tst[bt.dataset.m];tRefresh()});
+$('#t_add').addEventListener('click',function(){
+ var name=$('#t_name').value.trim(),price=num($('#t_price').value),msg=$('#t_msg');
+ if(!name){msg.textContent='Escreva a descrição do serviço.';return}
+ if(!price){msg.textContent='Escolha o tempo ou informe o valor.';return}
+ b.extra.push({name:name,price:price,qty:1,t:(tst.h?fmH(tst.h):'valor manual')+(tst.hard?' · difícil':'')+(tst.urg?' · urgente':'')});
+ tReset();tShow(false);renderExtra();sum()});
+$('#vAdd').addEventListener('click',function(){
+ if(b.extra.some(function(x){return x.v}))return;
+ b.extra.push({name:'Visita técnica / diagnóstico',price:+cfg.minVisit||0,qty:1,v:true});renderExtra();sum()});
+/* Calculadora do valor da hora (aba Preços) */
+function hcCalc(){var inc=num($('#hc_inc').value),cost=num($('#hc_cost').value),h=num($('#hc_h').value),el=$('#hcRes');
+ if(!inc||!h){el.innerHTML='';$('#hcUse').hidden=true;return 0}
+ var v=Math.ceil((inc+cost)/h/5-1e-9)*5;el.innerHTML='('+money(inc)+' + '+money(cost)+') ÷ '+String(h).replace('.',',')+' h = '+money((inc+cost)/h)+'<br><b>Valor da hora sugerido: '+money(v)+'</b>';$('#hcUse').hidden=false;return v}
+$('#hcOpen').addEventListener('click',function(){$('#hcBox').hidden=!$('#hcBox').hidden});
+['hc_inc','hc_cost','hc_h'].forEach(function(id){$('#'+id).addEventListener('input',hcCalc)});
+$('#hcUse').addEventListener('click',function(){var v=hcCalc();if(!v)return;pdStart();pd.hourRate=v;pdTouch();$('#e_hr').value=dec(v);$('#hcRes').innerHTML+='<br>Valor colocado no campo. Toque em <b>Salvar alterações</b>.'});
 $('#extraList').addEventListener('click',function(e){var bt=e.target.closest('[data-xrm]');if(!bt)return;b.extra.splice(Number(bt.dataset.xrm),1);renderExtra();sum()});
 
 /* ---------- Orçamentos salvos ---------- */
@@ -776,7 +850,7 @@ function cleanCfg(c){
  c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,inc:+s.inc||0,xr:+s.xr||0}});
  c.materials=objs(c.materials).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:s.unit==='m'?'m':'un'}});
  ['company','doc','addr','phone','waself','email','insta','obs'].forEach(function(k){if(c[k]!=null)c[k]=str(c[k])});
- c.kmRate=+c.kmRate||0;c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
+ c.kmRate=+c.kmRate||0;['hourRate','minVisit','addHard','addUrg'].forEach(function(k){if(c[k]!=null)c[k]=Math.max(0,+c[k]||0)});c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
  if(!LOGO_OK.test(str(c.logo)))c.logo='';if(c.lastBk&&isNaN(new Date(c.lastBk)))delete c.lastBk;
  return c}
 var PRICE_KEYS=PRE_KEYS.concat(['logo','logoR']);
@@ -924,7 +998,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.3.0',swReg=null;
+var APP_VER='1.4.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

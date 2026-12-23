@@ -171,6 +171,11 @@ body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .paytgl button[data-a="wait"][aria-pressed="true"]{background:#e08a00;border-color:#e08a00;color:#fff}
 .exl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}.exl a.link{display:inline-block}
 .badge.e{background:#1f7a3a;color:#fff}.badge.w{background:#e08a00;color:#fff}
+.fin{margin-top:8px;padding-top:4px;border-top:1px dashed var(--line)}.fin label.f{margin-top:4px}.finl{margin-top:8px}
+.bal{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bal .bt{font:600 18px 'Barlow Condensed',system-ui,sans-serif;margin-bottom:4px}.bal .l{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+.bal .l.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:700;font-size:17px;color:#1f7a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bal .l.tot{color:#6fd08c}}
 [hidden]{display:none!important}
 @media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
@@ -440,6 +445,7 @@ function calc(){
 }
 function lbl(i){var q=String(i.qty).replace('.',','),nm=dsc(i);return i.unit==='metro'?q+' m de '+nm:(i.qty>1?q+'x '+nm:nm)}
 function sum(){
+ if(!hasContent()&&(b.sid||findSaved(curNo()))){b.sid='';b.no=String(freshNo());$('#qno').value=b.no}
  var c=calc();
  $('#banner').hidden=cfg.services.some(function(s){return s.price>0})||cfg.kmRate>0;
  $('#kmInfo').textContent=c.km?('Percurso total: '+String(c.km).replace('.',',')+' km'+(cfg.kmRate?'':'. Defina o valor por km na aba Preços.')):'';
@@ -462,7 +468,7 @@ function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',
  ['qty','m'].forEach(function(k){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.keys(d[k]).forEach(function(i){var v=+d[k][i];if(v>0)o[k][i]=v})});
  if(Array.isArray(d.extra))o.extra=d.extra.filter(function(x){return x&&typeof x==='object'}).map(function(x){var o2={name:String(x.name||''),price:+x.price||0,qty:+x.qty||1};if(x.t)o2.t=String(x.t);if(x.v)o2.v=true;if(x.ab)o2.ab=true;return o2});
  if(Array.isArray(d.mats))o.mats=d.mats.filter(function(x){return x&&typeof x==='object'}).map(function(x){return{name:String(x.name||''),qty:String(x.qty==null?'':x.qty),unit:x.unit==='m'?'m':'un',price:String(x.price==null?'':x.price),client:!!x.client}});
- ['km','disc','acr','name','phone','addr','bairro','doc','no'].forEach(function(k){if(typeof d[k]==='string')o[k]=d[k]});
+ ['km','disc','acr','name','phone','addr','bairro','doc','no','sid'].forEach(function(k){if(typeof d[k]==='string')o[k]=d[k]});
  if(typeof d.round==='boolean')o.round=d.round;
  ['discP','acrP'].forEach(function(k){if([10,20,30].indexOf(+d[k])>-1)o[k]=+d[k]});return o}
 var IDLE_MS=30*60*1000;
@@ -554,6 +560,9 @@ function inPer(x,p){if(p==='all')return true;var d=apDate(x),n=new Date();if(!d)
  if(p==='pm'){var q=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getFullYear()===q.getFullYear()&&d.getMonth()===q.getMonth()}
  return d.getFullYear()===n.getFullYear()}
 function isPaid(x){return x.pay==='paid'}
+function finOf(x){var mt=+x.mat||0,hp=+x.help||0,lab=(+x.total||0)-mt;return{mat:mt,help:hp,lab:lab,net:lab-hp}}
+function finTxt(x){var f=finOf(x);return'Mão de obra '+money(f.lab)+' · Ajudante − '+money(f.help)+' · <b>Sobra para você: '+money(f.net)+'</b>'}
+function matOfB(bb){return(bb&&Array.isArray(bb.mats)?bb.mats:[]).reduce(function(t,m){return t+(m.client||!String(m.name||'').trim()?0:num(m.qty)*num(m.price))},0)}
 function cliWa(p){var n=String(p||'').replace(/\D/g,'');if(n.length<10)return'';return n.length<=11?'55'+n:n}
 function cobrarMsg(x){return'Olá'+(x.name?', '+x.name.split(' ')[0]:'')+'! Tudo bem? Passando para lembrar do pagamento do serviço elétrico'+(x.no?' (orçamento nº '+x.no+')':'')+', no valor de '+money(x.total).replace(/\u00a0/g,' ')+'. Qualquer dúvida, estou à disposição. Obrigado!\n'+cfg.company}
 var exF='all';
@@ -561,19 +570,27 @@ function apCard(x){var p=isPaid(x),wn=cliWa(x.phone),bai=x.bairro!==undefined?x.
  return'<div class="ap ex'+(p?' paid':'')+'" data-id="'+esc(x.id)+'"><div class="aph"><span>'+(x.no?'Nº '+esc(x.no)+' · ':'')+esc(x.date)+'</span><b>'+money(x.total)+'</b></div><div class="apn">'+esc(x.name||'Sem nome')+'</div>'+
  (bai?'<div class="sub">'+esc(bai)+'</div>':'')+
  '<div class="tgl paytgl"><button type="button" data-a="paid" aria-pressed="'+p+'">✓ Pago</button><button type="button" data-a="wait" aria-pressed="'+!p+'">Aguardando pagamento</button></div>'+
+ '<div class="fin"><div class="two"><div><label class="f">Material (R$)</label><input type="text" inputmode="decimal" data-fin="mat" placeholder="0,00" value="'+(x.mat?esc(dec(x.mat)):'')+'"></div><div><label class="f">Pago ao ajudante (R$)</label><input type="text" inputmode="decimal" data-fin="help" placeholder="0,00" value="'+(x.help?esc(dec(x.help)):'')+'"></div></div><div class="finl sub">'+finTxt(x)+'</div></div>'+
  '<div class="exl">'+(!p&&wn?'<a class="link" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(cobrarMsg(x))+'">Cobrar no WhatsApp</a>':'')+
  (findSaved(x.no)?'<button type="button" class="link" data-a="open">Abrir orçamento</button>':'')+'<button type="button" class="link" data-a="rm">'+(rmId===x.id?'Toque de novo para remover':'Remover')+'</button></div></div>'}
-function renderAp(){
- var per=$('#exPer').value,f=$('#exSearch').value.trim().toLowerCase(),tot=0,paid=0,wait=0,pc=0,wc=0;
+function renderApSum(){
+ var per=$('#exPer').value,tot=0,paid=0,wait=0,pc=0,wc=0,mt=0,hp=0;
  var inP=ap.filter(function(x){return inPer(x,per)});
- inP.forEach(function(x){tot+=x.total;if(isPaid(x)){paid+=x.total;pc++}else{wait+=x.total;wc++}});
+ inP.forEach(function(x){var fn=finOf(x);tot+=x.total;mt+=fn.mat;hp+=fn.help;if(isPaid(x)){paid+=x.total;pc++}else{wait+=x.total;wc++}});
  var pl=function(n){return n+' serviço'+(n===1?'':'s')};
  $('#apSum').innerHTML='<div class="es tot"><small>Total de serviços executados</small><b>'+money(tot)+'</b> <span>'+pl(inP.length)+'</span></div>'+
   '<div class="es ok"><small>Recebido</small><b>'+money(paid)+'</b><br><span>'+pl(pc)+'</span></div>'+
-  '<div class="es wt"><small>A receber</small><b>'+money(wait)+'</b><br><span>'+pl(wc)+'</span></div>';
+  '<div class="es wt"><small>A receber</small><b>'+money(wait)+'</b><br><span>'+pl(wc)+'</span></div>'+
+  '<div class="bal"><div class="bt">Para onde foi o dinheiro</div><div class="l"><span>Material</span><span>'+money(mt)+'</span></div><div class="l"><span>Mão de obra</span><span>'+money(tot-mt)+'</span></div><div class="l"><span>Pago ao ajudante</span><span>− '+money(hp)+'</span></div><div class="l tot"><span>Sobra para você</span><span>'+money(tot-mt-hp)+'</span></div></div>';
+ return inP}
+function renderAp(){
+ var f=$('#exSearch').value.trim().toLowerCase(),inP=renderApSum();
  document.querySelectorAll('#exF button').forEach(function(bt){bt.setAttribute('aria-pressed',String(bt.dataset.f===exF))});
  var list=inP.filter(function(x){return(exF==='all'||(exF==='paid')===isPaid(x))&&(!f||[x.name,x.bairro,x.addr,x.no].join(' ').toLowerCase().indexOf(f)>-1)});
  $('#apList').innerHTML=list.length?list.map(apCard).join(''):'<p class="muted">'+(ap.length?'Nenhum serviço encontrado com esses filtros.':'Nenhum serviço executado ainda. Abra a aba Salvos e toque em “Serviço executado” no orçamento do cliente.')+'</p>'}
+$('#apList').addEventListener('input',function(e){var t=e.target;if(!t.dataset.fin)return;var card=t.closest('.ap');
+ var x=ap.filter(function(q){return q.id===card.dataset.id})[0];if(!x)return;x[t.dataset.fin]=Math.max(0,num(t.value));saveAp();
+ card.querySelector('.finl').innerHTML=finTxt(x);renderApSum()});
 $('#exF').addEventListener('click',function(e){var bt=e.target.closest('[data-f]');if(!bt)return;exF=bt.dataset.f;renderAp()});
 $('#exPer').addEventListener('change',renderAp);$('#exSearch').addEventListener('input',renderAp);
 $('#apList').addEventListener('click',function(e){
@@ -585,11 +602,11 @@ $('#apList').addEventListener('click',function(e){
  saveAp();renderAp()});
 // Coloca (ou atualiza, pelo nº) um orçamento na lista de serviços executados
 function markDone(o){var x=o.no?ap.filter(function(q){return q.no===o.no})[0]:null,now=new Date();
- if(x){x.name=o.name;x.addr=o.addr;x.bairro=o.bairro;x.phone=o.phone;x.total=o.total;x.done=true;return false}
- ap.unshift({id:uid(),no:o.no,date:now.toLocaleDateString('pt-BR'),dt:now.toISOString(),name:o.name,addr:o.addr,bairro:o.bairro,phone:o.phone,total:o.total,done:true,pay:'wait'});return true}
+ if(x){x.name=o.name;x.addr=o.addr;x.bairro=o.bairro;x.phone=o.phone;x.total=o.total;x.done=true;if(!x.mat)x.mat=o.mat||0;return false}
+ ap.unshift({id:uid(),no:o.no,date:now.toLocaleDateString('pt-BR'),dt:now.toISOString(),name:o.name,addr:o.addr,bairro:o.bairro,phone:o.phone,total:o.total,mat:Math.round((o.mat||0)*100)/100,help:0,done:true,pay:'wait'});return true}
 $('#approve').addEventListener('click',function(){
  if(!last)return;saveQuote({});
- markDone({no:last.no,name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total});
+ markDone({no:last.no,name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total,mat:last.c.matsTotal});
  saveAp();$('#apMsg').textContent='';exF='all';showTab('aprov')});
 function loadCl(){try{var a=JSON.parse(localStorage.getItem('orc_clients'));if(Array.isArray(a))return a}catch(e){}return[]}
 var cl=loadCl();
@@ -756,13 +773,19 @@ function saveSv(){try{localStorage.setItem('orc_saved',JSON.stringify(sv));retur
 function findSaved(no){no=String(no||'').trim();return no?sv.filter(function(q){return q.no===no})[0]:null}
 function curNo(){return String(b.no||cfg.nextNo).trim()}
 function hasContent(){return Object.keys(b.qty).some(function(k){return b.qty[k]>0})||b.extra.length>0||b.mats.some(function(m){return m.name.trim()})||!!b.name.trim()}
-function isDirty(){var q=findSaved(curNo());return!q||JSON.stringify(cleanB(q.b))!==JSON.stringify(cleanB(b))}
+// Próximo número livre: nunca repete um nº já usado em Salvos ou Executados
+function freshNo(){var m=+cfg.nextNo||1;sv.concat(ap).forEach(function(x){var n=parseInt(x.no,10);if(n>=m)m=n+1});return m}
+// Se o nº da tela já pertence a outro orçamento salvo, este recebe um nº novo
+function ensureNo(){var q=findSaved(curNo());if(!q||q.id===b.sid)return;
+ if(!b.sid&&q.name===b.name.trim()){b.sid=q.id;return}
+ b.sid='';b.no=String(freshNo());cfg.nextNo=+b.no;save();$('#qno').value=b.no}
+function isDirty(){var q=findSaved(curNo());if(q&&b.sid&&q.id!==b.sid)return true;return!q||JSON.stringify(cleanB(q.b))!==JSON.stringify(cleanB(b))}
 function stamp(t){var d=new Date(t);return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
 // Salva (ou atualiza, pelo nº) o orçamento que está na tela
-function saveQuote(o){var no=curNo(),q=findSaved(no),now=new Date().toISOString(),c=calc();
+function saveQuote(o){ensureNo();var no=curNo(),q=findSaved(no),now=new Date().toISOString(),c=calc();
  if(!b.no){b.no=no;$('#qno').value=no}
  if(!q){q={id:uid(),no:no,created:now};sv.unshift(q)}else{sv=sv.filter(function(x){return x!==q});sv.unshift(q)}
- q.updated=now;q.name=b.name.trim();q.addr=[b.addr,b.bairro].filter(Boolean).join(' - ');q.total=c.total;q.b=cleanB(JSON.parse(JSON.stringify(b)));
+ b.sid=q.id;q.updated=now;q.name=b.name.trim();q.addr=[b.addr,b.bairro].filter(Boolean).join(' - ');q.total=c.total;q.b=cleanB(JSON.parse(JSON.stringify(b)));
  if(o&&o.pdf)q.pdf=now;
  var ok=saveSv();renderSvState();return ok}
 function renderSvState(){var nt=$("#newTop");if(nt){nt.hidden=!hasContent();if(!nt.hidden)$("#autoNew").hidden=true;if(nt.hidden)$('#newTopMsg').textContent=''}var el=$('#svState');if(!el)return;var q=findSaved(curNo());
@@ -776,7 +799,7 @@ function openSaved(q,force){
  var nt=$('#svNote');
  if(!force&&hasContent()&&isDirty()&&curNo()!==q.no&&svOpen!==q.id){svOpen=q.id;renderSaved();setTimeout(function(){if(svOpen===q.id){svOpen=null;renderSaved()}},4000);return}
  if(hasContent()&&isDirty()&&curNo()!==q.no)saveQuote({});
- svOpen=null;b=cleanB(JSON.parse(JSON.stringify(q.b)));b.no=q.no;fillForm();renderMats();renderExtra();
+ svOpen=null;b=cleanB(JSON.parse(JSON.stringify(q.b)));b.no=q.no;b.sid=q.id;fillForm();renderMats();renderExtra();
  showTab('orc');
  var c=calc(),m=$('#msg');
  if(Math.abs(c.total-q.total)>=0.01){m.textContent='Atenção: os preços da tabela mudaram desde que este orçamento foi salvo. Total salvo: '+money(q.total)+'. Total com os preços de hoje: '+money(c.total)+'.';m.hidden=false}
@@ -792,7 +815,7 @@ $('#svSearch').addEventListener('input',renderSaved);
 $('#svList').addEventListener('click',function(e){var bt=e.target.closest('[data-s]'),card=e.target.closest('.sv');if(!bt||!card)return;
  var q=sv.filter(function(x){return x.id===card.dataset.id})[0];if(!q)return;
  if(bt.dataset.s==='open'){openSaved(q,svOpen===q.id);return}
- if(bt.dataset.s==='done'){var qb=q.b||{};markDone({no:q.no,name:q.name,addr:qb.addr||'',bairro:qb.bairro||'',phone:qb.phone||'',total:+q.total||0});saveAp();renderSaved();
+ if(bt.dataset.s==='done'){var qb=q.b||{};markDone({no:q.no,name:q.name,addr:qb.addr||'',bairro:qb.bairro||'',phone:qb.phone||'',total:+q.total||0,mat:matOfB(qb)});saveAp();renderSaved();
   var nt=$('#svNote');nt.textContent='Orçamento nº '+q.no+' foi para Serviços executados, como aguardando pagamento.';nt.hidden=false;return}
  if(svRm===q.id){sv=sv.filter(function(x){return x!==q});svRm=null;saveSv();renderSvState()}else{svRm=q.id;setTimeout(function(){if(svRm===q.id){svRm=null;renderSaved()}},4000)}
  renderSaved()});
@@ -867,7 +890,7 @@ $('#bkOkP').addEventListener('click',function(){
 $('#bkOk').addEventListener('click',function(){
  var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
  cfg=fill(cleanCfg(d.cfg));pd=null;pdDirty=false;pdKeep();
- ap=objs(d.aprovados).map(function(x){return{id:sid(x.id),no:str(x.no),date:str(x.date),dt:x.dt&&!isNaN(new Date(x.dt))?new Date(x.dt).toISOString():undefined,name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
+ ap=objs(d.aprovados).map(function(x){return{mat:Math.max(0,+x.mat||0),help:Math.max(0,+x.help||0),id:sid(x.id),no:str(x.no),date:str(x.date),dt:x.dt&&!isNaN(new Date(x.dt))?new Date(x.dt).toISOString():undefined,name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
  cl=objs(d.clientes).filter(function(x){return x.name}).map(function(x){return{name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc)}});
  ag=objs(d.agenda).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{2}:\d{2}$/.test(x.time)}).map(function(x){return{id:sid(x.id),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),type:x.type==='srv'?'srv':'orc',date:x.date,time:x.time,note:str(x.note),status:x.status==='off'?'off':'on',seq:+x.seq||0,prev:str(x.prev)}});
  sv=objs(d.salvos).filter(function(x){return x.no!=null}).map(function(x){var t=new Date(x.updated);return{id:sid(x.id),no:str(x.no),created:str(x.created),updated:isNaN(t)?new Date().toISOString():t.toISOString(),pdf:x.pdf&&!isNaN(new Date(x.pdf))?str(x.pdf):'',name:str(x.name),addr:str(x.addr),total:+x.total||0,b:cleanB(x.b)}});
@@ -886,6 +909,7 @@ function matLine(c){if(!c.mats.length)return null;return c.matsTotal>0?[MAT_TXT,
 function hlines(){return[cfg.doc&&'CPF/CNPJ: '+cfg.doc,cfg.addr,cfg.phone&&'Telefone(s): '+cfg.phone,cfg.email&&'E-mail: '+cfg.email,cfg.insta&&'Instagram: '+cfg.insta].filter(Boolean)}
 var last=null;
 function build(){
+ ensureNo();
  var c=calc(),m=$('#msg');
  if(!c.items.length&&!c.mats.length){m.textContent='Selecione ao menos um serviço ou material.';m.hidden=false;last=null;return false}
  m.hidden=true;
@@ -954,8 +978,8 @@ $('#genpdf').addEventListener('click',function(){if(build()){showTab('prev');sav
 // Começa um orçamento em branco. O que estava na tela vai para Salvos antes de limpar.
 function newQuote(){
  var had=hasContent(),saved=false;if(had&&isDirty()){saveQuote({});saved=true}
- if(had)cfg.nextNo=Math.max(cfg.nextNo||1,(parseInt(last&&last.no,10)||parseInt(b.no,10)||0)+1);save();last=null;
- b.qty={};b.m={};b.extra=[];b.mats=[];b.km='';b.disc='';b.acr='';b.discP=0;b.acrP=0;b.name='';b.phone='';b.addr='';b.doc='';b.bairro='';b.no=String(cfg.nextNo);
+ last=null;
+ b.qty={};b.m={};b.extra=[];b.mats=[];b.km='';b.disc='';b.acr='';b.discP=0;b.acrP=0;b.name='';b.phone='';b.addr='';b.doc='';b.bairro='';b.sid='';cfg.nextNo=freshNo();save();b.no=String(cfg.nextNo);
  ['cname','cphone','caddr','cbairro','cdoc','km','disc','acr'].forEach(function(id){$('#'+id).value=''});$('#qno').value=b.no;
  renderSvc();renderExtra();renderMats();sum();return saved}
 $('#newq').addEventListener('click',function(){newQuote();showTab('orc')});
@@ -989,7 +1013,7 @@ document.addEventListener('click',function(e){var g=e.target.closest('[data-go]'
  if(g.dataset.go==='aprov'){exF=g.dataset.f||'all';$('#exPer').value=g.dataset.per||'all';$('#exSearch').value=''}
  showTab(g.dataset.go)});
 function fillForm(){[['cname','name'],['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc'],['km','km'],['disc','disc'],['acr','acr'],['qno','no']].forEach(function(q){$('#'+q[0]).value=b[q[1]]||''});$('#round').checked=b.round}
-loadDraft();if(!b.no)b.no=String(cfg.nextNo);
+loadDraft();if(!b.no||!hasContent()){b.no=String(freshNo());b.sid=''}
 try{var opd=JSON.parse(localStorage.getItem('orc_pd'));if(opd&&Array.isArray(opd.services)&&Array.isArray(opd.materials)){pd=opd;pdDirty=true}}catch(e){}
 fillForm();
 renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
@@ -998,7 +1022,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.4.0',swReg=null;
+var APP_VER='1.5.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

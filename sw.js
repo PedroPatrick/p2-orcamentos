@@ -1,6 +1,6 @@
 // Service worker: guarda o aplicativo no aparelho para funcionar sem internet.
 // A cada nova versão do app, mude VERSION aqui e APP_VER no index.html.
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const CACHE = 'orc-p2-' + VERSION;
 const FILES = [
   './',
@@ -17,7 +17,8 @@ const FILES = [
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'icons/icon-maskable-512.png'
+  'icons/icon-maskable-512.png',
+  'icons/logo-app.png'
 ];
 
 self.addEventListener('install', (e) => {

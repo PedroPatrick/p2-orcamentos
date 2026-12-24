@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Orçamentos">
+<meta name="apple-mobile-web-app-title" content="P2 Elétrica">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#eceff3;--panel:#fff;--ink:#16202b;--muted:#586473;--line:#d3d9e0;--brand:#1d3b63;--accent:#f4b400;--accent-ink:#1a1500;--note:#fff3cc;--note-ink:#5a4300;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -232,7 +232,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--tint)}
 .hdate{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
 .htitle{font:700 32px/1.15 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em}
 .hprof{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 16px;background:var(--panel);border-radius:14px}
-.hlogo{width:60px;height:60px;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;border:.5px solid var(--line)}
+.hlogo{width:60px;height:60px;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#f3f2f0;display:grid;place-items:center;border:.5px solid var(--line)}
 .hlogo img{max-width:100%;max-height:100%;display:block}
 .hlogo.def{background:#1d3b63;border:0}.hlogo svg{width:34px;height:34px;color:#f4b400}
 .hname{font-size:18px;font-weight:600;line-height:1.2}
@@ -1077,7 +1077,7 @@ $('#copy').addEventListener('click',function(){var ta=$('#wa'),ok=false;ta.selec
 var BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></svg>';
 function renderHome(){
  var h=new Date().getHours(),lg=$('#hLogo');
- if(cfg.logo){lg.className='hlogo';lg.innerHTML='<img src="'+esc(cfg.logo)+'" alt="Logo">'}else{lg.className='hlogo def';lg.innerHTML=BOLT}
+ if(cfg.logo){lg.className='hlogo';lg.innerHTML='<img src="'+esc(cfg.logo)+'" alt="Logo">'}else{lg.className='hlogo';lg.innerHTML='<img src="icons/logo-app.png" alt="Logo P2 Elétrica">'}
  $('#hName').textContent=cfg.company||'Orçamentos elétricos';
  $('#hSub').textContent=[cfg.phone,cfg.insta].filter(Boolean).join(' · ')||'Orçamentos elétricos';
  $('#hHi').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';var mn=new Date().toLocaleDateString('pt-BR',{month:'long'});$('#hMonT').textContent='Resumo de '+mn;
@@ -1105,7 +1105,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.6.1',swReg=null;
+var APP_VER='1.7.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

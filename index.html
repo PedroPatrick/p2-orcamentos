@@ -6,7 +6,8 @@
 <title>Orçamentos elétricos</title>
 <meta name="claude:search" content="Ferramenta para montar orçamentos de serviços elétricos de mão de obra e materiais, com o deslocamento embutido no valor. Gera prévia, PDF e texto para WhatsApp, guarda orçamentos salvos e aprovados, agenda de visitas e tabela de preços editável. Visual de ferramenta de campo em azul e amarelo.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1d3b63">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -136,29 +137,6 @@ body.haspbar{padding-bottom:130px}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .pbar{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
 body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
-/* Tela inicial */
-.hero{position:relative;overflow:hidden;border-radius:18px;padding:20px 18px 16px;margin-top:4px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170' viewBox='0 0 240 170'%3E%3Cg fill='none' stroke='%23f4b400' stroke-opacity='.25' stroke-width='2'%3E%3Cpath d='M0 28h70l18 18h60l18-18h74'/%3E%3Cpath d='M20 170v-44l22-22h62l18 18h118'/%3E%3Cpath d='M150 170v-22l18-18h72'/%3E%3Cpath d='M190 0v40l-20 20h-40'/%3E%3C/g%3E%3Cg fill='%23f4b400' fill-opacity='.45'%3E%3Ccircle cx='88' cy='46' r='4'/%3E%3Ccircle cx='148' cy='46' r='4'/%3E%3Ccircle cx='122' cy='122' r='4'/%3E%3Ccircle cx='168' cy='130' r='4'/%3E%3Ccircle cx='130' cy='60' r='4'/%3E%3C/g%3E%3C/svg%3E") right -20px top -6px/250px no-repeat,linear-gradient(140deg,#1d3b63 0%,#132a47 60%,#0e1f35 100%);box-shadow:0 8px 24px rgba(16,36,62,.25)}
-.htop{display:flex;align-items:center;gap:14px;position:relative}
-.hlogo{width:76px;height:76px;flex:0 0 auto;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px #f4b400}
-.hlogo img{max-width:100%;max-height:100%;display:block}
-.hlogo svg{width:46px;height:46px;color:#f4b400}.hlogo.def{background:#0e1f35}
-.hname{font:700 27px/1.05 'Barlow Condensed',system-ui,sans-serif}
-.hsub{font-size:14px;opacity:.8;margin-top:4px}
-.hgreet{position:relative;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;opacity:.95}.hgreet b{color:#f4b400}
-.hnew{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 10px;padding:16px;border:0;border-radius:16px;background:var(--accent);color:#1a1500;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(244,180,0,.35)}
-.hnew .ic{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:#1d3b63;color:#f4b400;display:grid;place-items:center}.hnew .ic svg{width:30px;height:30px}
-.hnew b{display:block;font:700 25px/1.05 'Barlow Condensed',system-ui,sans-serif}.hnew small{font-size:14px;opacity:.8}
-.hnew:active,.tile:active,.hs:active,.hcont:active{transform:scale(.98)}
-.hcont{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
-.hcont b{grid-column:1;font-size:16px}.hcont .go{grid-column:2;grid-row:1/3;align-self:center;font-weight:700;color:var(--muted)}
-.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:122px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
-.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(29,59,99,.1);color:#1d3b63}.tile .ic svg{width:24px;height:24px}
-.tile b{font:600 19px/1.1 'Barlow Condensed',system-ui,sans-serif}.tile small{font-size:13px;color:var(--muted)}
-.hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.hs{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:6px solid #1f7a3a;border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
-.hs.warn{border-left-color:#e08a00}.hs small,.hs span{font-size:13px;color:var(--muted)}.hs b{font:700 24px/1.1 'Barlow Condensed',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile .ic{background:rgba(244,180,0,.14);color:#f4b400}}
 /* Serviços executados */
 .exsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .exsum .es{border-radius:12px;padding:12px 14px;color:#fff}.exsum .es small{display:block;font-size:13px;opacity:.9}.exsum .es b{font:700 26px/1.1 'Barlow Condensed',system-ui,sans-serif}.exsum .es span{font-size:13px;opacity:.9}
@@ -176,6 +154,108 @@ body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 .bal .bt{font:600 18px 'Barlow Condensed',system-ui,sans-serif;margin-bottom:4px}.bal .l{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
 .bal .l.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:700;font-size:17px;color:#1f7a3a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bal .l.tot{color:#6fd08c}}
+/* ===== Visual no padrão do iPhone (listas agrupadas, fonte do sistema) ===== */
+:root{--bg:#f2f2f7;--panel:#fff;--ink:#000;--muted:#6e6e73;--line:#e3e3e8;--fill:#eeeef0;--tint:#1d3b63;--tint-ink:#fff;--note:#fff5d9;--note-ink:#5c4400;--ok:#248a3d;--warn:#c45f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--panel:#1c1c1e;--ink:#fff;--muted:#98989f;--line:#38383a;--fill:#2c2c2e;--tint:#f4b400;--tint-ink:#000;--note:#2e2610;--note-ink:#f3d98b;--ok:#30d158;--warn:#ff9f0a}}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:-.01em}
+.wrap{padding:12px 16px}
+header{border:0;padding:10px 4px 2px;margin:0 0 4px}
+h1{font:700 32px/1.1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em}
+#coName{font-size:15px;margin-top:2px}
+h2{font:600 20px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+h3.sec{font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--muted);margin:22px 16px 7px}
+.muted,.sub{color:var(--muted)}
+.card{border:0;border-radius:14px;padding:16px;margin:14px 0}
+input[type=text],input[type=date],input[type=time],select,textarea{border:0;background:var(--fill);border-radius:10px;padding:12px;font-size:17px;color:var(--ink)}
+input[type=text]::placeholder,textarea::placeholder{color:#a1a1a6}
+:focus-visible{outline:2px solid var(--tint);outline-offset:1px}
+label.f{font-size:13px;margin:12px 0 5px}
+.row,.mat,.prow{border-top:.5px solid var(--line)}
+.step{gap:6px}
+.step button{width:38px;height:38px;border:0;border-radius:10px;background:var(--fill);color:var(--tint);font-size:22px;line-height:1}
+.step button[data-d="1"]{background:var(--tint);color:var(--tint-ink)}
+input.q{width:50px;padding:6px 0;border:0;background:transparent;font:600 21px -apple-system,system-ui,sans-serif;color:var(--ink)}
+.x{width:32px;height:32px;border:0;border-radius:50%;background:var(--fill);color:var(--muted);font-size:18px;line-height:1}
+.btn{border:0;border-radius:12px;background:var(--fill);color:var(--tint);font-size:17px;padding:13px;margin-top:10px}
+.btn.primary{background:var(--tint);color:var(--tint-ink);font-size:17px;padding:15px}
+.btn:disabled{opacity:.5}
+.btn:active,.hnew:active,.grow:active,.hs:active,.hcont:active{opacity:.7}
+.link{color:var(--tint);text-decoration:none;font-weight:500;font-size:15px}
+.note{border-radius:12px;padding:12px 14px;font-size:15px}
+.note .link{color:var(--note-ink);text-decoration:underline}
+.chk{font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--tint)}
+/* Resumo do orçamento */
+.sum{background:var(--panel);color:var(--ink);border-radius:14px;padding:16px}
+.sum .l{opacity:1;color:var(--muted)}
+.sum .t{border-top:.5px solid var(--line)}
+.sum .t b{font:700 34px/1 -apple-system,system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.sum .own{opacity:1;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.02em}
+/* Botões de escolha no estilo "segmentado" do iOS */
+.tgl{gap:2px;padding:2px;border-radius:10px;background:var(--fill);margin-top:6px}
+.tgl button{border:0;border-radius:8px;background:transparent;color:var(--ink);padding:9px 6px;font-size:15px;font-weight:500}
+.tgl button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tgl button[aria-pressed="true"]{background:#636366}}
+.pct button{font-size:16px}
+.paytgl button[data-a="paid"][aria-pressed="true"]{background:var(--ok);color:#fff;box-shadow:none}
+.paytgl button[data-a="wait"][aria-pressed="true"]{background:var(--warn);color:#fff;box-shadow:none}
+.tcalc{background:var(--fill);border-radius:10px}
+/* Listas de cartões (salvos, executados) */
+.ap{border:0;border-radius:14px;padding:14px 16px}
+.ap.ex,.ap.ex.paid{border-left:0}
+.aph{font-size:13px}
+.aph b{font:600 20px -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.apn{font-size:17px;margin-top:2px}
+.badge{border-radius:6px;padding:3px 8px;font-weight:600}
+.badge.p{background:var(--fill);color:var(--muted)}.badge.e{background:var(--ok)}.badge.w{background:var(--warn)}
+.fin{border-top:.5px solid var(--line);margin-top:12px;padding-top:2px}
+.exsum{gap:10px}
+.exsum .es{background:var(--panel);color:var(--ink);border-radius:14px}
+.exsum .es small{color:var(--muted);opacity:1}.exsum .es span{color:var(--muted);opacity:1}
+.exsum .es b{font:700 22px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.exsum .es.tot{background:var(--panel)}.exsum .es.tot b{color:var(--ink);font-size:34px}
+.exsum .es.ok b{color:var(--ok)}.exsum .es.wt b{color:var(--warn)}
+.exsum .es.ok,.exsum .es.wt{background:var(--panel)}
+.bal{border:0;border-radius:14px}.bal .bt{font:600 17px -apple-system,system-ui,sans-serif}
+.bal .l{color:var(--ink)}.bal .l span:first-child{color:var(--muted)}
+.bal .l.tot{border-top:.5px solid var(--line);color:var(--ok)}.bal .l.tot span:first-child{color:var(--ok)}
+/* Menu de baixo, como a barra de abas do iPhone */
+.bnav{background:rgba(249,249,249,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.18);box-shadow:none;padding:5px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bnav{background:rgba(22,22,23,.9);border-top-color:rgba(255,255,255,.12)}}
+.bnav button{font:500 10px/1.2 -apple-system,system-ui,sans-serif;color:#8e8e93;gap:3px;letter-spacing:0}
+.bnav svg{width:26px;height:26px;padding:0;border-radius:0}
+.bnav button[aria-selected="true"]{color:var(--tint)}.bnav button[aria-selected="true"] svg{background:none;color:var(--tint)}
+.pbar{background:var(--panel);color:var(--ink);border-top:.5px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.pbar .btn{margin:0}.pbar.ok{background:var(--ok);color:#fff}
+/* Tela inicial */
+.hhead{padding:10px 4px 0}
+.hdate{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+.htitle{font:700 32px/1.15 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em}
+.hprof{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 16px;background:var(--panel);border-radius:14px}
+.hlogo{width:60px;height:60px;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;border:.5px solid var(--line)}
+.hlogo img{max-width:100%;max-height:100%;display:block}
+.hlogo.def{background:#1d3b63;border:0}.hlogo svg{width:34px;height:34px;color:#f4b400}
+.hname{font-size:18px;font-weight:600;line-height:1.2}
+.hsub{font-size:14px;color:var(--muted);margin-top:3px}
+.hnew{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:15px;border:0;border-radius:14px;background:var(--tint);color:var(--tint-ink);font-size:17px;font-weight:600;cursor:pointer}
+.hnew .ic svg{width:20px;height:20px;display:block;color:#f4b400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hnew .ic svg{color:#000}}
+.hcont{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 0;padding:12px 16px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer}
+.hcont .sub{display:block;font-size:13px}.hcont b{font-weight:600;font-size:16px}.hcont .go{color:var(--tint);font-weight:600;white-space:nowrap}
+.hcont .go::after{content:' ›'}
+.hsum{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:14px;overflow:hidden}
+.hs{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:14px 16px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.hs+.hs{border-left:.5px solid var(--line)}
+.hs small{font-size:13px;color:var(--muted)}.hs span{font-size:13px;color:var(--muted)}
+.hs b{font:700 24px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}.hs.warn b{color:var(--warn)}
+.glist{background:var(--panel);border-radius:14px;overflow:hidden}
+.grow{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 0 16px;border:0;background:transparent;color:var(--ink);text-align:left;font-size:17px;cursor:pointer}
+.grow .gi{width:30px;height:30px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;color:#fff}.grow .gi svg{width:18px;height:18px}
+.grow .gt{flex:1;padding:13px 0}.grow .gv{color:var(--muted);font-size:16px}
+.grow .chev{color:#c4c4c7;font-size:24px;line-height:1;padding:0 16px 2px 4px}
+.grow{position:relative}.grow+.grow::before{content:'';position:absolute;left:58px;right:0;top:0;border-top:.5px solid var(--line)}
+input[type=file]{font-size:15px;color:var(--muted);max-width:100%}
+input[type=file]::file-selector-button{border:0;border-radius:10px;background:var(--fill);color:var(--tint);font:600 15px -apple-system,system-ui,sans-serif;padding:9px 14px;margin-right:10px}
 [hidden]{display:none!important}
 @media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
@@ -187,24 +267,23 @@ body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 <div class="note" id="upd" hidden>Nova versão do aplicativo disponível.<button class="link" type="button" id="updGo">Atualizar agora</button></div>
 
 <section id="tab-home" hidden>
-<div class="hero">
-<div class="htop"><div class="hlogo" id="hLogo"></div><div class="hid"><div class="hname" id="hName"></div><div class="hsub" id="hSub"></div></div></div>
-<div class="hgreet"><b id="hHi"></b> <span id="hDate"></span></div>
-</div>
+<div class="hhead"><div class="hdate" id="hDate"></div><div class="htitle" id="hHi"></div></div>
+<div class="hprof"><div class="hlogo" id="hLogo"></div><div class="hid"><div class="hname" id="hName"></div><div class="hsub" id="hSub"></div></div></div>
 <div class="note" id="autoNew" hidden>O último orçamento não estava salvo e foi guardado em <b>Salvos</b>. A tela foi limpa para um novo orçamento.</div>
 <div class="note" id="hBk" hidden><span id="hBkTxt"></span><button class="link" type="button" data-go="bk">Fazer backup agora</button></div>
-<button class="hnew" type="button" id="hNew"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></svg></span><span><b>Novo orçamento</b><small>Monte e envie na hora, com ou sem internet</small></span></button>
-<button class="hcont" type="button" id="hCont" hidden><span class="sub">Orçamento em andamento</span><b id="hContN"></b><span class="go">Continuar ›</span></button>
-<div class="hgrid">
-<button class="tile" type="button" data-go="saved"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>Orçamentos salvos</b><small id="hSv"></small></button>
-<button class="tile" type="button" data-go="aprov"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>Serviços executados</b><small id="hEx"></small></button>
-<button class="tile" type="button" data-go="pre"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><b>Preços e serviços</b><small>Tabela, empresa e logo</small></button>
-<button class="tile" type="button" data-go="bk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><b>Backup</b><small id="hBkS"></small></button>
-</div>
-<h3 class="sec">Resumo do mês</h3>
-<div class="hstats">
-<button class="hs" type="button" data-go="aprov" data-per="m"><small>Executado no mês</small><b id="hMon"></b><span id="hMonN"></span></button>
+<button class="hnew" type="button" id="hNew"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" fill="currentColor"/></svg></span>Novo orçamento</button>
+<button class="hcont" type="button" id="hCont" hidden><span><span class="sub">Orçamento em andamento</span><b id="hContN"></b></span><span class="go">Continuar</span></button>
+<h3 class="sec" id="hMonT">Resumo do mês</h3>
+<div class="hsum">
+<button class="hs" type="button" data-go="aprov" data-per="m"><small>Executado</small><b id="hMon"></b><span id="hMonN"></span></button>
 <button class="hs warn" type="button" data-go="aprov" data-f="wait"><small>A receber</small><b id="hWait"></b><span id="hWaitN"></span></button>
+</div>
+<h3 class="sec">Atalhos</h3>
+<div class="glist">
+<button class="grow" type="button" data-go="saved"><span class="gi" style="background:#1d3b63"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="gt">Orçamentos salvos</span><span class="gv" id="hSv"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="aprov"><span class="gi" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><span class="gt">Serviços executados</span><span class="gv" id="hEx"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="pre"><span class="gi" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="gt">Preços e serviços</span><span class="gv"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="bk"><span class="gi" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="gt">Backup</span><span class="gv" id="hBkS"></span><span class="chev">›</span></button>
 </div>
 </section>
 
@@ -541,6 +620,7 @@ function showTab(n){
  var nb=n==='prev'?'orc':n==='bk'?'home':n;
  document.querySelectorAll('#bnav button').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.tab===nb))});
  TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});$('header').hidden=n==='home';
+ $('header h1').textContent={orc:'Orçamento',prev:'Prévia',saved:'Salvos',aprov:'Executados',agenda:'Agenda',pre:'Preços',bk:'Backup'}[n]||'Orçamentos';
  if(n==='home')renderHome();
  if(n==='pre'){if(!pdDirty)pd=null;renderPre();renderPreCl()}
  else if(n==='bk'){renderBk();renderApp()}
@@ -997,15 +1077,15 @@ function renderHome(){
  if(cfg.logo){lg.className='hlogo';lg.innerHTML='<img src="'+esc(cfg.logo)+'" alt="Logo">'}else{lg.className='hlogo def';lg.innerHTML=BOLT}
  $('#hName').textContent=cfg.company||'Orçamentos elétricos';
  $('#hSub').textContent=[cfg.phone,cfg.insta].filter(Boolean).join(' · ')||'Orçamentos elétricos';
- $('#hHi').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'!';
+ $('#hHi').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';var mn=new Date().toLocaleDateString('pt-BR',{month:'long'});$('#hMonT').textContent='Resumo de '+mn;
  var dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#hDate').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
  var hc=hasContent();$('#hCont').hidden=!hc;if(hc)$('#hContN').textContent='Nº '+curNo()+(b.name.trim()?' · '+b.name.trim():'')+' · '+money(calc().total);
- $('#hSv').textContent=sv.length?sv.length+' orçamento'+(sv.length===1?'':'s'):'Nenhum ainda';
+ $('#hSv').textContent=String(sv.length);
  var mon=ap.filter(function(x){return inPer(x,'m')}),wt=ap.filter(function(x){return!isPaid(x)}),sm=function(a){return a.reduce(function(t,x){return t+x.total},0)};
- $('#hEx').textContent=ap.length?ap.length+' serviço'+(ap.length===1?'':'s'):'Nenhum ainda';
+ $('#hEx').textContent=String(ap.length);
  $('#hMon').textContent=money(sm(mon));$('#hMonN').textContent=mon.length+' serviço'+(mon.length===1?'':'s');
  $('#hWait').textContent=money(sm(wt));$('#hWaitN').textContent=wt.length+' serviço'+(wt.length===1?'':'s');
- $('#hBkS').textContent=cfg.lastBk?'Último: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum feito ainda';
+ $('#hBkS').textContent=cfg.lastBk?new Date(cfg.lastBk).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'Nunca';
  bkCheck()}
 $('#hNew').addEventListener('click',function(){var s2=hasContent()?newQuote():false;showTab('orc');$('#newTopMsg').textContent=s2?'O anterior foi guardado em Salvos.':''});
 $('#hCont').addEventListener('click',function(){showTab('orc')});
@@ -1022,7 +1102,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.5.0',swReg=null;
+var APP_VER='1.6.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

@@ -256,6 +256,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--tint)}
 .grow{position:relative}.grow+.grow::before{content:'';position:absolute;left:58px;right:0;top:0;border-top:.5px solid var(--line)}
 input[type=file]{font-size:15px;color:var(--muted);max-width:100%}
 input[type=file]::file-selector-button{border:0;border-radius:10px;background:var(--fill);color:var(--tint);font:600 15px -apple-system,system-ui,sans-serif;padding:9px 14px;margin-right:10px}
+.prm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--muted)}.prm input[type=text]{width:58px;padding:8px 4px;text-align:center}.prm .chk{color:var(--ink)}
 [hidden]{display:none!important}
 @media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
@@ -472,6 +473,8 @@ var num=function(v){v=String(v==null?'':v).trim().replace(/\s/g,'');if(v.indexOf
 var dec=function(n){return n?String(n).replace('.',','):''};
 
 var PROMO=/lâmpada|luminária|tomada/i;
+// Desconto por quantidade de cada serviço (padrão: 10% acima de 5 unidades)
+function pP(s){return s.pp>0?+s.pp:10}function pN(s){return s.pn>=0&&s.pn!==''&&s.pn!=null?+s.pn:5}
 var OLDOBS='O valor poderá sofrer ajuste caso haja dificuldade não identificada no ato da visita ou acréscimo de serviço durante a execução.';
 var OBS=OLDOBS+' Todos os trabalhos são realizados seguindo rigorosamente as normas elétricas vigentes, mantendo sempre o padrão exigido para garantir segurança e qualidade.';
 var DEFS={company:'P2 Elétrica | Técnico Eletricista',doc:'',addr:'Avenida F, 601, Jd. Primavera',phone:'(38) 9 8808-8316',email:'',insta:'@p2_eletrica',validity:10,nextNo:8,logo:'',logoR:1,hourRate:60,minVisit:100,addHard:25,addUrg:50};
@@ -489,7 +492,7 @@ function circInfo(s){var m=b.m[s.id]>0?b.m[s.id]:s.inc,ex=Math.max(0,m-s.inc);re
 function mrow(s,q){if(!(s.inc>0)||!q)return'';return'<div class="mt" style="grid-column:1/-1"><label class="f" for="m_'+s.id+'" style="margin:0 0 4px">Metragem do circuito (m)</label><input type="text" id="m_'+s.id+'" data-mi="'+s.id+'" inputmode="decimal" placeholder="'+fm(s.inc)+'" value="'+(b.m[s.id]?fm(b.m[s.id]):'')+'"><div class="sub minfo">'+circInfo(s)+'</div></div>'}
 function renderSvc(){
  $('#svcList').innerHTML=cfg.services.length?cfg.services.map(function(s){var q=b.qty[s.id]||0;
-  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' por '+esc(s.unit):' cada')+(s.promo?' · 10% de desconto acima de 5':'')+(s.inc?' · até '+fm(s.inc)+' m':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Adicione na aba Preços.</p>';
+  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' por '+esc(s.unit):' cada')+(s.promo?' · '+fm(pP(s))+'% de desconto acima de '+fm(pN(s)):'')+(s.inc?' · até '+fm(s.inc)+' m':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Adicione na aba Preços.</p>';
 }
 function matAmt(m){var q=num(m.qty),p=num(m.price);return q&&p?fm(q)+' '+(m.unit==='m'?'m':'un')+' × '+money(p)+' = '+money(q*p):''}
 function matSavable(m){var n=m.name.trim().toLowerCase(),p=num(m.price);if(!n||!p)return false;var ex=cfg.materials.filter(function(x){return x.name.toLowerCase()===n})[0];return!ex||ex.price!==p||(ex.unit==='m'?'m':'un')!==(m.unit==='m'?'m':'un')}
@@ -498,7 +501,7 @@ function renderMats(){
  $('#matList').innerHTML=b.mats.length?b.mats.map(function(m,i){var u=m.unit==='m'?'m':'un';
   return '<div class="mat" data-i="'+i+'"><input type="text" data-f="name" list="matcat" aria-label="Material" placeholder="Material (ex.: cabo flex 2,5mm²)" value="'+esc(m.name)+'"><div class="mrow"><input type="text" data-f="qty" inputmode="decimal" aria-label="Quantidade" value="'+esc(m.qty)+'"><select data-f="unit" aria-label="Unidade"><option value="un"'+(u==='un'?' selected':'')+'>unidade</option><option value="m"'+(u==='m'?' selected':'')+'>metro</option></select><input type="text" data-f="price" inputmode="decimal" aria-label="Preço" placeholder="'+(u==='m'?'Preço por metro':'Preço por unidade')+'" value="'+esc(m.price)+'"></div><div class="mrow2"><label class="chk"><input type="checkbox" data-f="client"'+(m.client?' checked':'')+'> do cliente</label><span class="sub mamt">'+matAmt(m)+'</span><button type="button" class="x" data-rm="'+i+'" aria-label="Remover material">×</button></div><div class="msv">'+msvHtml(i,m)+'</div></div>'}).join(''):'<p class="muted">Nenhum material adicionado.</p>'}
 function renderCat(){$('#matcat').innerHTML=cfg.materials.filter(function(m){return m.name}).map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')}
-function prow(s,k){return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome" value="'+esc(s.name)+'"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="0,00" value="'+esc(dec(s.price))+'"><button type="button" class="x" data-rm aria-label="Remover">×</button>'+(k==='m'?'<div style="grid-column:1/-1"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(s.unit==='m'?'':' selected')+'>Cobrado por unidade</option><option value="m"'+(s.unit==='m'?' selected':'')+'>Cobrado por metro</option></select></div>':'')+(k==='s'?'<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" data-f="inc" inputmode="decimal" aria-label="Metros inclusos" placeholder="Metros inclusos (circuitos)" value="'+(s.inc?esc(dec(s.inc)):'')+'"><input type="text" data-f="xr" inputmode="decimal" aria-label="Valor do metro extra" placeholder="Metro extra R$ (vazio = proporcional)" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div><label class="chk" style="grid-column:1/-1"><input type="checkbox" data-f="promo"'+(s.promo?' checked':'')+'> 10% de desconto acima de 5 unidades</label>':'')+'</div>'}
+function prow(s,k){return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome" value="'+esc(s.name)+'"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="0,00" value="'+esc(dec(s.price))+'"><button type="button" class="x" data-rm aria-label="Remover">×</button>'+(k==='m'?'<div style="grid-column:1/-1"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(s.unit==='m'?'':' selected')+'>Cobrado por unidade</option><option value="m"'+(s.unit==='m'?' selected':'')+'>Cobrado por metro</option></select></div>':'')+(k==='s'?'<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" data-f="inc" inputmode="decimal" aria-label="Metros inclusos" placeholder="Metros inclusos (circuitos)" value="'+(s.inc?esc(dec(s.inc)):'')+'"><input type="text" data-f="xr" inputmode="decimal" aria-label="Valor do metro extra" placeholder="Metro extra R$ (vazio = proporcional)" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div><select data-f="unit" aria-label="Cobrado por" style="grid-column:1/-1"><option value=""'+(s.unit==='metro'?'':' selected')+'>Cobrado por unidade</option><option value="metro"'+(s.unit==='metro'?' selected':'')+'>Cobrado por metro</option></select><div class="prm" style="grid-column:1/-1"><label class="chk"><input type="checkbox" data-f="promo"'+(s.promo?' checked':'')+'> Desconto</label><input type="text" data-f="pp" inputmode="decimal" aria-label="Porcentagem do desconto" value="'+esc(dec(pP(s)))+'"><span>% acima de</span><input type="text" data-f="pn" inputmode="decimal" aria-label="Quantidade mínima" value="'+esc(dec(pN(s))||'0')+'"><span>un.</span></div>':'')+'</div>'}
 function renderPre(){var P=pd||cfg;
  $('#company').value=P.company;$('#kmRate').value=dec(P.kmRate);$('#obs').value=P.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=P[el.dataset.cfg];el.value=v==null?'':el.dataset.n?dec(v):v});
  $('#preSvc').innerHTML=P.services.map(function(s){return prow(s,'s')}).join('');
@@ -508,7 +511,7 @@ function renderPre(){var P=pd||cfg;
 }
 
 function calc(){
- var items=cfg.services.filter(function(s){return(b.qty[s.id]||0)>0}).map(function(s){var q=b.qty[s.id],pr=!!s.promo&&q>5,m=s.inc>0?(b.m[s.id]>0?b.m[s.id]:s.inc):0,up=s.price+(s.inc>0?Math.max(0,m-s.inc)*exRate(s):0),gross=q*up;return{name:s.name,qty:q,unit:s.unit||'',inc:s.inc||0,meters:m,promo:pr,off:pr?gross*0.1:0,labor:pr?gross*0.9:gross}});
+ var items=cfg.services.filter(function(s){return(b.qty[s.id]||0)>0}).map(function(s){var q=b.qty[s.id],pr=!!s.promo&&q>pN(s),m=s.inc>0?(b.m[s.id]>0?b.m[s.id]:s.inc):0,up=s.price+(s.inc>0?Math.max(0,m-s.inc)*exRate(s):0),gross=q*up;return{name:s.name,qty:q,unit:s.unit||'',inc:s.inc||0,meters:m,promo:pr,pp:pP(s),off:pr?gross*pP(s)/100:0,labor:pr?gross*(1-pP(s)/100):gross}});
  b.extra.forEach(function(e){if(e.price>0)items.push({name:e.name+(e.ab?' (abatida no valor do serviço)':''),qty:e.qty,unit:'',promo:false,off:0,labor:e.ab?0:e.qty*e.price})});
  var labor=items.reduce(function(a,i){return a+i.labor},0);
  var mats=b.mats.filter(function(m){return m.name.trim()}).map(function(m){var q=num(m.qty),p=num(m.price);return{name:m.name.trim(),q:q,p:p,unit:m.unit==='m'?'m':'un',client:m.client,amt:q*p}});
@@ -607,7 +610,7 @@ $('#tab-pre').addEventListener('input',function(e){var t=e.target;
  if(t.id==='kmRate'){pd.kmRate=num(t.value);pdTouch();return}
  var row=t.closest('.prow');var list=row.dataset.k==='s'?pd.services:pd.materials;
  var it=list.filter(function(x){return x.id===row.dataset.id})[0];if(!it)return;
- if(t.dataset.f==='name')it.name=t.value;else if(t.dataset.f==='promo')it.promo=t.checked;else if(t.dataset.f==='inc')it.inc=num(t.value);else if(t.dataset.f==='xr')it.xr=num(t.value);else if(t.dataset.f==='unit')it.unit=t.value;else it.price=num(t.value);pdTouch()});
+ if(t.dataset.f==='name')it.name=t.value;else if(t.dataset.f==='promo')it.promo=t.checked;else if(t.dataset.f==='inc')it.inc=num(t.value);else if(t.dataset.f==='xr')it.xr=num(t.value);else if(t.dataset.f==='unit')it.unit=t.value;else if(t.dataset.f==='pp')it.pp=num(t.value);else if(t.dataset.f==='pn')it.pn=num(t.value);else it.price=num(t.value);pdTouch()});
 $('#tab-pre').addEventListener('click',function(e){var t=e.target;
  var cr=t.closest('[data-clrm]');if(cr){cl.splice(Number(cr.dataset.clrm),1);saveCl();renderCl();renderPreCl();return}
  if(t.id==='addSvc'||t.id==='addPreMat'){pdStart();var s=t.id==='addSvc';(s?pd.services:pd.materials).push({id:uid(),name:'',price:0});pdTouch();renderPre();var r=document.querySelectorAll(s?'#preSvc .prow':'#preMat .prow');r[r.length-1].querySelector('input').focus();return}
@@ -950,7 +953,7 @@ function sid(v){return str(v).replace(/[^\w-]/g,'')||uid()}
 function objs(a){return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'}):[]}
 function cleanCfg(c){
  // Confere cada campo antes de gravar, para um arquivo alterado não quebrar o app
- c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,inc:+s.inc||0,xr:+s.xr||0}});
+ c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,pp:s.pp>0?+s.pp:10,pn:+s.pn>=0?+s.pn:5,inc:+s.inc||0,xr:+s.xr||0}});
  c.materials=objs(c.materials).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:s.unit==='m'?'m':'un'}});
  ['company','doc','addr','phone','waself','email','insta','obs'].forEach(function(k){if(c[k]!=null)c[k]=str(c[k])});
  c.kmRate=+c.kmRate||0;['hourRate','minVisit','addHard','addUrg'].forEach(function(k){if(c[k]!=null)c[k]=Math.max(0,+c[k]||0)});c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
@@ -980,7 +983,7 @@ $('#bkOk').addEventListener('click',function(){
  $('#bkMsg').textContent=ok?'Backup importado. Seus dados foram restaurados.':'Os dados foram carregados, mas não couberam no armazenamento deste aparelho.'});
 
 function n2(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function dsc(i){return i.name+(i.inc?' ('+(i.meters>i.inc?fm(i.meters)+' m':'até '+fm(i.inc)+' m')+')':'')+(i.promo?' (10% de desconto)':'')}
+function dsc(i){return i.name+(i.inc?' ('+(i.meters>i.inc?fm(i.meters)+' m':'até '+fm(i.inc)+' m')+')':'')+(i.promo?' ('+fm(i.pp)+'% de desconto)':'')}
 function qrows(c){return c.items.map(function(i){return[String(i.qty).replace('.',','),i.unit==='metro'?'m':'un',dsc(i),n2(i.amt)]})}
 function mrows(c){return c.mats.map(function(x){return[x.name+(x.client?' (fornecido pelo cliente)':''),fm(x.q)+' '+x.unit]})}
 // O cliente não vê a lista de materiais: só uma linha com o valor total
@@ -1102,7 +1105,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.6.0',swReg=null;
+var APP_VER='1.6.1',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

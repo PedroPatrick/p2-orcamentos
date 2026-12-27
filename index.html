@@ -257,6 +257,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--tint)}
 input[type=file]{font-size:15px;color:var(--muted);max-width:100%}
 input[type=file]::file-selector-button{border:0;border-radius:10px;background:var(--fill);color:var(--tint);font:600 15px -apple-system,system-ui,sans-serif;padding:9px 14px;margin-right:10px}
 .prm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--muted)}.prm input[type=text]{width:58px;padding:8px 4px;text-align:center}.prm .chk{color:var(--ink)}
+.cardh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.cardh .link{margin:0;font-size:16px}
+.ord{display:flex;gap:6px}.ord button{width:42px;height:38px;border:0;border-radius:10px;background:var(--fill);color:var(--tint);font-size:20px;font-weight:600}.ord button:disabled{opacity:.3}
+.row.moved{background:var(--fill);transition:background .4s}
 [hidden]{display:none!important}
 @media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
@@ -301,7 +304,7 @@ input[type=file]::file-selector-button{border:0;border-radius:10px;background:va
 <input type="text" id="cbairro" list="bairros" placeholder="Bairro (digite para buscar)" aria-label="Bairro" autocomplete="off"><datalist id="bairros"></datalist>
 <input type="text" id="cdoc" placeholder="CPF/CNPJ (opcional)" aria-label="CPF ou CNPJ do cliente" autocomplete="off">
 </div>
-<div class="card"><h2>Serviços</h2><div id="svcList"></div><div id="extraList"></div>
+<div class="card"><div class="cardh"><h2>Serviços</h2><button class="link" type="button" id="ordBtn">Organizar</button></div><div class="sub" id="ordHelp" hidden>Use as setas para mudar a posição dos serviços. A nova ordem fica salva e vale também na aba Preços.</div><div id="svcList"></div><div id="extraList"></div>
 <div id="xBtns"><button class="btn" type="button" id="xOpen">+ Adicionar outro serviço</button>
 <button class="btn" type="button" id="tOpen">⏱ Serviço por tempo (manutenção, reparo)</button>
 <button class="btn" type="button" id="vAdd">+ Visita técnica / diagnóstico</button></div>
@@ -490,7 +493,10 @@ function fm(x){return String(x).replace('.',',')}
 function exRate(s){return s.xr>0?s.xr:s.price/s.inc}
 function circInfo(s){var m=b.m[s.id]>0?b.m[s.id]:s.inc,ex=Math.max(0,m-s.inc);return ex>0?fm(m)+' m: '+fm(ex)+' m a mais × '+money(exRate(s))+' = '+money(ex*exRate(s))+' → '+money(s.price+ex*exRate(s))+' por circuito':'Até '+fm(s.inc)+' m, sem acréscimo (metro extra: '+money(exRate(s))+')'}
 function mrow(s,q){if(!(s.inc>0)||!q)return'';return'<div class="mt" style="grid-column:1/-1"><label class="f" for="m_'+s.id+'" style="margin:0 0 4px">Metragem do circuito (m)</label><input type="text" id="m_'+s.id+'" data-mi="'+s.id+'" inputmode="decimal" placeholder="'+fm(s.inc)+'" value="'+(b.m[s.id]?fm(b.m[s.id]):'')+'"><div class="sub minfo">'+circInfo(s)+'</div></div>'}
+var ordMode=false;
 function renderSvc(){
+ $('#ordBtn').textContent=ordMode?'Concluir':'Organizar';$('#ordHelp').hidden=!ordMode;$('#xBtns').hidden=ordMode||!$('#xForm').hidden||!$('#tForm').hidden;
+ if(ordMode){var n=cfg.services.length;$('#svcList').innerHTML=cfg.services.map(function(s,i){return'<div class="row ordrow"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+'</div></div><div class="ord"><button type="button" data-mv="-1" data-id="'+esc(s.id)+'" aria-label="Subir '+esc(s.name)+'"'+(i?'':' disabled')+'>↑</button><button type="button" data-mv="1" data-id="'+esc(s.id)+'" aria-label="Descer '+esc(s.name)+'"'+(i<n-1?'':' disabled')+'>↓</button></div></div>'}).join('');return}
  $('#svcList').innerHTML=cfg.services.length?cfg.services.map(function(s){var q=b.qty[s.id]||0;
   return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' por '+esc(s.unit):' cada')+(s.promo?' · '+fm(pP(s))+'% de desconto acima de '+fm(pN(s)):'')+(s.inc?' · até '+fm(s.inc)+' m':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Adicione na aba Preços.</p>';
 }
@@ -556,7 +562,14 @@ function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',
 var IDLE_MS=30*60*1000;
 function loadDraft(){try{localStorage.setItem('orc_draft_t_prev',localStorage.getItem('orc_draft_t')||'');b=cleanB(JSON.parse(localStorage.getItem('orc_draft')))}catch(e){}}
 
-$('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
+$('#ordBtn').addEventListener('click',function(){ordMode=!ordMode;renderSvc()});
+// Muda a posição de um serviço e grava na hora (também na edição pendente de Preços, se houver)
+function moveSvc(id,d){var L=cfg.services,i=L.findIndex(function(x){return x.id===id}),j=i+d;if(i<0||j<0||j>=L.length)return;
+ var t=L[i];L[i]=L[j];L[j]=t;save();
+ if(pd){var pos={};L.forEach(function(x,k){pos[x.id]=k});pd.services.sort(function(a,c){return(pos[a.id]==null?1e9:pos[a.id])-(pos[c.id]==null?1e9:pos[c.id])});pdKeep()}
+ renderSvc();var bt=document.querySelector('#svcList [data-mv="'+d+'"][data-id="'+id+'"]');if(bt&&!bt.disabled)bt.focus();
+ var row=bt&&bt.closest('.row');if(row)row.classList.add('moved'),setTimeout(function(){row.classList.remove('moved')},400)}
+$('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;if(bt.dataset.mv){moveSvc(bt.dataset.id,+bt.dataset.mv);return}var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
 $('#svcList').addEventListener('input',function(e){var mi=e.target.dataset.mi;if(mi){b.m[mi]=num(e.target.value);var sv=cfg.services.filter(function(x){return x.id===mi})[0],inf=e.target.closest('.mt').querySelector('.minfo');if(sv&&inf)inf.textContent=circInfo(sv);sum();return}var id=e.target.dataset.qi;if(!id)return;b.qty[id]=num(e.target.value);
  var row=e.target.closest('.row'),q=b.qty[id];row.classList.toggle('on',q>0);
  // Mostra ou esconde o campo de metragem sem redesenhar a lista (o cursor continua no campo)
@@ -1105,7 +1118,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.7.0',swReg=null;
+var APP_VER='1.7.1',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

@@ -21,7 +21,6 @@
 :root[data-theme="dark"]{--bg:#11161c;--panel:#1a212a;--ink:#e8ecf1;--muted:#9aa6b3;--line:#2c3641;--brand:#0f2a4d;--note:#3a2f0b;--note-ink:#f1d98a;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:manipulation;-webkit-text-size-adjust:100%}
 button,a,label,input,select,textarea{touch-action:manipulation}
-.newtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.newtop .btn{width:auto;margin:0;padding:10px 14px;font-size:15px;flex:0 0 auto}.newtop .sub{flex:1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
@@ -29,9 +28,6 @@ header{border-left:6px solid var(--accent);padding:2px 0 2px 12px;margin-bottom:
 h1{font:700 30px/1.1 'Barlow Condensed',system-ui,sans-serif;margin:0}
 h2{font:600 22px/1.2 'Barlow Condensed',system-ui,sans-serif;margin:0 0 6px}
 .muted,.sub{color:var(--muted);font-size:14px}
-.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);overflow-x:auto}
-.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 12px;white-space:nowrap;flex:1 0 auto;font:600 17px 'Barlow Condensed',system-ui,sans-serif;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
 input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
 input[type=text]+input[type=text]{margin-top:8px}
@@ -82,20 +78,9 @@ label.f{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
 .ob{border:1px solid #333;margin-top:8px}.ob b{display:block;text-align:center;background:#eee;padding:5px;border-bottom:1px solid #333}.ob div{padding:8px;font-size:12.5px}
 textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;line-height:1.4}
 body{-webkit-tap-highlight-color:transparent}
-.stats{display:grid;gap:8px;margin:12px 0}
-.stat{display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:12px 14px;gap:8px}
-.stat span{font-weight:600}.stat small{display:block;opacity:.85;font-weight:400}
-.stat b{font:700 28px 'Barlow Condensed',system-ui,sans-serif}
-.stat.blue{background:#1f5fbf;color:#fff}.stat.yel{background:#f4b400;color:#1a1500}.stat.red{background:#c62828;color:#fff}
-.ap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
 .aph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--muted);font-size:14px}
 .aph b{font:700 26px 'Barlow Condensed',system-ui,sans-serif;color:var(--ink)}
 .apn{font-weight:600;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{flex:1 1 auto;padding:10px 8px;border-radius:8px;border:2px solid;background:transparent;color:var(--ink);font-weight:600;font-size:14px}
-.chip.blue{border-color:#2563eb}.chip.blue.on{background:#1f5fbf;border-color:#1f5fbf;color:#fff}
-.chip.yel{border-color:#f4b400}.chip.yel.on{background:#f4b400;color:#1a1500}
-.chip.red{border-color:#e04848}.chip.red.on{background:#c62828;border-color:#c62828;color:#fff}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;margin-top:8px;padding:4px 0;font-size:14px}
 input[type=date],input[type=time]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
 .tgl{display:flex;gap:8px;margin-top:4px}
@@ -114,7 +99,6 @@ h3.sec{font:600 19px 'Barlow Condensed',system-ui,sans-serif;margin:18px 0 2px;c
 .svbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14px}
 .svst{font-weight:600}.svst.ok{color:#1f7a3a}.svst.no{color:#b45309}
 @media (prefers-color-scheme:dark){.svst.ok{color:#6fd08c}.svst.no{color:#f2b766}}
-.badge.p{background:#e7ecf3;color:#1d3b63}.badge.a{background:#1f7a3a;color:#fff}
 .sv .agbtn .btn{flex:1 1 120px}
 .pct{margin-top:0}
 .pct button{font-size:17px}
@@ -138,22 +122,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .pbar{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
 body.haspbar{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 /* Serviços executados */
-.exsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.exsum .es{border-radius:12px;padding:12px 14px;color:#fff}.exsum .es small{display:block;font-size:13px;opacity:.9}.exsum .es b{font:700 26px/1.1 'Barlow Condensed',system-ui,sans-serif}.exsum .es span{font-size:13px;opacity:.9}
-.exsum .es.tot{grid-column:1/-1;background:linear-gradient(140deg,#1d3b63,#0e1f35)}.exsum .es.tot b{color:#f4b400;font-size:32px}
-.exsum .es.ok{background:#1f7a3a}.exsum .es.wt{background:#b86e00}
 .exf{margin-top:0}.exf button{padding:10px}
-.ap.ex{border-left:6px solid #e08a00}.ap.ex.paid{border-left-color:#1f7a3a}
 .paytgl button{font-size:15px;padding:10px 6px}
 .paytgl button[data-a="paid"][aria-pressed="true"]{background:#1f7a3a;border-color:#1f7a3a;color:#fff}
 .paytgl button[data-a="wait"][aria-pressed="true"]{background:#e08a00;border-color:#e08a00;color:#fff}
 .exl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}.exl a.link{display:inline-block}
-.badge.e{background:#1f7a3a;color:#fff}.badge.w{background:#e08a00;color:#fff}
-.fin{margin-top:8px;padding-top:4px;border-top:1px dashed var(--line)}.fin label.f{margin-top:4px}.finl{margin-top:8px}
-.bal{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.bal .bt{font:600 18px 'Barlow Condensed',system-ui,sans-serif;margin-bottom:4px}.bal .l{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
-.bal .l.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:700;font-size:17px;color:#1f7a3a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bal .l.tot{color:#6fd08c}}
 /* ===== Visual no padrão do iPhone (listas agrupadas, fonte do sistema) ===== */
 :root{--bg:#f2f2f7;--panel:#fff;--ink:#000;--muted:#6e6e73;--line:#e3e3e8;--fill:#eeeef0;--tint:#1d3b63;--tint-ink:#fff;--note:#fff5d9;--note-ink:#5c4400;--ok:#248a3d;--warn:#c45f00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--panel:#1c1c1e;--ink:#fff;--muted:#98989f;--line:#38383a;--fill:#2c2c2e;--tint:#f4b400;--tint-ink:#000;--note:#2e2610;--note-ink:#f3d98b;--ok:#30d158;--warn:#ff9f0a}}
@@ -161,7 +134,6 @@ body{font:16px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Seg
 .wrap{padding:12px 16px}
 header{border:0;padding:10px 4px 2px;margin:0 0 4px}
 h1{font:700 32px/1.1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em}
-#coName{font-size:15px;margin-top:2px}
 h2{font:600 20px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
 h3.sec{font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--muted);margin:22px 16px 7px}
 .muted,.sub{color:var(--muted)}
@@ -201,24 +173,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--tint)}
 .paytgl button[data-a="wait"][aria-pressed="true"]{background:var(--warn);color:#fff;box-shadow:none}
 .tcalc{background:var(--fill);border-radius:10px}
 /* Listas de cartões (salvos, executados) */
-.ap{border:0;border-radius:14px;padding:14px 16px}
-.ap.ex,.ap.ex.paid{border-left:0}
 .aph{font-size:13px}
 .aph b{font:600 20px -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
 .apn{font-size:17px;margin-top:2px}
 .badge{border-radius:6px;padding:3px 8px;font-weight:600}
-.badge.p{background:var(--fill);color:var(--muted)}.badge.e{background:var(--ok)}.badge.w{background:var(--warn)}
-.fin{border-top:.5px solid var(--line);margin-top:12px;padding-top:2px}
-.exsum{gap:10px}
-.exsum .es{background:var(--panel);color:var(--ink);border-radius:14px}
-.exsum .es small{color:var(--muted);opacity:1}.exsum .es span{color:var(--muted);opacity:1}
-.exsum .es b{font:700 22px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}
-.exsum .es.tot{background:var(--panel)}.exsum .es.tot b{color:var(--ink);font-size:34px}
-.exsum .es.ok b{color:var(--ok)}.exsum .es.wt b{color:var(--warn)}
-.exsum .es.ok,.exsum .es.wt{background:var(--panel)}
-.bal{border:0;border-radius:14px}.bal .bt{font:600 17px -apple-system,system-ui,sans-serif}
-.bal .l{color:var(--ink)}.bal .l span:first-child{color:var(--muted)}
-.bal .l.tot{border-top:.5px solid var(--line);color:var(--ok)}.bal .l.tot span:first-child{color:var(--ok)}
 /* Menu de baixo, como a barra de abas do iPhone */
 .bnav{background:rgba(249,249,249,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.18);box-shadow:none;padding:5px 2px calc(4px + env(safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bnav{background:rgba(22,22,23,.9);border-top-color:rgba(255,255,255,.12)}}
@@ -263,14 +221,167 @@ input[type=file]::file-selector-button{border:0;border-radius:10px;background:va
 #svcList > .row.lift{z-index:5;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:box-shadow .15s}
 body.dragging{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 #svcList > .row.moved{background:var(--fill);transition:background .5s}
+/* ===== 1.8: barra do topo, seções numeradas, listas e telas novas ===== */
+header.top{display:flex;align-items:center;min-height:44px;padding:0;margin:0;border:0}
+header.top .sp{flex:1}
+.nb{background:none;border:0;color:var(--tint);font-size:17px;padding:8px 10px 8px 0;display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-4px}
+.nb .chv{font-size:34px;line-height:20px;font-weight:300;margin-top:-4px}
+.gear{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tint);display:grid;place-items:center;margin-right:-10px;padding:0}
+.gear svg{width:25px;height:25px}
+h1#ttl{margin:0 0 10px;padding:0 4px}
+.hhead{padding-top:0}
+.sech{display:flex;align-items:center;gap:9px;margin:26px 4px 8px}
+.sech .sn{width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--tint-ink);font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.sech .stt{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sech .sx{margin-left:auto;font-size:13px;color:var(--muted);text-align:right;line-height:1.25}
+.sech+.card,.sech+.sub+.card{margin-top:0}
+.dragtip{margin:-4px 4px 8px}
+.card.lcard{padding:4px 16px 14px}
+.card.fcard{padding:14px 16px 16px}
+.fld label.f{margin-top:0}.fld+.fld,.two>.fld+.fld{margin-top:12px}.two>.fld{margin-top:12px}
+.fh{font-size:17px;font-weight:600;margin:6px 0 2px}
+.kmr{display:flex;align-items:flex-end;gap:12px}.kmr .fld{flex:1}.kmr .chk{padding-bottom:12px}
+.qhead{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:12px 12px 12px 16px;margin:0}
+.qhead .qhm{flex:1;min-width:0}
+.qhead .qn{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.qhead .btn{width:auto;margin:0;padding:8px 16px;font-size:15px}
+.qmsg:empty{display:none}.qmsg{margin:6px 4px 0}
+.svst{font-size:14px;font-weight:500;color:var(--muted)}.svst.ok{color:var(--ok)}.svst.no{color:var(--warn)}
+.pb{display:inline-block;font-size:12px;font-weight:600;line-height:1.2;padding:2px 7px;border-radius:6px;background:var(--fill);color:var(--muted);margin-left:6px;white-space:nowrap}
+.pb.on{background:rgba(52,199,89,.16);color:var(--ok)}
+#svcList .row .sub{font-size:14px}
+/* Etiquetas de situação (uma só aparência no app todo) */
+.st{display:inline-block;font-size:12px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--fill);color:var(--muted)}
+.st.ok{background:rgba(52,199,89,.16);color:var(--ok)}.st.wt{background:rgba(255,149,0,.16);color:var(--warn)}.st.in{background:rgba(0,122,255,.12);color:#0a63d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st.in{color:#64a8ff;background:rgba(10,132,255,.2)}}
+/* Barra fixa do orçamento: total e prévia */
+.qbar{position:fixed;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom,0px));z-index:20;background:rgba(249,249,249,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.14);padding:8px 16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qbar{background:rgba(22,22,23,.92);border-top-color:rgba(255,255,255,.12)}}
+.qbar .in{max-width:608px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.qbar .qt{flex:1;min-width:0;line-height:1.1}.qbar .qt small{display:block;font-size:12px;color:var(--muted)}.qbar .qt b{font-size:21px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.qbar .btn{width:auto;margin:0;padding:11px 14px;font-size:16px}.qbar .btn.primary{padding:11px 18px}
+body.hasq{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+/* Busca e filtros */
+input[type=search].srch{-webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:10px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 10px 50%/17px no-repeat;padding:10px 12px 10px 34px;font:inherit;font-size:17px;color:var(--ink);margin:0 0 10px}
+input[type=search].srch::-webkit-search-decoration{-webkit-appearance:none}
+.foot{margin:14px 4px}
+.empty{text-align:center;color:var(--muted);padding:34px 20px;font-size:15px}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+/* Cartões de orçamento (Salvos e Executados) */
+.qc{background:var(--panel);border-radius:14px;padding:12px 6px 12px 16px;margin:10px 0;display:flex;gap:4px;align-items:flex-start}
+.qc.tap{cursor:pointer}.qc.tap:active{opacity:.75}
+.qc .qm{flex:1;min-width:0}
+.qc .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.qc .l1 b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qc .l1 .v{font-size:17px;font-weight:600;white-space:nowrap}
+.qc .l2{font-size:14px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc .l3{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qc .warnl{font-size:14px;color:var(--warn);margin-top:6px;font-weight:500}
+.more{width:36px;height:32px;border:0;border-radius:16px;background:transparent;color:var(--muted);font-size:20px;line-height:1;flex:none;padding:0 0 8px;font-weight:700;letter-spacing:1px}
+.more:active{background:var(--fill)}
+.qc .paytgl{margin-top:10px}
+.qc .paytgl button{padding:7px 6px;font-size:14px}
+.qc details{margin-top:8px}
+.qc .exl{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}.qc .exl .link{margin:0;padding:6px 0}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details.cost>summary{font-size:14px;color:var(--muted);padding:6px 0}
+details>summary::after{content:'›';display:inline-block;margin-left:6px;transform:rotate(90deg);transition:transform .15s;color:var(--muted)}
+details[open]>summary::after{transform:rotate(-90deg)}
+details.cost .two{gap:8px}details.cost label.f{margin-top:2px}details.cost .finl{font-size:14px;margin-top:8px}
+/* Resumo dos executados */
+.xsum{background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.xsum .xh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xsum .xh small{font-size:13px;color:var(--muted)}
+.xsum select.pill{width:auto;padding:6px 12px;font-size:15px;border-radius:99px;color:var(--tint);font-weight:600}
+.xsum .xt{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.xsum .xn{font-size:14px;color:var(--muted)}
+.xsum .x2{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid var(--line);margin-top:12px;padding-top:10px}
+.xsum .x2 div+div{border-left:.5px solid var(--line);padding-left:14px}
+.xsum .x2 small{display:block;font-size:13px;color:var(--muted)}.xsum .x2 b{font-size:20px;font-weight:700;letter-spacing:-.02em}.xsum .x2 span{font-size:13px;color:var(--muted)}
+.xsum .x2 b.ok{color:var(--ok)}.xsum .x2 b.wt{color:var(--warn)}
+.xsum details{border-top:.5px solid var(--line);margin-top:12px;padding-top:4px}
+.xsum details>summary{font-size:15px;font-weight:500;color:var(--tint);padding:8px 0 4px}
+.xsum .l{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}.xsum .l span:first-child{color:var(--muted)}
+.xsum .l.tot{border-top:.5px solid var(--line);margin-top:4px;padding-top:7px;font-weight:700;color:var(--ok)}.xsum .l.tot span:first-child{color:var(--ok)}
+#exF,#svF{margin:0 0 10px}
+/* Clientes */
+.crow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0 10px 16px;border:0;background:transparent;color:var(--ink);text-align:left;position:relative;cursor:pointer;font:inherit}
+.crow:active{background:var(--fill)}
+.crow+.crow::before{content:'';position:absolute;left:68px;right:0;top:0;border-top:.5px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(#a7adb8,#868c97);letter-spacing:0}
+.crow .ct{flex:1;min-width:0}
+.crow .cn{font-size:17px;font-weight:600;display:flex;align-items:center;gap:6px}.crow .cn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cn svg{width:15px;height:15px;flex:none;color:var(--muted)}
+.crow .c2,.crow .c3{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .c3{color:var(--ink);opacity:.8}
+.crow .chev,.hr .chev{color:#c4c4c7;font-size:24px;line-height:1;padding:0 14px 2px 2px}
+.chd{background:var(--panel);border-radius:14px;padding:18px 16px 14px;text-align:center}
+.chd .av{width:76px;height:76px;font-size:30px;margin:0 auto 10px}
+.chd .nmx{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.chd .sub{margin-top:3px}
+.chd .link{margin-top:4px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.qa a,.qa button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;border:0;border-radius:12px;background:var(--fill);color:var(--tint);font:500 12px/1.2 -apple-system,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.qa svg{width:22px;height:22px}
+.qa .off{opacity:.38;pointer-events:none}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:14px;margin:12px 0}
+.kpi div{padding:12px 12px 12px 14px;min-width:0}.kpi div+div{border-left:.5px solid var(--line)}
+.kpi small{display:block;font-size:12px;color:var(--muted)}.kpi b{font-size:17px;font-weight:700;white-space:nowrap;letter-spacing:-.02em}.kpi b.wt{color:var(--warn)}
+#cdSeg{margin:0 0 12px}
+.hr{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0 11px 16px;border:0;background:transparent;color:var(--ink);text-align:left;position:relative;font:inherit;cursor:pointer}
+.hr:active{background:var(--fill)}
+.hr+.hr::before{content:'';position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.hr .hm{flex:1;min-width:0}.hr .h1{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.hr .h2{font-size:15px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hr .h3{display:flex;justify-content:space-between;align-items:center;margin-top:5px}.hr .h3 b{font-size:16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:12px;overflow:hidden;margin-top:12px}
+.pgrid button{aspect-ratio:1/1;border:0;padding:0;background:var(--fill) center/cover no-repeat;position:relative;cursor:pointer}
+.pgrid .pl{position:absolute;left:4px;bottom:4px;font-size:11px;font-weight:600;background:rgba(0,0,0,.55);color:#fff;border-radius:5px;padding:1px 5px}
+#cdNotes{min-height:180px}
+.grow.dgr .gt{color:#ff3b30;text-align:center;padding-right:16px}
+/* Ajustes: lista de serviços e editor */
+#preSvc .grow+.grow::before,.actions .grow+.grow::before,.dgr+.grow::before{left:16px}
+.grow .gt .g2{display:block;font-size:14px;color:var(--muted);margin-top:1px}
+.grow .gt.two-l{padding:10px 0}
+.grow .gt .g1{display:block;line-height:1.25}
+.mrow3{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;align-items:center;margin-top:8px}
+#preMat .prow{display:block;padding:12px 0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;font-size:17px}
+.sw input{width:22px;height:22px}
+.btn.danger{color:#ff3b30}
+/* Folha de opções (estilo iPhone) */
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.as{max-width:560px;width:100%;margin:0 auto}
+.as .grp{background:var(--panel);border-radius:14px;overflow:hidden}
+.as .grp+.grp{margin-top:8px}
+.as .grp button{display:block;width:100%;border:0;background:transparent;color:var(--tint);font:400 19px -apple-system,system-ui,sans-serif;padding:16px;border-top:.5px solid var(--line);cursor:pointer}
+.as .grp button:active{background:var(--fill)}
+.as .grp .ttl+button,.as .grp button:first-child{border-top:0}
+.as .ttl{font-size:13px;color:var(--muted);text-align:center;padding:13px 16px;border-bottom:.5px solid var(--line)}
+.as .grp button.d{color:#ff3b30}.as .grp button.cn{font-weight:600}
+/* Foto em tela cheia */
+.pv{position:fixed;inset:0;z-index:55;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.pv .pvt{display:flex;justify-content:space-between;align-items:center;padding:4px 6px}
+.pv .pvt button{background:none;border:0;color:#fff;font-size:17px;padding:10px 12px;cursor:pointer}.pv .pvt .d{color:#ff453a}
+.pv .pvi{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pv .pvi img{max-width:100%;max-height:100%;object-fit:contain}
+.pv .pvb{padding:10px 16px 12px}
+.pv .pvb input,.pv .pvb select{background:#2c2c2e;color:#fff;margin-top:6px}
+.pv .pvb .sub{color:#aaa}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(40,40,42,.94);color:#fff;padding:10px 18px;border-radius:99px;font-size:15px;font-weight:500;max-width:88%;text-align:center;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+/* Prévia */
+#pdfWrap .two{gap:8px}#pdfWrap .two .btn{text-align:center;text-decoration:none}
+.wadet{margin-top:10px}.wadet>summary{font-size:15px;color:var(--tint);font-weight:500;padding:6px 0}
+.actions{margin-top:14px}
+.actions .grow .gt{color:var(--tint)}
 [hidden]{display:none!important}
-@media print{header,.bnav,#form,.actions,#tab-pre,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
+@media print{header,h1,.bnav,.qbar,#form,.actions,#prevAct,#tab-bk,#upd,#waWrap,#pdfWrap{display:none!important}body{background:#fff;color:#000}.card{border:0}.doc{padding:0;border-radius:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Orçamentos elétricos</h1><div class="muted" id="coName">Mão de obra e materiais</div></header>
-<nav class="bnav" id="bnav" aria-label="Menu"><button type="button" data-tab="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button type="button" data-tab="orc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg><span>Orçamento</span></button><button type="button" data-tab="saved" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Salvos</span></button><button type="button" data-tab="aprov" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Executados</span></button><button type="button" data-tab="pre" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg><span>Preços</span></button></nav>
+<header class="top" id="top"><button class="nb" type="button" id="navBack" hidden><span class="chv" aria-hidden="true">‹</span><span id="navBackT">Voltar</span></button><span class="sp"></span><button class="gear" type="button" id="navGear" aria-label="Preços e ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<h1 id="ttl" hidden></h1>
+<nav class="bnav" id="bnav" aria-label="Menu"><button type="button" data-tab="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button type="button" data-tab="orc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg><span>Orçamento</span></button><button type="button" data-tab="saved" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Salvos</span></button><button type="button" data-tab="aprov" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Executados</span></button><button type="button" data-tab="cli" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>Clientes</span></button></nav>
 <div class="note" id="upd" hidden>Nova versão do aplicativo disponível.<button class="link" type="button" id="updGo">Atualizar agora</button></div>
 
 <section id="tab-home" hidden>
@@ -289,60 +400,74 @@ body.dragging{-webkit-user-select:none;user-select:none;overscroll-behavior:none
 <div class="glist">
 <button class="grow" type="button" data-go="saved"><span class="gi" style="background:#1d3b63"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="gt">Orçamentos salvos</span><span class="gv" id="hSv"></span><span class="chev">›</span></button>
 <button class="grow" type="button" data-go="aprov"><span class="gi" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><span class="gt">Serviços executados</span><span class="gv" id="hEx"></span><span class="chev">›</span></button>
-<button class="grow" type="button" data-go="pre"><span class="gi" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="gt">Preços e serviços</span><span class="gv"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="cli"><span class="gi" style="background:#5856d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="gt">Clientes</span><span class="gv" id="hCl"></span><span class="chev">›</span></button>
+</div>
+<div class="glist" style="margin-top:14px">
+<button class="grow" type="button" data-go="psv"><span class="gi" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="gt">Tabela de preços</span><span class="gv" id="hPr"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="aj"><span class="gi" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="gt">Preços e ajustes</span><span class="gv"></span><span class="chev">›</span></button>
 <button class="grow" type="button" data-go="bk"><span class="gi" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="gt">Backup</span><span class="gv" id="hBkS"></span><span class="chev">›</span></button>
 </div>
 </section>
 
 <section id="tab-orc" hidden>
 <div id="form">
-<div class="newtop" id="newTop" hidden><div class="sub" id="newTopMsg"></div><button class="btn" type="button" id="newq2">Limpar tela / novo</button></div>
-<div class="note" id="banner" hidden>Seus preços ainda estão zerados. Abra a aba Preços e informe o valor de cada serviço e do quilômetro.</div>
+<div class="qhead"><div class="qhm"><div class="qn">Orçamento nº <span id="qnoT"></span></div><div class="svst" id="svState" aria-live="polite"></div></div><button class="btn" type="button" id="newq2" hidden>Novo</button></div>
+<div class="sub qmsg" id="newTopMsg"></div>
+<div class="note" id="banner" hidden>Seus preços ainda estão zerados. Toque na engrenagem <b>⚙</b> no alto e abra <b>Serviços e preços</b>.</div>
 <div class="note" id="bkRemind" hidden><span id="bkRemindTxt"></span><button class="link" type="button" id="bkGo">Fazer backup agora</button></div>
-<div class="card">
-<h2>Cliente</h2>
-<input type="text" id="cname" list="clist" placeholder="Nome" aria-label="Nome do cliente" autocomplete="off"><datalist id="clist"></datalist>
-<input type="text" id="cphone" placeholder="Telefone" aria-label="Telefone" inputmode="tel" autocomplete="off">
-<input type="text" id="caddr" placeholder="Endereço" aria-label="Endereço" autocomplete="off">
-<input type="text" id="cbairro" list="bairros" placeholder="Bairro (digite para buscar)" aria-label="Bairro" autocomplete="off"><datalist id="bairros"></datalist>
-<input type="text" id="cdoc" placeholder="CPF/CNPJ (opcional)" aria-label="CPF ou CNPJ do cliente" autocomplete="off">
+<div class="note" id="msg" hidden></div>
+
+<div class="sech"><span class="sn">1</span><span class="stt">Cliente</span></div>
+<div class="card fcard">
+<div class="fld"><label class="f" for="cname">Nome</label><input type="text" id="cname" list="clist" placeholder="Nome do cliente" autocomplete="off"><datalist id="clist"></datalist></div>
+<div class="fld"><label class="f" for="cphone">Telefone</label><input type="text" id="cphone" placeholder="(38) 9 0000-0000" inputmode="tel" autocomplete="off"></div>
+<div class="fld"><label class="f" for="caddr">Endereço</label><input type="text" id="caddr" placeholder="Rua e número" autocomplete="off"></div>
+<div class="fld"><label class="f" for="cbairro">Bairro</label><input type="text" id="cbairro" list="bairros" placeholder="Digite para buscar" autocomplete="off"><datalist id="bairros"></datalist></div>
+<div class="fld"><label class="f" for="cdoc">CPF/CNPJ (opcional)</label><input type="text" id="cdoc" autocomplete="off"></div>
 </div>
-<div class="card"><h2>Serviços</h2><div class="sub dragtip">Para mudar a ordem, segure o nome de um serviço e arraste.</div><div id="svcList"></div><div id="extraList"></div>
-<div id="xBtns"><button class="btn" type="button" id="xOpen">+ Adicionar outro serviço</button>
-<button class="btn" type="button" id="tOpen">⏱ Serviço por tempo (manutenção, reparo)</button>
-<button class="btn" type="button" id="vAdd">+ Visita técnica / diagnóstico</button></div>
+
+<div class="sech"><span class="sn">2</span><span class="stt">Serviços</span><span class="sx" id="svcSum"></span></div>
+<div class="sub dragtip">Segure um serviço e arraste para mudar a ordem.</div>
+<div class="card lcard"><div id="svcList"></div><div id="extraList"></div>
+<div id="xBtns"><button class="btn" type="button" id="addItem">+ Adicionar item</button></div>
 <div id="tForm" hidden>
-<h3 class="sec" style="margin-top:12px">Serviço por tempo</h3>
+<div class="fh">Serviço por tempo</div>
 <label class="f" for="t_name">Descrição (o cliente vê)</label><input type="text" id="t_name" placeholder="Ex.: Reparo em cabo do chuveiro" autocomplete="off">
 <label class="f">Tempo estimado</label>
 <div class="tgl tchips" id="tH"><button type="button" data-h="0.5">30 min</button><button type="button" data-h="1">1 h</button><button type="button" data-h="1.5">1h30</button><button type="button" data-h="2">2 h</button><button type="button" data-h="3">3 h</button><button type="button" data-h="4">4 h</button></div>
 <input type="text" id="t_hours" inputmode="decimal" placeholder="Ou digite as horas (ex.: 2,5)" style="margin-top:8px">
 <label class="f">Condições</label>
 <div class="tgl" id="tMod"><button type="button" data-m="hard" aria-pressed="false">Difícil</button><button type="button" data-m="urg" aria-pressed="false">Urgente</button><button type="button" data-m="min" aria-pressed="false">Mínimo</button></div>
-<div class="sub" style="margin-top:4px">Difícil: escada alta, forro, local apertado, instalação antiga. Urgente: noite, fim de semana, feriado. Mínimo: garante o valor mínimo da visita; já vem ligado quando é o único serviço do orçamento.</div>
+<div class="sub" style="margin-top:6px">Difícil: escada alta, forro, local apertado. Urgente: noite, fim de semana, feriado. Mínimo: garante o valor mínimo da visita.</div>
 <div class="tcalc" id="tCalc"></div>
 <label class="f" for="t_price">Valor final (R$), pode ajustar</label><input type="text" id="t_price" inputmode="decimal" placeholder="0,00">
 <div class="two"><button class="btn" type="button" id="t_cancel">Cancelar</button><button class="btn primary" type="button" id="t_add">Adicionar</button></div>
 <div class="sub" id="t_msg" aria-live="polite"></div></div>
 <div id="xForm" hidden>
+<div class="fh">Outro serviço</div>
 <label class="f" for="x_name">Serviço</label><input type="text" id="x_name" placeholder="Ex.: Instalação de chuveiro" autocomplete="off">
 <div class="two"><div><label class="f" for="x_price">Valor (R$)</label><input type="text" id="x_price" inputmode="decimal" placeholder="0,00"></div>
 <div><label class="f" for="x_qty">Quantidade</label><input type="text" id="x_qty" inputmode="decimal" value="1"></div></div>
-<label class="chk" style="margin-top:10px"><input type="checkbox" id="x_save"> Salvar também na lista de serviços</label>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="x_save"> Salvar também na tabela de preços</label>
 <div class="two"><button class="btn" type="button" id="x_cancel">Cancelar</button><button class="btn primary" type="button" id="x_add">Adicionar</button></div>
 <div class="sub" id="x_msg" aria-live="polite"></div></div></div>
-<div class="card"><h2>Materiais</h2><div id="matList"></div>
+
+<div class="sech"><span class="sn">3</span><span class="stt">Materiais</span><span class="sx" id="matSum"></span></div>
+<div class="card lcard"><div id="matList"></div>
 <datalist id="matcat"></datalist>
-<button class="btn" type="button" id="addMat">Adicionar material</button></div>
-<div class="card"><h2>Combustível (km percorrido)</h2>
-<label class="f" for="km">Distância até o cliente (km)</label><input type="text" id="km" inputmode="decimal" placeholder="0">
-<label class="chk" style="margin-top:10px"><input type="checkbox" id="round" checked> Contar ida e volta</label>
-<div class="sub" id="kmInfo"></div>
-<div class="sub">O valor do combustível entra no total e não aparece para o cliente.</div>
-</div>
-<div class="card"><h2>Fechamento</h2>
+<button class="btn" type="button" id="addMat">+ Adicionar material</button></div>
+
+<div class="sech"><span class="sn">4</span><span class="stt">Fechamento</span></div>
+<div class="card fcard">
 <input type="hidden" id="qno">
-<label class="f" for="disc">Desconto</label>
+<div class="fh">Deslocamento (combustível)</div>
+<div class="kmr"><div class="fld"><label class="f" for="km">Distância até o cliente (km)</label><input type="text" id="km" inputmode="decimal" placeholder="0"></div>
+<label class="chk"><input type="checkbox" id="round" checked> Ida e volta</label></div>
+<div class="sub" id="kmInfo"></div>
+<div class="sub">O cliente não vê este valor separado: ele entra nos serviços.</div>
+</div>
+<div class="card fcard">
+<label class="f" for="disc" style="margin-top:0">Desconto</label>
 <div class="tgl pct" data-k="disc"><button type="button" data-p="10" aria-pressed="false">10%</button><button type="button" data-p="20" aria-pressed="false">20%</button><button type="button" data-p="30" aria-pressed="false">30%</button></div>
 <input type="text" id="disc" inputmode="decimal" placeholder="Ou digite o valor em R$" aria-label="Desconto em reais" style="margin-top:8px">
 <div class="sub" id="discInfo"></div>
@@ -351,44 +476,64 @@ body.dragging{-webkit-user-select:none;user-select:none;overscroll-behavior:none
 <input type="text" id="acr" inputmode="decimal" placeholder="Ou digite o valor em R$" aria-label="Acréscimo em reais" style="margin-top:8px">
 <div class="sub" id="acrInfo"></div></div>
 <div class="sum" id="sum"></div>
-<div class="note" id="msg" hidden></div>
-<button class="btn" type="button" id="saveQ">Salvar orçamento</button>
-<div class="svbar"><span class="svst" id="svState" aria-live="polite"></span></div>
-<button class="btn primary" type="button" id="gen">Ver prévia do orçamento</button>
-<button class="btn" type="button" id="genpdf">Gerar PDF</button>
+<button class="btn" type="button" id="genpdf">Gerar PDF direto</button>
 </div>
 </section>
+<div class="qbar" id="qbar" hidden><div class="in"><div class="qt"><small>Total</small><b id="qTot">R$ 0,00</b></div><button class="btn" type="button" id="saveQ">Salvar</button><button class="btn primary" type="button" id="gen">Ver prévia</button></div></div>
 
 <section id="tab-prev" hidden>
 <div id="client">
 <div class="doc" id="sheet"></div>
 <div id="prevAct">
-<div class="card" id="pdfWrap"><button class="btn primary" type="button" id="pdf">Salvar ou enviar PDF</button><div class="sub" id="pdfmsg" aria-live="polite"></div></div>
-<div class="card" id="waWrap"><h2>Texto para WhatsApp</h2><textarea id="wa" readonly aria-label="Texto do orçamento"></textarea>
-<button class="btn primary" type="button" id="copy">Copiar texto</button><div class="sub" id="copied" aria-live="polite"></div></div>
-<div class="actions"><button class="btn" type="button" id="approve">✓ Marcar como serviço executado</button><div class="sub" id="apMsg" aria-live="polite"></div><button class="btn" type="button" id="back">Voltar e editar</button><button class="btn" type="button" id="newq">Novo orçamento (próximo nº)</button></div>
+<h3 class="sec">Enviar para o cliente</h3>
+<div class="card" id="pdfWrap">
+<button class="btn primary" type="button" id="pdf">Salvar ou enviar PDF</button><div class="sub" id="pdfmsg" aria-live="polite"></div>
+<div class="two" id="waWrap"><a class="btn" id="waSend" target="_blank" rel="noopener" href="#">WhatsApp</a><button class="btn" type="button" id="copy">Copiar texto</button></div>
+<div class="sub" id="copied" aria-live="polite"></div>
+<details class="wadet"><summary>Ver texto do WhatsApp</summary><textarea id="wa" readonly aria-label="Texto do orçamento"></textarea></details>
+</div>
+<div class="actions">
+<div class="glist">
+<button class="grow" type="button" id="back"><span class="gt">Editar orçamento</span><span class="chev">›</span></button>
+<button class="grow" type="button" id="approve"><span class="gt">Marcar como serviço executado</span><span class="chev">›</span></button>
+<button class="grow" type="button" id="newq"><span class="gt">Novo orçamento (próximo nº)</span><span class="chev">›</span></button>
+</div>
+<div class="sub" id="apMsg" aria-live="polite"></div></div>
 </div>
 </div>
 </section>
 
 <section id="tab-saved" hidden>
-<div class="card"><h2>Orçamentos salvos</h2>
-<div class="sub">Salve pelo botão “Salvar orçamento”. Ao gerar o PDF, o orçamento é salvo automaticamente. Toque em “Abrir e editar” para alterar e gerar o PDF de novo. Quando terminar o serviço, toque em “Serviço executado”.</div>
-<input type="text" id="svSearch" placeholder="Buscar por nome ou nº" aria-label="Buscar orçamento salvo" autocomplete="off" style="margin-top:10px"></div>
+<input type="search" class="srch" id="svSearch" placeholder="Buscar cliente, nº ou serviço" aria-label="Buscar orçamento salvo" autocomplete="off">
+<div class="tgl" id="svF"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="pend" aria-pressed="false">Pendentes</button><button type="button" data-f="done" aria-pressed="false">Executados</button></div>
 <div class="note" id="svNote" hidden></div>
 <div id="svList"></div>
-<div class="sub">Os orçamentos salvos ficam neste aparelho e entram no backup.</div>
+<div class="sub foot">Toque no orçamento para abrir e editar. Ao gerar o PDF ele é salvo sozinho.</div>
 </section>
 
 <section id="tab-aprov" hidden>
-<div class="card"><h2>Serviços executados</h2>
-<div class="sub">Para incluir um serviço aqui, toque em “Serviço executado” no orçamento, na aba Salvos ou na Prévia.</div>
-<label class="f" for="exPer">Período</label><select id="exPer"><option value="all">Todo o período</option><option value="m">Este mês</option><option value="pm">Mês passado</option><option value="y">Este ano</option></select></div>
-<div class="exsum" id="apSum"></div>
-<div class="tgl exf" id="exF"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="paid" aria-pressed="false">Pagos</button><button type="button" data-f="wait" aria-pressed="false">Aguardando</button></div>
-<input type="text" id="exSearch" placeholder="Buscar por nome, bairro ou nº" aria-label="Buscar serviço" autocomplete="off" style="margin-top:10px">
+<div class="xsum"><div class="xh"><small>Total executado</small><select id="exPer" class="pill" aria-label="Período"><option value="all">Todo o período</option><option value="m">Este mês</option><option value="pm">Mês passado</option><option value="y">Este ano</option></select></div><div id="apSum"></div><details id="apBalD"><summary>Para onde foi o dinheiro</summary><div id="apBal"></div></details></div>
+<div class="tgl exf" id="exF"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="paid" aria-pressed="false">Pagos</button><button type="button" data-f="wait" aria-pressed="false">A receber</button></div>
+<input type="search" class="srch" id="exSearch" placeholder="Buscar por nome, bairro ou nº" aria-label="Buscar serviço" autocomplete="off">
 <div id="apList"></div>
-<div class="sub">Os serviços executados ficam neste aparelho e entram no backup.</div>
+<div class="sub foot">Para incluir um serviço aqui, use “Marcar como executado” na Prévia ou no menu ⋯ de Salvos.</div>
+</section>
+
+<section id="tab-cli" hidden>
+<input type="search" class="srch" id="clSearch" placeholder="Buscar cliente, telefone ou serviço" aria-label="Buscar cliente" autocomplete="off">
+<div id="clList"></div>
+<div class="sub foot" id="clFoot">Os clientes entram aqui sozinhos quando você salva um orçamento.</div>
+</section>
+
+<section id="tab-cdet" hidden>
+<div id="cdHead"></div>
+<div id="cdEdit" hidden></div>
+<div class="kpi" id="cdKpi"></div>
+<div class="tgl" id="cdSeg"><button type="button" data-v="h" aria-pressed="true">Histórico</button><button type="button" data-v="f" aria-pressed="false">Fotos</button><button type="button" data-v="n" aria-pressed="false">Notas</button></div>
+<div id="cdH"></div>
+<div id="cdF" hidden><button class="btn" type="button" id="phAdd">+ Adicionar fotos</button><input type="file" id="phIn" accept="image/*" multiple hidden><div class="sub" id="phMsg" aria-live="polite"></div><div class="pgrid" id="phGrid"></div></div>
+<div id="cdN" hidden><textarea id="cdNotes" placeholder="Anotações sobre o cliente: quadro de energia, portão, melhor horário, o que ficou para depois…"></textarea><div class="sub" id="cdNotesMsg" aria-live="polite"></div></div>
+<div class="glist" style="margin-top:22px"><button class="grow dgr" type="button" id="cdDel"><span class="gt">Apagar cliente</span></button></div>
 </section>
 
 <section id="tab-agenda" hidden>
@@ -405,67 +550,109 @@ body.dragging{-webkit-user-select:none;user-select:none;overscroll-behavior:none
 <button class="btn primary" type="button" id="ag_add">Agendar</button><div class="sub" id="agMsg" aria-live="polite"></div></div>
 <div class="note" id="agNote" hidden></div>
 <div id="agList"></div>
-<div class="sub">Os agendamentos ficam salvos neste aparelho e neste navegador.</div>
 </section>
 
-<section id="tab-pre" hidden>
-<div class="note" id="preClaude" hidden>Você está na versão dentro do Claude. Aqui o Claude não garante que os dados fiquem guardados: eles podem sumir ao fechar. Para o dia a dia use o aplicativo instalado no iPhone e faça backups na aba Backup.</div>
-<div class="card"><h2>Sua empresa</h2>
-<label class="f" for="logoIn">Logo do orçamento</label>
-<div class="logo-box"><img id="logoPrev" alt="Logo atual" hidden><span class="sub" id="logoNone">Nenhum logo carregado. Escolha a imagem do logo abaixo.</span></div>
+<section id="tab-aj" class="ajs" hidden>
+<div class="note" id="preClaude" hidden>Você está na versão dentro do Claude. Aqui o Claude não garante que os dados fiquem guardados: eles podem sumir ao fechar. Para o dia a dia use o aplicativo instalado no iPhone e faça backups.</div>
+<h3 class="sec">Preços</h3>
+<div class="glist">
+<button class="grow" type="button" data-go="psv"><span class="gi" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg></span><span class="gt">Serviços e preços</span><span class="gv" id="ajSv"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="pmat"><span class="gi" style="background:#a2845e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span><span class="gt">Materiais</span><span class="gv" id="ajMat"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="ptempo"><span class="gi" style="background:#007aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="gt">Serviço por tempo e visita</span><span class="gv" id="ajHr"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="pkm"><span class="gi" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></span><span class="gt">Deslocamento</span><span class="gv" id="ajKm"></span><span class="chev">›</span></button>
+</div>
+<h3 class="sec">Empresa e dados</h3>
+<div class="glist">
+<button class="grow" type="button" data-go="emp"><span class="gi" style="background:#1d3b63"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></span><span class="gt">Minha empresa</span><span class="gv" id="ajEmp"></span><span class="chev">›</span></button>
+<button class="grow" type="button" data-go="bk"><span class="gi" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="gt">Backup</span><span class="gv" id="ajBk"></span><span class="chev">›</span></button>
+</div>
+<div class="sub" id="preSaveMsg" aria-live="polite" style="margin:10px 4px 0"></div>
+<h3 class="sec">Aplicativo</h3>
+<div class="card" style="margin-top:0">
+<div class="sub" id="appInfo"></div>
+<div class="note" id="instHint" hidden>Para usar sem internet no iPhone: abra este endereço no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois abra sempre pelo ícone.</div>
+<div class="note" id="claudeHint" hidden>Esta é a versão dentro do Claude e recebe as atualizações sozinha. Para usar no iPhone sem internet, instale o aplicativo: abra <a href="https://pedropatrick.github.io/p2-orcamentos/" target="_blank" rel="noopener">pedropatrick.github.io/p2-orcamentos</a> no Safari. Os dados de cada lugar são separados: use Exportar e Importar para passar de um para o outro.</div>
+<button class="btn" type="button" id="updCheck">Procurar atualização</button><div class="sub" id="updMsg" aria-live="polite"></div></div>
+<div class="sub foot">Os preços ficam salvos só neste aparelho. Para usar os mesmos preços em outro aparelho: aqui, vá em <b>Backup → Exportar backup</b>; no outro, <b>Importar backup → Importar só os preços</b>.</div>
+</section>
+
+<section id="tab-emp" class="ajs" hidden>
+<div class="card fcard">
+<label class="f" for="logoIn" style="margin-top:0">Logo do orçamento</label>
+<div class="logo-box"><img id="logoPrev" alt="Logo atual" hidden><span class="sub" id="logoNone">Nenhum logo carregado.</span></div>
 <input type="file" id="logoIn" accept="image/*" aria-label="Escolher imagem do logo">
 <button class="link" type="button" id="logoRm" hidden>Remover logo</button>
-<div class="sub" id="logoMsg" aria-live="polite"></div>
-<label class="f" for="company">Nome no cabeçalho do orçamento</label><input type="text" id="company" placeholder="Nome da empresa ou o seu">
-<label class="f" for="e_doc">CPF/CNPJ</label><input type="text" id="e_doc" data-cfg="doc">
-<label class="f" for="e_addr">Endereço</label><input type="text" id="e_addr" data-cfg="addr">
-<label class="f" for="e_phone">Telefone</label><input type="text" id="e_phone" data-cfg="phone" inputmode="tel">
-<label class="f" for="e_wa">WhatsApp para os avisos da agenda (com DDD)</label><input type="text" id="e_wa" data-cfg="waself" inputmode="tel" placeholder="Vazio = usa o telefone acima">
-<label class="f" for="e_email">E-mail</label><input type="text" id="e_email" data-cfg="email" inputmode="email">
-<label class="f" for="e_insta">Instagram</label><input type="text" id="e_insta" data-cfg="insta">
-<label class="f" for="e_val">Validade do orçamento (dias)</label><input type="text" id="e_val" data-cfg="validity" inputmode="numeric">
-<label class="f" for="kmRate">Valor por quilômetro (R$)</label><input type="text" id="kmRate" inputmode="decimal" placeholder="0,00">
-<div class="sub">Esse valor é usado só nas contas. O cliente nunca vê.</div>
-<label class="f" for="obs">Observação no orçamento</label><textarea id="obs" style="min-height:90px"></textarea></div>
-<div class="card"><h2>Serviços por tempo</h2>
-<div class="sub">Para manutenção, reparo e serviços fora da tabela. No orçamento, use “Serviço por tempo”. O cliente vê só a descrição e o valor.</div>
-<div class="two"><div><label class="f" for="e_hr">Valor da hora técnica (R$)</label><input type="text" id="e_hr" data-cfg="hourRate" data-n="1" inputmode="decimal"></div>
-<div><label class="f" for="e_min">Valor mínimo / visita (R$)</label><input type="text" id="e_min" data-cfg="minVisit" data-n="1" inputmode="decimal"></div></div>
-<div class="two"><div><label class="f" for="e_hard">Adicional difícil (%)</label><input type="text" id="e_hard" data-cfg="addHard" data-n="1" inputmode="decimal"></div>
-<div><label class="f" for="e_urg">Adicional urgente (%)</label><input type="text" id="e_urg" data-cfg="addUrg" data-n="1" inputmode="decimal"></div></div>
+<div class="sub" id="logoMsg" aria-live="polite"></div></div>
+<div class="card fcard">
+<div class="fld"><label class="f" for="company">Nome no cabeçalho do orçamento</label><input type="text" id="company" placeholder="Nome da empresa ou o seu"></div>
+<div class="fld"><label class="f" for="e_doc">CPF/CNPJ</label><input type="text" id="e_doc" data-cfg="doc"></div>
+<div class="fld"><label class="f" for="e_addr">Endereço</label><input type="text" id="e_addr" data-cfg="addr"></div>
+<div class="fld"><label class="f" for="e_phone">Telefone</label><input type="text" id="e_phone" data-cfg="phone" inputmode="tel"></div>
+<div class="fld"><label class="f" for="e_email">E-mail</label><input type="text" id="e_email" data-cfg="email" inputmode="email"></div>
+<div class="fld"><label class="f" for="e_insta">Instagram</label><input type="text" id="e_insta" data-cfg="insta"></div>
+</div>
+<div class="card fcard">
+<div class="fld"><label class="f" for="e_val">Validade do orçamento (dias)</label><input type="text" id="e_val" data-cfg="validity" inputmode="numeric"></div>
+<div class="fld"><label class="f" for="obs">Observação no rodapé do orçamento (PDF)</label><textarea id="obs" style="min-height:110px"></textarea></div>
+</div>
+</section>
+
+<section id="tab-psv" class="ajs" hidden>
+<div class="sub" style="margin:2px 4px 10px">Toque num serviço para mudar nome, preço e desconto por quantidade. A ordem é a mesma do orçamento: lá você segura e arrasta para mudar.</div>
+<div class="glist" id="preSvc"></div>
+<button class="btn" type="button" id="addSvc">+ Adicionar serviço</button>
+</section>
+
+<section id="tab-svced" class="ajs" hidden>
+<div id="svEd"></div>
+</section>
+
+<section id="tab-pmat" class="ajs" hidden>
+<div class="sub" style="margin:2px 4px 10px">Ao digitar o nome no orçamento, o preço e a unidade já vêm preenchidos.</div>
+<div class="card lcard" id="preMat"></div>
+<button class="btn" type="button" id="addPreMat">+ Adicionar material</button>
+</section>
+
+<section id="tab-ptempo" class="ajs" hidden>
+<div class="sub" style="margin:2px 4px 10px">Para manutenção, reparo e serviços fora da tabela. No orçamento, use “+ Adicionar item → Serviço por tempo”. O cliente vê só a descrição e o valor.</div>
+<div class="card fcard">
+<div class="fld"><label class="f" for="e_hr">Valor da hora técnica (R$)</label><input type="text" id="e_hr" data-cfg="hourRate" data-n="1" inputmode="decimal"></div>
+<div class="fld"><label class="f" for="e_min">Valor mínimo e visita técnica (R$)</label><input type="text" id="e_min" data-cfg="minVisit" data-n="1" inputmode="decimal"></div>
+<div class="two"><div class="fld"><label class="f" for="e_hard">Serviço difícil (+%)</label><input type="text" id="e_hard" data-cfg="addHard" data-n="1" inputmode="decimal"></div>
+<div class="fld"><label class="f" for="e_urg">Urgente (+%)</label><input type="text" id="e_urg" data-cfg="addUrg" data-n="1" inputmode="decimal"></div></div>
 <button class="link" type="button" id="hcOpen">Não sei meu valor da hora: calcular</button>
 <div id="hcBox" hidden>
 <label class="f" for="hc_inc">Quanto quer ganhar por mês (R$)</label><input type="text" id="hc_inc" inputmode="decimal" placeholder="Ex.: 5.000">
 <label class="f" for="hc_cost">Custos do mês: combustível, MEI, celular, ferramentas (R$)</label><input type="text" id="hc_cost" inputmode="decimal" placeholder="Ex.: 1.500">
 <label class="f" for="hc_h">Horas que você cobra por mês</label><input type="text" id="hc_h" inputmode="decimal" value="110">
-<div class="sub">Não conte o mês inteiro: parte do tempo vai em deslocamento, compras e orçamentos. Cerca de 5 a 6 horas por dia útil dá umas 110 horas.</div>
+<div class="sub" style="margin-top:6px">Não conte o mês inteiro: parte do tempo vai em deslocamento, compras e orçamentos. Cerca de 5 a 6 horas por dia útil dá umas 110 horas.</div>
 <div class="tcalc" id="hcRes"></div>
 <button class="btn" type="button" id="hcUse" hidden>Usar este valor da hora</button></div></div>
-<div class="card"><h2>Serviços e mão de obra</h2><div id="preSvc"></div><button class="btn" type="button" id="addSvc">Adicionar serviço</button></div>
-<div class="card"><h2>Materiais cadastrados</h2><div class="sub">Informe se o preço é por unidade ou por metro. Ao digitar o nome no orçamento, o preço e a unidade já vêm preenchidos.</div><div id="preMat"></div><button class="btn" type="button" id="addPreMat">Adicionar material</button></div>
-<div class="card"><h2>Clientes salvos</h2><div class="sub">Guardados ao ver a prévia do orçamento. Ao digitar o nome no orçamento, os dados do cliente são preenchidos.</div><div id="preCl"></div></div>
+</section>
 
-<button class="btn primary" type="button" id="preSave2">Salvar alterações</button>
-<div class="sub" id="preSaveMsg" aria-live="polite" style="margin-top:6px"></div>
-<div class="sub">Os preços ficam salvos só neste aparelho. Para usar os mesmos preços no computador e no iPhone: aqui, depois de salvar, vá em <b>Backup → Exportar backup</b>; no outro aparelho, <b>Importar backup → Importar só os preços</b>.</div>
+<section id="tab-pkm" class="ajs" hidden>
+<div class="card fcard">
+<div class="fld"><label class="f" for="kmRate">Valor por quilômetro (R$)</label><input type="text" id="kmRate" inputmode="decimal" placeholder="0,00"></div>
+<div class="sub" style="margin-top:8px">No orçamento você informa a distância até o cliente. O valor do combustível é somado aos serviços e o cliente nunca vê a conta.</div>
+</div>
 </section>
 
 <section id="tab-bk" hidden>
-<div class="card" id="bkCard"><h2>Importar e exportar</h2>
-<div class="sub">Salva num arquivo os preços, os dados da empresa, o logo, os orçamentos salvos, os clientes, os aprovados e a agenda. Guarde o arquivo fora do telefone (e-mail, Drive, iCloud ou WhatsApp). Para passar os dados do computador para o telefone, ou de um telefone para outro, exporte num e importe no outro.</div>
-<div class="sub" id="bkLast" style="margin-top:6px"></div>
+<div class="card" id="bkCard">
+<div class="sub">Salva num arquivo os preços, os dados da empresa, o logo, os orçamentos salvos, os serviços executados e os clientes com as notas. Guarde o arquivo fora do telefone (e-mail, Drive, iCloud ou WhatsApp). Para passar os dados para outro aparelho, exporte num e importe no outro.</div>
+<div class="sub" id="bkLast" style="margin-top:8px"></div>
 <button class="btn primary" type="button" id="bkExp">Exportar backup</button>
+<button class="btn" type="button" id="bkExpF">Exportar com fotos</button>
+<div class="sub" id="bkPh" style="margin-top:6px"></div>
 <button class="btn" type="button" id="bkImp">Importar backup</button><input type="file" id="bkIn" accept=".json,application/json" hidden>
-<div id="bkConfirm" hidden><div class="note" id="bkInfo"></div><button class="btn primary" type="button" id="bkOkP">Importar só os preços</button><div class="sub" style="margin:4px 0 8px">Troca serviços, materiais, valores, dados da empresa e logo. Mantém os orçamentos salvos e os clientes deste aparelho.</div><button class="btn" type="button" id="bkOk">Importar tudo</button><div class="sub" style="margin:4px 0 8px">Substitui todos os dados deste aparelho pelos do arquivo.</div><button class="btn" type="button" id="bkNo">Cancelar</button></div>
+<div id="bkConfirm" hidden><div class="note" id="bkInfo"></div><button class="btn primary" type="button" id="bkOkP">Importar só os preços</button><div class="sub" style="margin:4px 0 8px">Troca serviços, materiais, valores, dados da empresa e logo. Mantém os orçamentos salvos e os clientes deste aparelho.</div><button class="btn" type="button" id="bkOk">Importar tudo</button><div class="sub" style="margin:4px 0 8px">Substitui os dados deste aparelho pelos do arquivo. Fotos do arquivo são somadas às deste aparelho.</div><button class="btn" type="button" id="bkNo">Cancelar</button></div>
 <div class="sub" id="bkMsg" aria-live="polite"></div></div>
-<div class="card"><h2>Aplicativo</h2>
-<div class="sub" id="appInfo"></div>
-<div class="note" id="instHint" hidden>Para usar sem internet no iPhone: abra este endereço no <b>Safari</b>, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Depois abra sempre pelo ícone.</div>
-<div class="note" id="claudeHint" hidden>Esta é a versão dentro do Claude e recebe as atualizações sozinha. Para usar no iPhone sem internet, instale o aplicativo: abra <a href="https://pedropatrick.github.io/p2-orcamentos/" target="_blank" rel="noopener">pedropatrick.github.io/p2-orcamentos</a> no Safari. Os dados de cada lugar são separados: use Exportar e Importar para passar de um para o outro.</div>
-<button class="btn" type="button" id="updCheck">Procurar atualização</button><div class="sub" id="updMsg" aria-live="polite"></div></div>
 </section>
 </div>
 <div class="pbar" id="preBar" hidden><div class="in"><span class="tx" id="preBarTx">Alterações nos preços ainda não salvas</span><button class="btn" type="button" id="preDisc">Descartar</button><button class="btn primary" type="button" id="preSave">Salvar alterações</button></div></div>
+<div class="ovl" id="sheetOv" hidden><div class="as" id="asBox"></div></div>
+<div class="pv" id="pv" hidden></div>
+<div class="toast" id="toast" hidden></div>
 
 <script src="jspdf.umd.min.js"></script>
 <script>
@@ -491,6 +678,8 @@ function fill(c){Object.keys(DEFS).forEach(function(k){if(c[k]===undefined||c[k]
 var cfg=fill(load());
 var BAIRROS='Acácias|Alcides Rabelo|Alice Maia|Alterosas|Alto da Boa Vista|Alto Floresta|Alto São João|Amazonas|Antônio Pimenta|Área Rural de Montes Claros|Augusta Mota|Barcelona Park|Bela Paisagem|Bela Vista|Belvedere|Camilo Prates|Cândida Câmara|Canelas|Carmelo|Centro|Chácara Ceres|Chácara Recanto dos Araçás|Chácaras Paineiras|Chácaras Paraíso|Cidade Industrial|Cidade Nova|Cidade Santa Maria|Cintra|Clarindo Lopes|Colorado|Condomínio Pai João|Conjunto Chiquinho Guimarães|Conjunto Ciro dos Anjos|Conjunto Clarice Alves Vieira|Conjunto Cristo Rei|Conjunto Havaí|Conjunto Joaquim Costa|Conjunto Olga Benário|Conjunto Residencial JK|Delfino Magalhães|Distrito Industrial|Dona Gregória|Dos Mangues|Duque de Caxias|Edgar Pereira|Eldorado|Esplanada|Francisco Peres I|Funcionários|Guarujá|Ibituruna|Inconfidentes|Independência|Interlagos|Ipiranga|Jaraguá|Jardim Alegre|Jardim Alvorada|Jardim Brasil|Jardim Itália|Jardim Liberdade|Jardim Olímpico|Jardim Palmeiras|Jardim Panorama|Jardim Parque Morada do Sol|Jardim Planalto|Jardim Primavera|Jardim São Geraldo|Jardim São Luiz|João Alves|João Botelho|João Gordo|José Carlos Vale de Lima|José Correia Machado|Juscelino Kubitschek|Loteamento Jardim Niemeyer|Loteamento Novo Jaraguá|Loteamento Recanto das Águas|Loteamento Reserva Real|Lourdes|Major Prates|Maracanã|Melo|Monte Alegre|Monte Carmelo|Morada da Serra|Morada do Parque|Morada do Sol|Morada do Sol II|Morrinhos|Nossa Senhora Aparecida|Nossa Senhora das Graças|Nossa Senhora de Fátima|Nova América|Nova Morada|Nova Suíça|Novo Delfino|Panorama II|Parque Pampulha|Planalto|Raul Lourenço|Regina Peres|Renascença|Residencial Minas Gerais|Residencial Monte Sião|Residencial Sul Ipês|Residencial Vitória|Roxo Verde|Sagrada Família|Santa Cecília|Santa Eugênia|Santa Laura|Santa Lúcia|Santa Rafaela|Santa Rita I|Santa Rita II|Santo Amaro|Santo Antônio|Santo Expedito|Santo Inácio|Santo Inácio II|Santos Dumont|Santos Reis|São Bento|São Geraldo|São Geraldo II|São José|São Judas Tadeu|São Lucas|São Mateus|Sapucaia|Tancredo Neves|Todos os Santos|Universitário|Vargem Grande II|Veneza Parque|Vera Cruz|Vila Anália|Vila Antônio Narciso|Vila Atlântida|Vila Áurea|Vila Brasília|Vila Campos|Vila Castelo Branco|Vila Exposição|Vila Fenix|Vila Greice|Vila Guilhermina|Vila Ipiranga|Vila Itatiaia|Vila Luiza|Vila Maria Cândida|Vila Mauricéia|Vila Oliveira|Vila Real|Vila Regina|Vila Santa Cruz|Vila Santa Mônica|Vila Senhor do Bonfim|Vila Sion|Vila Sumaré|Vila Telma|Vila Tiradentes|Vila Toncheff|Vila Tupã|Village do Lago I|Village do Lago II'.split('|');
 var b={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',acr:'',discP:0,acrP:0,name:'',phone:'',addr:'',bairro:'',doc:'',no:''};
+// Tela aberta agora e telas que fazem parte de Ajustes
+var cur='home',AJ={aj:1,emp:1,psv:1,svced:1,pmat:1,ptempo:1,pkm:1};
 
 function fm(x){return String(x).replace('.',',')}
 function exRate(s){return s.xr>0?s.xr:s.price/s.inc}
@@ -498,7 +687,7 @@ function circInfo(s){var m=b.m[s.id]>0?b.m[s.id]:s.inc,ex=Math.max(0,m-s.inc);re
 function mrow(s,q){if(!(s.inc>0)||!q)return'';return'<div class="mt" style="grid-column:1/-1"><label class="f" for="m_'+s.id+'" style="margin:0 0 4px">Metragem do circuito (m)</label><input type="text" id="m_'+s.id+'" data-mi="'+s.id+'" inputmode="decimal" placeholder="'+fm(s.inc)+'" value="'+(b.m[s.id]?fm(b.m[s.id]):'')+'"><div class="sub minfo">'+circInfo(s)+'</div></div>'}
 function renderSvc(){
  $('#svcList').innerHTML=cfg.services.length?cfg.services.map(function(s){var q=b.qty[s.id]||0;
-  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' por '+esc(s.unit):' cada')+(s.promo?' · '+fm(pP(s))+'% de desconto acima de '+fm(pN(s)):'')+(s.inc?' · até '+fm(s.inc)+' m':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Adicione na aba Preços.</p>';
+  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' / '+esc(s.unit):'')+(s.inc?'<span class="pb">até '+fm(s.inc)+' m</span>':'')+(s.promo?'<span class="pb'+(q>pN(s)?' on':'')+'">'+fm(pP(s))+'% acima de '+fm(pN(s))+'</span>':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Toque na engrenagem no alto e abra Serviços e preços.</p>';
 }
 function matAmt(m){var q=num(m.qty),p=num(m.price);return q&&p?fm(q)+' '+(m.unit==='m'?'m':'un')+' × '+money(p)+' = '+money(q*p):''}
 function matSavable(m){var n=m.name.trim().toLowerCase(),p=num(m.price);if(!n||!p)return false;var ex=cfg.materials.filter(function(x){return x.name.toLowerCase()===n})[0];return!ex||ex.price!==p||(ex.unit==='m'?'m':'un')!==(m.unit==='m'?'m':'un')}
@@ -507,14 +696,54 @@ function renderMats(){
  $('#matList').innerHTML=b.mats.length?b.mats.map(function(m,i){var u=m.unit==='m'?'m':'un';
   return '<div class="mat" data-i="'+i+'"><input type="text" data-f="name" list="matcat" aria-label="Material" placeholder="Material (ex.: cabo flex 2,5mm²)" value="'+esc(m.name)+'"><div class="mrow"><input type="text" data-f="qty" inputmode="decimal" aria-label="Quantidade" value="'+esc(m.qty)+'"><select data-f="unit" aria-label="Unidade"><option value="un"'+(u==='un'?' selected':'')+'>unidade</option><option value="m"'+(u==='m'?' selected':'')+'>metro</option></select><input type="text" data-f="price" inputmode="decimal" aria-label="Preço" placeholder="'+(u==='m'?'Preço por metro':'Preço por unidade')+'" value="'+esc(m.price)+'"></div><div class="mrow2"><label class="chk"><input type="checkbox" data-f="client"'+(m.client?' checked':'')+'> do cliente</label><span class="sub mamt">'+matAmt(m)+'</span><button type="button" class="x" data-rm="'+i+'" aria-label="Remover material">×</button></div><div class="msv">'+msvHtml(i,m)+'</div></div>'}).join(''):'<p class="muted">Nenhum material adicionado.</p>'}
 function renderCat(){$('#matcat').innerHTML=cfg.materials.filter(function(m){return m.name}).map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')}
-function prow(s,k){return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome" value="'+esc(s.name)+'"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="0,00" value="'+esc(dec(s.price))+'"><button type="button" class="x" data-rm aria-label="Remover">×</button>'+(k==='m'?'<div style="grid-column:1/-1"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(s.unit==='m'?'':' selected')+'>Cobrado por unidade</option><option value="m"'+(s.unit==='m'?' selected':'')+'>Cobrado por metro</option></select></div>':'')+(k==='s'?'<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" data-f="inc" inputmode="decimal" aria-label="Metros inclusos" placeholder="Metros inclusos (circuitos)" value="'+(s.inc?esc(dec(s.inc)):'')+'"><input type="text" data-f="xr" inputmode="decimal" aria-label="Valor do metro extra" placeholder="Metro extra R$ (vazio = proporcional)" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div><select data-f="unit" aria-label="Cobrado por" style="grid-column:1/-1"><option value=""'+(s.unit==='metro'?'':' selected')+'>Cobrado por unidade</option><option value="metro"'+(s.unit==='metro'?' selected':'')+'>Cobrado por metro</option></select><div class="prm" style="grid-column:1/-1"><label class="chk"><input type="checkbox" data-f="promo"'+(s.promo?' checked':'')+'> Desconto</label><input type="text" data-f="pp" inputmode="decimal" aria-label="Porcentagem do desconto" value="'+esc(dec(pP(s)))+'"><span>% acima de</span><input type="text" data-f="pn" inputmode="decimal" aria-label="Quantidade mínima" value="'+esc(dec(pN(s))||'0')+'"><span>un.</span></div>':'')+'</div>'}
+function prow(s,k){var u=s.unit==='m'?'m':'un';return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome do material" placeholder="Nome do material" value="'+esc(s.name)+'"><div class="mrow3"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="Preço R$" value="'+esc(dec(s.price))+'"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(u==='un'?' selected':'')+'>por unidade</option><option value="m"'+(u==='m'?' selected':'')+'>por metro</option></select><button type="button" class="x" data-rm aria-label="Remover material">×</button></div></div>'}
+function svInfo(s){return money(+s.price||0)+(s.unit?' / '+esc(s.unit):'')+(s.inc?'<span class="pb">até '+fm(s.inc)+' m</span>':'')+(s.promo?'<span class="pb">'+fm(pP(s))+'% acima de '+fm(pN(s))+'</span>':'')}
+function psvRow(s){return'<button class="grow" type="button" data-ed="'+esc(s.id)+'"><span class="gt two-l"><span class="g1">'+esc(s.name||'Sem nome')+'</span><span class="g2">'+svInfo(s)+'</span></span><span class="chev">›</span></button>'}
 function renderPre(){var P=pd||cfg;
  $('#company').value=P.company;$('#kmRate').value=dec(P.kmRate);$('#obs').value=P.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=P[el.dataset.cfg];el.value=v==null?'':el.dataset.n?dec(v):v});
- $('#preSvc').innerHTML=P.services.map(function(s){return prow(s,'s')}).join('');
- $('#preMat').innerHTML=P.materials.map(function(s){return prow(s,'m')}).join('');
+ $('#preSvc').innerHTML=P.services.length?P.services.map(psvRow).join(''):'<div class="empty">Nenhum serviço cadastrado.</div>';
+ $('#preMat').innerHTML=P.materials.length?P.materials.map(function(s){return prow(s,'m')}).join(''):'<p class="muted">Nenhum material cadastrado.</p>';
  $('#preClaude').hidden=!IN_CLAUDE;renderPreBar();
- renderLogo();
+ renderLogo();renderAjMenu();if(cur==='svced')renderSvEd();
 }
+function renderAjMenu(){var P=pd||cfg;
+ $('#ajSv').textContent=String(P.services.length);$('#ajMat').textContent=String(P.materials.length);
+ $('#ajHr').textContent=P.hourRate?money(+P.hourRate)+'/h':'';$('#ajKm').textContent=money(+P.kmRate||0)+'/km';
+ $('#ajEmp').textContent='';$('#ajBk').textContent=cfg.lastBk?new Date(cfg.lastBk).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'Nunca'}
+/* Editor de um serviço da tabela */
+var edId=null;
+function edSvc(){return(pd||cfg).services.filter(function(x){return x.id===edId})[0]}
+function renderSvEd(){var s=edSvc();if(!s){$('#svEd').innerHTML='<div class="empty">Serviço não encontrado.</div>';return}
+ var circ=s.inc>0;
+ $('#svEd').innerHTML='<div class="card fcard"><div class="fld"><label class="f" for="ed_name">Nome do serviço (o cliente vê)</label><input type="text" id="ed_name" data-e="name" value="'+esc(s.name)+'" placeholder="Ex.: Instalação de tomada simples"></div>'+
+  '<div class="two"><div class="fld"><label class="f" for="ed_price">Preço (R$)</label><input type="text" id="ed_price" data-e="price" inputmode="decimal" placeholder="0,00" value="'+esc(dec(s.price))+'"></div>'+
+  '<div class="fld"><label class="f" for="ed_unit">Cobrado por</label><select id="ed_unit" data-e="unit"><option value=""'+(s.unit==='metro'?'':' selected')+'>unidade</option><option value="metro"'+(s.unit==='metro'?' selected':'')+'>metro</option></select></div></div></div>'+
+  '<div class="card fcard"><label class="sw"><span>Desconto por quantidade</span><input type="checkbox" data-e="promo"'+(s.promo?' checked':'')+'></label>'+
+  '<div id="edPromo"'+(s.promo?'':' hidden')+'><div class="two"><div class="fld"><label class="f" for="ed_pp">Desconto (%)</label><input type="text" id="ed_pp" data-e="pp" inputmode="decimal" value="'+esc(dec(pP(s)))+'"></div>'+
+  '<div class="fld"><label class="f" for="ed_pn">Acima de (quantidade)</label><input type="text" id="ed_pn" data-e="pn" inputmode="decimal" value="'+esc(dec(pN(s))||'0')+'"></div></div>'+
+  '<div class="sub" id="edPromoTx" style="margin-top:8px"></div></div></div>'+
+  '<div class="card fcard"><label class="sw"><span>Circuito cobrado por metragem</span><input type="checkbox" data-e="circ"'+(circ?' checked':'')+'></label>'+
+  '<div id="edCirc"'+(circ?'':' hidden')+'><div class="two"><div class="fld"><label class="f" for="ed_inc">Metros inclusos</label><input type="text" id="ed_inc" data-e="inc" inputmode="decimal" value="'+(s.inc?esc(dec(s.inc)):'')+'"></div>'+
+  '<div class="fld"><label class="f" for="ed_xr">Metro extra (R$)</label><input type="text" id="ed_xr" data-e="xr" inputmode="decimal" placeholder="Proporcional" value="'+(s.xr?esc(dec(s.xr)):'')+'"></div></div>'+
+  '<div class="sub" style="margin-top:8px">No orçamento aparece o campo de metragem. Passando dos metros inclusos, soma o metro extra. Vazio = preço ÷ metros inclusos.</div></div></div>'+
+  '<button class="btn danger" type="button" data-edrm>Apagar serviço</button>';
+ edPromoTx(s)}
+function edPromoTx(s){var el=$('#edPromoTx');if(el)el.textContent='A partir de '+fm(pN(s)+1)+' unidades o cliente paga '+fm(pP(s))+'% a menos neste serviço.'}
+function edInput(e){var t=e.target,f=t.dataset.e;if(!f)return;var tog=t.type==='checkbox'||t.tagName==='SELECT';if(tog!==(e.type==='change'))return;
+ pdStart();var it=pd.services.filter(function(x){return x.id===edId})[0];if(!it)return;
+ if(f==='name')it.name=t.value;else if(f==='price')it.price=num(t.value);else if(f==='unit')it.unit=t.value;
+ else if(f==='promo'){it.promo=t.checked;$('#edPromo').hidden=!t.checked}
+ else if(f==='pp')it.pp=num(t.value);else if(f==='pn')it.pn=num(t.value);
+ else if(f==='circ'){it.inc=t.checked?(it.inc||5):0;$('#edCirc').hidden=!t.checked;$('#ed_inc').value=it.inc?dec(it.inc):''}
+ else if(f==='inc')it.inc=num(t.value);else if(f==='xr')it.xr=num(t.value);
+ edPromoTx(it);pdTouch()}
+$('#svEd').addEventListener('input',edInput);$('#svEd').addEventListener('change',edInput);
+$('#svEd').addEventListener('click',function(e){if(!e.target.closest('[data-edrm]'))return;var s=edSvc();if(!s)return;
+ actSheet('Apagar “'+(s.name||'Sem nome')+'” da tabela de preços?',[{t:'Apagar serviço',d:1,fn:function(){pdStart();pd.services=pd.services.filter(function(x){return x.id!==edId});pdTouch();showTab('psv')}}])});
+$('#preSvc').addEventListener('click',function(e){var r=e.target.closest('[data-ed]');if(!r)return;edId=r.dataset.ed;showTab('svced')});
+$('#addSvc').addEventListener('click',function(){pdStart();var ns={id:uid(),name:'',price:0,unit:'',promo:false};pd.services.push(ns);pdTouch();edId=ns.id;showTab('svced');$('#ed_name').focus()});
+$('#addPreMat').addEventListener('click',function(){pdStart();pd.materials.push({id:uid(),name:'',price:0,unit:'un'});pdTouch();renderPre();var r=document.querySelectorAll('#preMat .prow');r[r.length-1].querySelector('input').focus()});
+$('#preMat').addEventListener('click',function(e){var bt=e.target.closest('[data-rm]');if(!bt)return;var row=bt.closest('.prow'),id=row.dataset.id;pdStart();pd.materials=pd.materials.filter(function(x){return x.id!==id});pdTouch();renderPre()});
 
 function calc(){
  var items=cfg.services.filter(function(s){return(b.qty[s.id]||0)>0}).map(function(s){var q=b.qty[s.id],pr=!!s.promo&&q>pN(s),m=s.inc>0?(b.m[s.id]>0?b.m[s.id]:s.inc):0,up=s.price+(s.inc>0?Math.max(0,m-s.inc)*exRate(s):0),gross=q*up;return{name:s.name,qty:q,unit:s.unit||'',inc:s.inc||0,meters:m,promo:pr,pp:pP(s),off:pr?gross*pP(s)/100:0,labor:pr?gross*(1-pP(s)/100):gross}});
@@ -536,14 +765,17 @@ function sum(){
  if(!hasContent()&&(b.sid||findSaved(curNo()))){b.sid='';b.no=String(freshNo());$('#qno').value=b.no}
  var c=calc();
  $('#banner').hidden=cfg.services.some(function(s){return s.price>0})||cfg.kmRate>0;
- $('#kmInfo').textContent=c.km?('Percurso total: '+String(c.km).replace('.',',')+' km'+(cfg.kmRate?'':'. Defina o valor por km na aba Preços.')):'';
+ $('#kmInfo').textContent=c.km?('Percurso total: '+String(c.km).replace('.',',')+' km'+(cfg.kmRate?'':'. Defina o valor por km em Ajustes › Deslocamento.')):'';
  $('#sum').innerHTML='<div class="own">Resumo interno, só você vê</div>'+
   '<div class="l"><span>Mão de obra</span><span>'+money(c.labor)+'</span></div>'+(c.promoOff?'<div class="l"><span>Desconto de quantidade (já incluído)</span><span>− '+money(c.promoOff)+'</span></div>':'')+
   '<div class="l"><span>Materiais</span><span>'+money(c.matsTotal)+'</span></div>'+
   '<div class="l"><span>Combustível (km)</span><span>'+money(c.desloc)+'</span></div>'+
   (c.disc?'<div class="l"><span>Desconto'+(c.discP?' ('+c.discP+'%)':'')+'</span><span>− '+money(c.disc)+'</span></div>':'')+(c.acr?'<div class="l"><span>Acréscimo'+(c.acrP?' ('+c.acrP+'%)':'')+'</span><span>+ '+money(c.acr)+'</span></div>':'')+
   '<div class="t"><span>Total para o cliente</span><b>'+money(c.total)+'</b></div>';
- $('#coName').textContent=cfg.company||'Mão de obra e materiais';
+ var ni=cfg.services.filter(function(x){return(b.qty[x.id]||0)>0}).length+b.extra.length;
+ $('#svcSum').textContent=ni?'Adicionados: '+ni+' '+(ni===1?'item':'itens')+' · '+money(c.labor):'';
+ $('#matSum').textContent=c.mats.length?c.mats.length+' '+(c.mats.length===1?'item':'itens')+' · '+money(c.matsTotal):'';
+ $('#qTot').textContent=money(c.total);$('#qnoT').textContent=curNo();
  saveDraft();renderSvState();renderPct(c);
 }
 function renderPct(c){['disc','acr'].forEach(function(k){var p=c[k+'P'];
@@ -571,7 +803,7 @@ function dgMove(){if(!dg||!dg.on)return;var y=dg.y+window.scrollY,dy=y-dg.y0;dg.
  for(i=0;i<dg.from;i++)if(c<dg.r[i].top+dg.r[i].h/2){to=i;break}
  if(to===dg.from)for(i=dg.r.length-1;i>dg.from;i--)if(c>dg.r[i].top+dg.r[i].h/2){to=i;break}
  dg.to=to;dg.rows.forEach(function(r,k){if(k===dg.from)return;var t=0;if(dg.from<to&&k>dg.from&&k<=to)t=-dg.r[dg.from].h;else if(to<dg.from&&k>=to&&k<dg.from)t=dg.r[dg.from].h;r.style.transform=t?'translateY('+t+'px)':''})}
-function dgTick(){if(!dg||!dg.on)return;var v=0,top=90,bot=window.innerHeight-120;if(dg.y<top)v=-Math.min(14,(top-dg.y)/4+2);else if(dg.y>bot)v=Math.min(14,(dg.y-bot)/4+2);if(v){window.scrollBy(0,v);dgMove()}dg.raf=requestAnimationFrame(dgTick)}
+function dgTick(){if(!dg||!dg.on)return;var v=0,top=90,qb=$('#qbar'),bot=(qb&&!qb.hidden?qb.getBoundingClientRect().top:window.innerHeight-60)-60;if(dg.y<top)v=-Math.min(14,(top-dg.y)/4+2);else if(dg.y>bot)v=Math.min(14,(dg.y-bot)/4+2);if(v){window.scrollBy(0,v);dgMove()}dg.raf=requestAnimationFrame(dgTick)}
 function dgStart(){var rows=dgRows();dg.rows=rows;dg.from=rows.indexOf(dg.row);if(dg.from<0){dg=null;return}dg.to=dg.from;
  dg.r=rows.map(function(r){var b2=r.getBoundingClientRect();return{top:b2.top+window.scrollY,h:b2.height}});dg.y0=dg.y+window.scrollY;
  dg.on=true;dg.el=dg.row;document.body.classList.add('dragging');dg.el.classList.add('lift');rows.forEach(function(r){if(r!==dg.el)r.classList.add('shift')});
@@ -624,11 +856,10 @@ function pdFrom(c){var o={};PRE_KEYS.forEach(function(k){o[k]=c[k]});return JSON
 function pdStart(){if(!pd)pd=pdFrom(cfg)}
 function pdKeep(){try{if(pdDirty)localStorage.setItem('orc_pd',JSON.stringify(pd));else localStorage.removeItem('orc_pd')}catch(e){}}
 function pdTouch(){pdDirty=true;pdKeep();renderPreBar()}
-function renderPreBar(okMsg){var bar=$('#preBar');
- if(okMsg){bar.classList.add('ok');$('#preBarTx').textContent=okMsg;$('#preSave').hidden=$('#preDisc').hidden=true;bar.hidden=false;document.body.classList.add('haspbar');
+function renderPreBar(okMsg){var bar=$('#preBar'),inAj=!!AJ[cur];
+ if(okMsg){bar.classList.add('ok');$('#preBarTx').textContent=okMsg;$('#preSave').hidden=$('#preDisc').hidden=true;bar.hidden=!inAj;document.body.classList.toggle('haspbar',inAj);
   setTimeout(function(){if(!pdDirty){bar.hidden=true;document.body.classList.remove('haspbar')}},2500);}
- else{bar.classList.remove('ok');$('#preBarTx').textContent='Alterações nos preços ainda não salvas';$('#preSave').hidden=$('#preDisc').hidden=false;bar.hidden=!pdDirty;document.body.classList.toggle('haspbar',pdDirty)}
- $('#preSave2').disabled=!pdDirty;$('#preSave2').textContent=pdDirty?'Salvar alterações':'Tudo salvo ✓'}
+ else{bar.classList.remove('ok');$('#preBarTx').textContent='Alterações nos preços ainda não salvas';$('#preSave').hidden=$('#preDisc').hidden=false;bar.hidden=!(pdDirty&&inAj);document.body.classList.toggle('haspbar',pdDirty&&inAj)}}
 function pdSave(){if(!pd||!pdDirty)return;
  PRE_KEYS.forEach(function(k){if(pd[k]!==undefined)cfg[k]=JSON.parse(JSON.stringify(pd[k]))});
  var ok=save();
@@ -638,40 +869,56 @@ function pdSave(){if(!pd||!pdDirty)return;
  else{$('#preBarTx').textContent='Não foi possível gravar neste aparelho. As alterações valem só até fechar. Faça um backup.';$('#preSaveMsg').textContent='Não foi possível gravar neste aparelho.'}
  renderSvc();renderCat();sum()}
 function pdDiscard(){pd=null;pdDirty=false;pdKeep();renderPre();renderPreBar();$('#preSaveMsg').textContent='Alterações descartadas.'}
-$('#preSave').addEventListener('click',pdSave);$('#preSave2').addEventListener('click',pdSave);$('#preDisc').addEventListener('click',pdDiscard);
-$('#tab-pre').addEventListener('input',function(e){var t=e.target;
- if(t.id==='logoIn')return;
+$('#preSave').addEventListener('click',pdSave);$('#preDisc').addEventListener('click',pdDiscard);
+function ajInput(e){var t=e.target;if(!t.closest||!t.closest('.ajs')||t.closest('#svEd'))return;
+ if(t.id==='logoIn'||/^hc_/.test(t.id))return;var tog=t.type==='checkbox'||t.tagName==='SELECT';if(tog!==(e.type==='change'))return;
  if(t.dataset.cfg||t.id==='obs'||t.id==='company'||t.id==='kmRate'||t.closest('.prow'))pdStart();else return;
  if(t.dataset.cfg){pd[t.dataset.cfg]=t.dataset.cfg==='validity'?(num(t.value)||10):t.dataset.n?num(t.value):t.value;pdTouch();return}
  if(t.id==='obs'){pd.obs=t.value;pdTouch();return}
  if(t.id==='company'){pd.company=t.value;pdTouch();return}
  if(t.id==='kmRate'){pd.kmRate=num(t.value);pdTouch();return}
- var row=t.closest('.prow');var list=row.dataset.k==='s'?pd.services:pd.materials;
- var it=list.filter(function(x){return x.id===row.dataset.id})[0];if(!it)return;
- if(t.dataset.f==='name')it.name=t.value;else if(t.dataset.f==='promo')it.promo=t.checked;else if(t.dataset.f==='inc')it.inc=num(t.value);else if(t.dataset.f==='xr')it.xr=num(t.value);else if(t.dataset.f==='unit')it.unit=t.value;else if(t.dataset.f==='pp')it.pp=num(t.value);else if(t.dataset.f==='pn')it.pn=num(t.value);else it.price=num(t.value);pdTouch()});
-$('#tab-pre').addEventListener('click',function(e){var t=e.target;
- var cr=t.closest('[data-clrm]');if(cr){cl.splice(Number(cr.dataset.clrm),1);saveCl();renderCl();renderPreCl();return}
- if(t.id==='addSvc'||t.id==='addPreMat'){pdStart();var s=t.id==='addSvc';(s?pd.services:pd.materials).push({id:uid(),name:'',price:0});pdTouch();renderPre();var r=document.querySelectorAll(s?'#preSvc .prow':'#preMat .prow');r[r.length-1].querySelector('input').focus();return}
- var bt=t.closest('[data-rm]');if(!bt)return;var row=bt.closest('.prow');if(!row)return;var isS=row.dataset.k==='s',id=row.dataset.id;pdStart();
- if(isS)pd.services=pd.services.filter(function(x){return x.id!==id});else pd.materials=pd.materials.filter(function(x){return x.id!==id});
- pdTouch();renderPre()});
+ var row=t.closest('.prow');var it=pd.materials.filter(function(x){return x.id===row.dataset.id})[0];if(!it)return;
+ if(t.dataset.f==='name')it.name=t.value;else if(t.dataset.f==='unit')it.unit=t.value==='m'?'m':'un';else it.price=num(t.value);pdTouch()}
+document.addEventListener('input',ajInput);document.addEventListener('change',ajInput);
 
-var TABS=['home','orc','prev','saved','aprov','agenda','pre','bk'];
+var TABS=['home','orc','prev','saved','aprov','cli','cdet','agenda','aj','emp','psv','svced','pmat','ptempo','pkm','bk'];
+var TITLES={home:'Início',orc:'Orçamento',prev:'Prévia',saved:'Salvos',aprov:'Executados',cli:'Clientes',cdet:'Cliente',agenda:'Agenda',aj:'Ajustes',emp:'Minha empresa',psv:'Serviços e preços',svced:'Editar serviço',pmat:'Materiais',ptempo:'Tempo e visita',pkm:'Deslocamento',bk:'Backup'};
+var MAIN={home:1,orc:1,saved:1,aprov:1,cli:1},PARENT={prev:'orc',cdet:'cli',emp:'aj',psv:'aj',svced:'psv',pmat:'aj',ptempo:'aj',pkm:'aj',bk:'aj',agenda:'home'},ajFrom='home';
+function isAj(n){return!!AJ[n]||n==='bk'}
+function parentOf(n){return n==='aj'?ajFrom:PARENT[n]}
 function showTab(n){
- var nb=n==='prev'?'orc':n==='bk'?'home':n;
+ if(isAj(n)&&!isAj(cur))ajFrom=MAIN[cur]?cur:MAIN[PARENT[cur]]?PARENT[cur]:'home';
+ cur=n;
+ var nb=MAIN[n]?n:n==='prev'?'orc':n==='cdet'?'cli':isAj(n)?ajFrom:'home';
  document.querySelectorAll('#bnav button').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.tab===nb))});
- TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});$('header').hidden=n==='home';
- $('header h1').textContent={orc:'Orçamento',prev:'Prévia',saved:'Salvos',aprov:'Executados',agenda:'Agenda',pre:'Preços',bk:'Backup'}[n]||'Orçamentos';
+ TABS.forEach(function(t){$('#tab-'+t).hidden=t!==n});
+ var par=parentOf(n);$('#navBack').hidden=!par;$('#navBackT').textContent=par?TITLES[par]:'';
+ $('#ttl').hidden=n==='home'||n==='cdet';$('#ttl').textContent=TITLES[n]||'';
+ $('#navGear').hidden=isAj(n);
+ $('#qbar').hidden=n!=='orc';document.body.classList.toggle('hasq',n==='orc');
+ $('#sheetOv').hidden=true;
  if(n==='home')renderHome();
- if(n==='pre'){if(!pdDirty)pd=null;renderPre();renderPreCl()}
- else if(n==='bk'){renderBk();renderApp()}
+ else if(AJ[n]){if(!pdDirty)pd=null;renderPre();if(n==='aj')renderApp()}
+ else if(n==='bk')renderBk();
  else if(n==='saved')renderSaved();
  else if(n==='aprov')renderAp();
+ else if(n==='cli')renderCli();
+ else if(n==='cdet')renderCdet();
  else if(n==='agenda')renderAg();
  else if(n==='prev'){var ok=build();$('#prevAct').hidden=!ok;if(!ok)$('#sheet').innerHTML='<p>Selecione ao menos um serviço ou material na aba Orçamento para ver a prévia.</p>'}
  else{renderSvc();renderExtra();renderCat();sum();bkCheck()}
+ renderPreBar();
  window.scrollTo(0,0)}
 document.querySelectorAll('#bnav button').forEach(function(bt){bt.addEventListener('click',function(){showTab(bt.dataset.tab)})});
+$('#navBack').addEventListener('click',function(){var p=parentOf(cur);if(p)showTab(p)});
+$('#navGear').addEventListener('click',function(){showTab('aj')});
+// Folha de opções no estilo do iPhone
+function actSheet(title,opts){var ov=$('#sheetOv');
+ $('#asBox').innerHTML='<div class="grp">'+(title?'<div class="ttl">'+esc(title)+'</div>':'')+opts.map(function(o,i){return'<button type="button" data-i="'+i+'"'+(o.d?' class="d"':'')+'>'+esc(o.t)+'</button>'}).join('')+'</div><div class="grp"><button type="button" class="cn" data-i="-1">Cancelar</button></div>';
+ ov.hidden=false;
+ ov.onclick=function(e){var bt=e.target.closest('[data-i]');if(!bt&&e.target!==ov)return;ov.hidden=true;ov.onclick=null;if(bt){var o=opts[+bt.dataset.i];if(o)o.fn()}}}
+var toastT=0;
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2400)}
 function loadAp(){try{var a=JSON.parse(localStorage.getItem('orc_aprov'));if(Array.isArray(a))return a}catch(e){}return[]}
 var ap=loadAp(),rmId=null;
 function saveAp(){try{localStorage.setItem('orc_aprov',JSON.stringify(ap))}catch(e){}}
@@ -686,48 +933,55 @@ function finTxt(x){var f=finOf(x);return'Mão de obra '+money(f.lab)+' · Ajudan
 function matOfB(bb){return(bb&&Array.isArray(bb.mats)?bb.mats:[]).reduce(function(t,m){return t+(m.client||!String(m.name||'').trim()?0:num(m.qty)*num(m.price))},0)}
 function cliWa(p){var n=String(p||'').replace(/\D/g,'');if(n.length<10)return'';return n.length<=11?'55'+n:n}
 function cobrarMsg(x){return'Olá'+(x.name?', '+x.name.split(' ')[0]:'')+'! Tudo bem? Passando para lembrar do pagamento do serviço elétrico'+(x.no?' (orçamento nº '+x.no+')':'')+', no valor de '+money(x.total).replace(/\u00a0/g,' ')+'. Qualquer dúvida, estou à disposição. Obrigado!\n'+cfg.company}
-var exF='all';
+var exF='all',costOpen={};
+function apOf(no){return no?ap.filter(function(x){return x.no===no})[0]:null}
+function stOf(apx){return apx?(isPaid(apx)?'<span class="st ok">Pago</span>':'<span class="st wt">A receber</span>'):'<span class="st">Salvo</span>'}
+function dOnly(t){var d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('pt-BR')}
+function costTx(x){return'Custos: material '+money(+x.mat||0)+' · ajudante '+money(+x.help||0)}
 function apCard(x){var p=isPaid(x),wn=cliWa(x.phone),bai=x.bairro!==undefined?x.bairro:x.addr;
- return'<div class="ap ex'+(p?' paid':'')+'" data-id="'+esc(x.id)+'"><div class="aph"><span>'+(x.no?'Nº '+esc(x.no)+' · ':'')+esc(x.date)+'</span><b>'+money(x.total)+'</b></div><div class="apn">'+esc(x.name||'Sem nome')+'</div>'+
- (bai?'<div class="sub">'+esc(bai)+'</div>':'')+
- '<div class="tgl paytgl"><button type="button" data-a="paid" aria-pressed="'+p+'">✓ Pago</button><button type="button" data-a="wait" aria-pressed="'+!p+'">Aguardando pagamento</button></div>'+
- '<div class="fin"><div class="two"><div><label class="f">Material (R$)</label><input type="text" inputmode="decimal" data-fin="mat" placeholder="0,00" value="'+(x.mat?esc(dec(x.mat)):'')+'"></div><div><label class="f">Pago ao ajudante (R$)</label><input type="text" inputmode="decimal" data-fin="help" placeholder="0,00" value="'+(x.help?esc(dec(x.help)):'')+'"></div></div><div class="finl sub">'+finTxt(x)+'</div></div>'+
- '<div class="exl">'+(!p&&wn?'<a class="link" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(cobrarMsg(x))+'">Cobrar no WhatsApp</a>':'')+
- (findSaved(x.no)?'<button type="button" class="link" data-a="open">Abrir orçamento</button>':'')+'<button type="button" class="link" data-a="rm">'+(rmId===x.id?'Toque de novo para remover':'Remover')+'</button></div></div>'}
+ return'<div class="qc ex" data-id="'+esc(x.id)+'"><div class="qm"><div class="l1"><b>'+esc(x.name||'Sem nome')+'</b><span class="v">'+money(x.total)+'</span></div>'+
+ '<div class="l2">'+[x.no?'Nº '+esc(x.no):'',esc(x.date||''),esc(bai||'')].filter(Boolean).join(' · ')+'</div>'+
+ '<div class="tgl paytgl"><button type="button" data-a="paid" aria-pressed="'+p+'">✓ Pago</button><button type="button" data-a="wait" aria-pressed="'+!p+'">A receber</button></div>'+
+ '<details class="cost"'+(costOpen[x.id]?' open':'')+'><summary>'+costTx(x)+'</summary><div class="two"><div><label class="f">Material (R$)</label><input type="text" inputmode="decimal" data-fin="mat" placeholder="0,00" value="'+(x.mat?esc(dec(x.mat)):'')+'"></div><div><label class="f">Pago ao ajudante (R$)</label><input type="text" inputmode="decimal" data-fin="help" placeholder="0,00" value="'+(x.help?esc(dec(x.help)):'')+'"></div></div><div class="finl sub">'+finTxt(x)+'</div></details>'+
+ ((!p&&wn)||findSaved(x.no)?'<div class="exl">'+(!p&&wn?'<a class="link" target="_blank" rel="noopener" href="https://wa.me/'+wn+'?text='+encodeURIComponent(cobrarMsg(x))+'">Cobrar no WhatsApp</a>':'')+(findSaved(x.no)?'<button type="button" class="link" data-a="open">Abrir orçamento</button>':'')+'</div>':'')+
+ '</div><button type="button" class="more" data-a="more" aria-label="Mais opções">⋯</button></div>'}
 function renderApSum(){
  var per=$('#exPer').value,tot=0,paid=0,wait=0,pc=0,wc=0,mt=0,hp=0;
  var inP=ap.filter(function(x){return inPer(x,per)});
  inP.forEach(function(x){var fn=finOf(x);tot+=x.total;mt+=fn.mat;hp+=fn.help;if(isPaid(x)){paid+=x.total;pc++}else{wait+=x.total;wc++}});
  var pl=function(n){return n+' serviço'+(n===1?'':'s')};
- $('#apSum').innerHTML='<div class="es tot"><small>Total de serviços executados</small><b>'+money(tot)+'</b> <span>'+pl(inP.length)+'</span></div>'+
-  '<div class="es ok"><small>Recebido</small><b>'+money(paid)+'</b><br><span>'+pl(pc)+'</span></div>'+
-  '<div class="es wt"><small>A receber</small><b>'+money(wait)+'</b><br><span>'+pl(wc)+'</span></div>'+
-  '<div class="bal"><div class="bt">Para onde foi o dinheiro</div><div class="l"><span>Material</span><span>'+money(mt)+'</span></div><div class="l"><span>Mão de obra</span><span>'+money(tot-mt)+'</span></div><div class="l"><span>Pago ao ajudante</span><span>− '+money(hp)+'</span></div><div class="l tot"><span>Sobra para você</span><span>'+money(tot-mt-hp)+'</span></div></div>';
+ $('#apSum').innerHTML='<div class="xt">'+money(tot)+'</div><div class="xn">'+pl(inP.length)+'</div>'+
+  '<div class="x2"><div><small>Recebido</small><b class="ok">'+money(paid)+'</b><br><span>'+pl(pc)+'</span></div><div><small>A receber</small><b class="wt">'+money(wait)+'</b><br><span>'+pl(wc)+'</span></div></div>';
+ $('#apBal').innerHTML='<div class="l"><span>Material</span><span>'+money(mt)+'</span></div><div class="l"><span>Mão de obra</span><span>'+money(tot-mt)+'</span></div><div class="l"><span>Pago ao ajudante</span><span>− '+money(hp)+'</span></div><div class="l tot"><span>Sobra para você</span><span>'+money(tot-mt-hp)+'</span></div>';
  return inP}
 function renderAp(){
  var f=$('#exSearch').value.trim().toLowerCase(),inP=renderApSum();
  document.querySelectorAll('#exF button').forEach(function(bt){bt.setAttribute('aria-pressed',String(bt.dataset.f===exF))});
  var list=inP.filter(function(x){return(exF==='all'||(exF==='paid')===isPaid(x))&&(!f||[x.name,x.bairro,x.addr,x.no].join(' ').toLowerCase().indexOf(f)>-1)});
- $('#apList').innerHTML=list.length?list.map(apCard).join(''):'<p class="muted">'+(ap.length?'Nenhum serviço encontrado com esses filtros.':'Nenhum serviço executado ainda. Abra a aba Salvos e toque em “Serviço executado” no orçamento do cliente.')+'</p>'}
-$('#apList').addEventListener('input',function(e){var t=e.target;if(!t.dataset.fin)return;var card=t.closest('.ap');
+ $('#apList').innerHTML=list.length?list.map(apCard).join(''):(ap.length?'<div class="empty">Nenhum serviço encontrado com esses filtros.</div>':'<div class="empty"><b>Nenhum serviço executado ainda</b>Na Prévia do orçamento, toque em “Marcar como serviço executado”.</div>')}
+$('#apList').addEventListener('input',function(e){var t=e.target;if(!t.dataset.fin)return;var card=t.closest('.qc');
  var x=ap.filter(function(q){return q.id===card.dataset.id})[0];if(!x)return;x[t.dataset.fin]=Math.max(0,num(t.value));saveAp();
- card.querySelector('.finl').innerHTML=finTxt(x);renderApSum()});
+ card.querySelector('.finl').innerHTML=finTxt(x);card.querySelector('.cost>summary').textContent=costTx(x);renderApSum()});
+$('#apList').addEventListener('toggle',function(e){var d=e.target,card=d.closest&&d.closest('.qc');if(card&&d.classList.contains('cost'))costOpen[card.dataset.id]=d.open},true);
 $('#exF').addEventListener('click',function(e){var bt=e.target.closest('[data-f]');if(!bt)return;exF=bt.dataset.f;renderAp()});
 $('#exPer').addEventListener('change',renderAp);$('#exSearch').addEventListener('input',renderAp);
 $('#apList').addEventListener('click',function(e){
- var bt=e.target.closest('[data-a]'),card=e.target.closest('.ap');if(!bt||!card)return;
+ var bt=e.target.closest('[data-a]'),card=e.target.closest('.qc');if(!bt||!card)return;
  var x=ap.filter(function(q){return q.id===card.dataset.id})[0],a=bt.dataset.a;if(!x)return;
  if(a==='open'){var sq=findSaved(x.no);if(sq)openSaved(sq,true);return}
- if(a==='rm'){if(rmId===x.id){ap=ap.filter(function(q){return q.id!==x.id});rmId=null}else{rmId=x.id;setTimeout(function(){if(rmId===x.id){rmId=null;renderAp()}},4000)}}
- else{rmId=null;x.pay=a;x.done=true}
- saveAp();renderAp()});
+ if(a==='more'){var sq2=findSaved(x.no),c2=clById(x.cid||(sq2&&sq2.cid)),op=[];
+  if(sq2)op.push({t:'Abrir orçamento',fn:function(){openSaved(sq2,true)}});
+  if(c2)op.push({t:'Ver cliente',fn:function(){openCli(c2.id)}});
+  op.push({t:'Remover dos executados',d:1,fn:function(){ap=ap.filter(function(q){return q.id!==x.id});saveAp();renderAp();toast('Removido dos executados')}});
+  actSheet((x.no?'Nº '+x.no+' · ':'')+(x.name||'Sem nome'),op);return}
+ x.pay=a;x.done=true;saveAp();renderAp()});
 // Coloca (ou atualiza, pelo nº) um orçamento na lista de serviços executados
 function markDone(o){var x=o.no?ap.filter(function(q){return q.no===o.no})[0]:null,now=new Date();
- if(x){x.name=o.name;x.addr=o.addr;x.bairro=o.bairro;x.phone=o.phone;x.total=o.total;x.done=true;if(!x.mat)x.mat=o.mat||0;return false}
- ap.unshift({id:uid(),no:o.no,date:now.toLocaleDateString('pt-BR'),dt:now.toISOString(),name:o.name,addr:o.addr,bairro:o.bairro,phone:o.phone,total:o.total,mat:Math.round((o.mat||0)*100)/100,help:0,done:true,pay:'wait'});return true}
+ if(x){x.name=o.name;x.addr=o.addr;x.bairro=o.bairro;x.phone=o.phone;x.total=o.total;x.done=true;if(!x.mat)x.mat=o.mat||0;if(o.cid!==undefined)x.cid=o.cid;return false}
+ ap.unshift({id:uid(),cid:o.cid||'',no:o.no,date:now.toLocaleDateString('pt-BR'),dt:now.toISOString(),name:o.name,addr:o.addr,bairro:o.bairro,phone:o.phone,total:o.total,mat:Math.round((o.mat||0)*100)/100,help:0,done:true,pay:'wait'});return true}
 $('#approve').addEventListener('click',function(){
  if(!last)return;saveQuote({});
- markDone({no:last.no,name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total,mat:last.c.matsTotal});
+ var lq=findSaved(last.no);markDone({no:last.no,cid:lq?lq.cid:undefined,name:last.cl.name,addr:last.cl.street||'',bairro:last.cl.bairro||'',phone:last.cl.phone,total:last.c.total,mat:last.c.matsTotal});
  saveAp();$('#apMsg').textContent='';exF='all';showTab('aprov')});
 function loadCl(){try{var a=JSON.parse(localStorage.getItem('orc_clients'));if(Array.isArray(a))return a}catch(e){}return[]}
 var cl=loadCl();
@@ -737,16 +991,10 @@ function renderCl(){
  var seen={},all=[];BAIRROS.concat(cl.map(function(x){return x.bairro||''})).forEach(function(n){n=String(n).trim();if(n&&!seen[n.toLowerCase()]){seen[n.toLowerCase()]=1;all.push(n)}});
  all.sort(function(a,c){return a.localeCompare(c,'pt-BR')});
  $('#bairros').innerHTML=all.map(function(n){return'<option value="'+esc(n)+'">'}).join('')}
-function rememberClient(){
- var n=(b.name||'').trim();if(!n)return;var k=n.toLowerCase();
- cl=cl.filter(function(x){return x.name.toLowerCase()!==k});
- cl.unshift({name:n,phone:b.phone,addr:b.addr,bairro:b.bairro,doc:b.doc});cl=cl.slice(0,300);saveCl();renderCl()}
 function findCl(name){var k=String(name||'').trim().toLowerCase();return k?cl.filter(function(x){return x.name.toLowerCase()===k})[0]:null}
 $('#cname').addEventListener('input',function(e){
  var r=findCl(e.target.value);if(!r)return;
  [['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc']].forEach(function(q){b[q[1]]=r[q[1]]||'';$('#'+q[0]).value=b[q[1]]});sum()});
-function renderPreCl(){
- $('#preCl').innerHTML=cl.length?cl.map(function(x,i){return'<div class="row"><div><div class="nm">'+esc(x.name)+'</div><div class="sub">'+esc([x.phone,[x.addr,x.bairro].filter(Boolean).join(' - ')].filter(Boolean).join(' | '))+'</div></div><button type="button" class="x" data-clrm="'+i+'" aria-label="Remover '+esc(x.name)+'">×</button></div>'}).join(''):'<p class="muted">Nenhum cliente salvo ainda.</p>'}
 function loadAg(){try{var a=JSON.parse(localStorage.getItem('orc_agenda'));if(Array.isArray(a))return a}catch(e){}return[]}
 var ag=loadAg(),agType='o',rmkId=null,cnfId=null;
 function saveAg(){try{localStorage.setItem('orc_agenda',JSON.stringify(ag))}catch(e){}}
@@ -794,7 +1042,7 @@ $('#ag_add').addEventListener('click',function(){
  ag.push(x);saveAg();
  // Atualiza o cadastro do cliente sem apagar dados que ficaram em branco no agendamento
  var k=name.toLowerCase(),old=findCl(name)||{};
- cl=cl.filter(function(q){return q.name.toLowerCase()!==k});cl.unshift({name:name,phone:x.phone||old.phone||'',addr:x.addr||old.addr||'',bairro:x.bairro||old.bairro||'',doc:old.doc||''});cl=cl.slice(0,300);saveCl();renderCl();
+ clUpsert({name:name,phone:x.phone||old.phone||'',addr:x.addr||old.addr||'',bairro:x.bairro||old.bairro||'',doc:old.doc||''});saveCl();renderCl();
  ['ag_name','ag_phone','ag_addr','ag_bairro','ag_note','ag_date','ag_time'].forEach(function(id){$('#'+id).value=''});
  m.textContent=waNum()?'Agendado. Toque em “Avisar no WhatsApp” para receber o aviso.':'Agendado.';renderAg()});
 function ie(v){return String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
@@ -822,7 +1070,7 @@ $('#agList').addEventListener('click',function(e){
  var bt=e.target.closest('[data-g]'),card=e.target.closest('.ag');if(!bt||!card)return;
  var x=ag.filter(function(q){return q.id===card.dataset.id})[0],g=bt.dataset.g;if(!x)return;
  var arm=function(){cnfId=x.id;setTimeout(function(){if(cnfId===x.id){cnfId=null;renderAg()}},4000)};
- if(g==='nowa'){var nt=$('#agNote');nt.textContent='Para enviar avisos, informe seu WhatsApp com DDD na aba Preços.';nt.hidden=false;nt.scrollIntoView({block:'center'});return}
+ if(g==='nowa'){var nt=$('#agNote');nt.textContent='Para enviar avisos, informe seu WhatsApp com DDD em Ajustes.';nt.hidden=false;nt.scrollIntoView({block:'center'});return}
  if(g==='ics'){agIcs(x);return}
  if(g==='cancel'){if(cnfId===x.id){x.status='off';cnfId=null;saveAg()}else arm()}
  else if(g==='del'){if(cnfId===x.id){ag=ag.filter(function(q){return q.id!==x.id});cnfId=null;saveAg()}else arm()}
@@ -834,7 +1082,7 @@ $('#agList').addEventListener('click',function(e){
 function renderExtra(){
  $('#extraList').innerHTML=b.extra.map(function(e,i){return'<div class="row on xrow"><div><div class="nm">'+esc(e.name)+'</div><div class="sub">'+(e.t?'Por tempo · '+esc(e.t)+' · '+money(e.price):e.v?(e.ab?'Visita abatida: o cliente vê R$ 0,00':'Visita técnica · '+money(e.price)):'Outro serviço · '+String(e.qty).replace('.',',')+' × '+money(e.price)+' = '+money(e.qty*e.price))+'</div>'+(e.v?'<label class="chk xab"><input type="checkbox" data-xab="'+i+'"'+(e.ab?' checked':'')+'> Abater (cliente fechou o serviço)</label>':'')+'</div><button type="button" class="x" data-xrm="'+i+'" aria-label="Remover '+esc(e.name)+'">×</button></div>'}).join('')}
 function xShow(on){$('#xForm').hidden=!on;$('#xBtns').hidden=on;$('#x_msg').textContent='';if(on)$('#x_name').focus()}
-$('#xOpen').addEventListener('click',function(){xShow(true)});
+$('#addItem').addEventListener('click',function(){actSheet('Adicionar ao orçamento',[{t:'Outro serviço (fora da tabela)',fn:function(){xShow(true)}},{t:'Serviço por tempo (manutenção, reparo)',fn:function(){tShow(true)}},{t:'Visita técnica / diagnóstico',fn:vAdd}])});
 $('#x_cancel').addEventListener('click',function(){$('#x_name').value='';$('#x_price').value='';$('#x_qty').value='1';$('#x_save').checked=false;xShow(false)});
 $('#x_add').addEventListener('click',function(){
  var name=$('#x_name').value.trim(),price=num($('#x_price').value),qty=num($('#x_qty').value)||1,msg=$('#x_msg');
@@ -849,7 +1097,7 @@ var tst={h:0,hard:false,urg:false,min:true},tAuto='';
 function fmH(h){var H=Math.floor(h),M=Math.round((h-H)*60);return H?(M?H+'h'+String(M).padStart(2,'0'):H+' h'):M+' min'}
 function tCalc(){
  var hr=+cfg.hourRate||0,mn=+cfg.minVisit||0,h=tst.h,el=$('#tCalc');
- if(!hr){el.innerHTML='Informe o <b>valor da hora técnica</b> na aba Preços, no quadro “Serviços por tempo”.';return 0}
+ if(!hr){el.innerHTML='Informe o <b>valor da hora técnica</b> em Ajustes › Serviço por tempo e visita.';return 0}
  if(!h){el.innerHTML='Escolha o tempo estimado.';return 0}
  var base=h*hr,pc=(tst.hard?+cfg.addHard||0:0)+(tst.urg?+cfg.addUrg||0:0),v=base*(1+pc/100),fin=tst.min?Math.max(v,mn):v,r=Math.ceil(fin/5-1e-9)*5;
  var l=[fmH(h)+' × '+money(hr)+' = '+money(base)];
@@ -864,7 +1112,6 @@ function tRefresh(){
  var r=tCalc(),pi=$('#t_price');if(r&&(!pi.value||pi.value===tAuto)){tAuto=dec(r);pi.value=tAuto}}
 function tShow(on){$('#tForm').hidden=!on;$('#xBtns').hidden=on;$('#t_msg').textContent='';if(on){tst.min=!calc().items.some(function(i){return i.labor>0});tRefresh();$('#t_name').focus()}}
 function tReset(){tst={h:0,hard:false,urg:false,min:true};tAuto='';['t_name','t_hours','t_price'].forEach(function(id){$('#'+id).value=''})}
-$('#tOpen').addEventListener('click',function(){tShow(true)});
 $('#t_cancel').addEventListener('click',function(){tReset();tShow(false)});
 $('#tH').addEventListener('click',function(e){var bt=e.target.closest('[data-h]');if(!bt)return;tst.h=+bt.dataset.h;$('#t_hours').value='';tRefresh()});
 $('#t_hours').addEventListener('input',function(e){var v=num(e.target.value);if(v>0)tst.h=v;tRefresh()});
@@ -875,10 +1122,10 @@ $('#t_add').addEventListener('click',function(){
  if(!price){msg.textContent='Escolha o tempo ou informe o valor.';return}
  b.extra.push({name:name,price:price,qty:1,t:(tst.h?fmH(tst.h):'valor manual')+(tst.hard?' · difícil':'')+(tst.urg?' · urgente':'')});
  tReset();tShow(false);renderExtra();sum()});
-$('#vAdd').addEventListener('click',function(){
- if(b.extra.some(function(x){return x.v}))return;
- b.extra.push({name:'Visita técnica / diagnóstico',price:+cfg.minVisit||0,qty:1,v:true});renderExtra();sum()});
-/* Calculadora do valor da hora (aba Preços) */
+function vAdd(){
+ if(b.extra.some(function(x){return x.v})){toast('A visita técnica já está no orçamento');return}
+ b.extra.push({name:'Visita técnica / diagnóstico',price:+cfg.minVisit||0,qty:1,v:true});renderExtra();sum()}
+/* Calculadora do valor da hora (Ajustes) */
 function hcCalc(){var inc=num($('#hc_inc').value),cost=num($('#hc_cost').value),h=num($('#hc_h').value),el=$('#hcRes');
  if(!inc||!h){el.innerHTML='';$('#hcUse').hidden=true;return 0}
  var v=Math.ceil((inc+cost)/h/5-1e-9)*5;el.innerHTML='('+money(inc)+' + '+money(cost)+') ÷ '+String(h).replace('.',',')+' h = '+money((inc+cost)/h)+'<br><b>Valor da hora sugerido: '+money(v)+'</b>';$('#hcUse').hidden=false;return v}
@@ -906,16 +1153,28 @@ function stamp(t){var d=new Date(t);return d.toLocaleDateString('pt-BR')+' '+d.t
 function saveQuote(o){ensureNo();var no=curNo(),q=findSaved(no),now=new Date().toISOString(),c=calc();
  if(!b.no){b.no=no;$('#qno').value=no}
  if(!q){q={id:uid(),no:no,created:now};sv.unshift(q)}else{sv=sv.filter(function(x){return x!==q});sv.unshift(q)}
- b.sid=q.id;q.updated=now;q.name=b.name.trim();q.addr=[b.addr,b.bairro].filter(Boolean).join(' - ');q.total=c.total;q.b=cleanB(JSON.parse(JSON.stringify(b)));
+ b.sid=q.id;q.updated=now;q.name=b.name.trim();q.addr=[b.addr,b.bairro].filter(Boolean).join(' - ');q.total=c.total;q.b=cleanB(JSON.parse(JSON.stringify(b)));q.sum=qSum(q.b);
  if(o&&o.pdf)q.pdf=now;
+ // O cliente entra (ou é atualizado) na lista de Clientes
+ var r=clUpsert({name:b.name,phone:b.phone,addr:b.addr,bairro:b.bairro,doc:b.doc},now,q.cid);q.cid=r?r.id:'';if(r){saveCl();renderCl()}
  var ok=saveSv();renderSvState();return ok}
-function renderSvState(){var nt=$("#newTop");if(nt){nt.hidden=!hasContent();if(!nt.hidden)$("#autoNew").hidden=true;if(nt.hidden)$('#newTopMsg').textContent=''}var el=$('#svState');if(!el)return;var q=findSaved(curNo());
- if(!hasContent()){el.textContent='';el.className='svst';return}
- if(q&&!isDirty()){el.textContent='✓ Orçamento nº '+q.no+' salvo em '+stamp(q.updated);el.className='svst ok'}
- else{el.textContent=q?'Há alterações não salvas no orçamento nº '+q.no:'Orçamento ainda não salvo';el.className='svst no'}}
+// Resumo curto do serviço: "3× Instalação de tomada simples, 1× Troca de disjuntor…"
+function qSum(bb){bb=bb||{};var p=[],qt=bb.qty||{};
+ cfg.services.forEach(function(s){var q=+qt[s.id];if(q>0)p.push(s.unit==='metro'?fm(q)+' m de '+s.name:fm(q)+'× '+s.name)});
+ (bb.extra||[]).forEach(function(e){if(e&&e.name)p.push((e.qty>1?fm(e.qty)+'× ':'')+e.name)});
+ if((bb.mats||[]).some(function(m){return m&&String(m.name||'').trim()}))p.push('materiais');
+ return p.join(', ')}
+function svSumOf(q){return q.sum||qSum(q.b)}
+function when(t){var d=new Date(t);if(isNaN(d))return'';var h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'às '+h:'em '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+h}
+function renderSvState(){var el=$('#svState'),hc=hasContent();$('#newq2').hidden=!hc;if(hc)$('#autoNew').hidden=true;else $('#newTopMsg').textContent='';$('#qnoT').textContent=curNo();
+ if(!hc){el.textContent='Novo, ainda vazio';el.className='svst';return}
+ var q=findSaved(curNo());
+ if(q&&!isDirty()){el.textContent='✓ Salvo '+when(q.updated)+(apOf(q.no)?' · executado':'');el.className='svst ok'}
+ else{el.textContent=q?'Alterações ainda não salvas':'Ainda não salvo';el.className='svst no'}}
 $('#saveQ').addEventListener('click',function(){
- if(!hasContent()){$('#svState').textContent='Adicione um serviço, material ou o nome do cliente antes de salvar.';$('#svState').className='svst no';return}
- if(!saveQuote({})){$('#svState').textContent='Sem espaço para salvar neste aparelho. Faça um backup e remova orçamentos antigos.';$('#svState').className='svst no'}});
+ if(!hasContent()){toast('Adicione um serviço, material ou o nome do cliente antes de salvar');return}
+ if(!saveQuote({})){$('#svState').textContent='Sem espaço para salvar neste aparelho. Faça um backup e remova orçamentos antigos.';$('#svState').className='svst no';toast('Não foi possível salvar');return}
+ toast('Orçamento nº '+curNo()+' salvo'+(b.name.trim()?' · cliente em Clientes':''))});
 function openSaved(q,force){
  var nt=$('#svNote');
  if(!force&&hasContent()&&isDirty()&&curNo()!==q.no&&svOpen!==q.id){svOpen=q.id;renderSaved();setTimeout(function(){if(svOpen===q.id){svOpen=null;renderSaved()}},4000);return}
@@ -925,21 +1184,188 @@ function openSaved(q,force){
  var c=calc(),m=$('#msg');
  if(Math.abs(c.total-q.total)>=0.01){m.textContent='Atenção: os preços da tabela mudaram desde que este orçamento foi salvo. Total salvo: '+money(q.total)+'. Total com os preços de hoje: '+money(c.total)+'.';m.hidden=false}
  else{m.textContent='Orçamento nº '+q.no+' aberto. Altere o que precisar e salve ou gere o PDF de novo.';m.hidden=false}}
-function svCard(q){var apx=ap.filter(function(x){return x.no===q.no})[0];
- return'<div class="ap sv" data-id="'+esc(q.id)+'"><div class="aph"><span>Nº '+esc(q.no)+' · '+esc(stamp(q.updated))+'</span><b>'+money(+q.total||0)+'</b></div><div class="apn">'+esc(q.name||'Sem nome')+'</div>'+(q.addr?'<div class="sub">'+esc(q.addr)+'</div>':'')+
- '<div style="margin-top:6px">'+(q.pdf?'<span class="badge p">PDF gerado</span> ':'')+(apx?(isPaid(apx)?'<span class="badge e">Executado · pago</span>':'<span class="badge w">Executado · aguardando pagamento</span>'):'')+'</div>'+
- '<div class="agbtn"><button type="button" class="btn primary" data-s="open">'+(svOpen===q.id?'Toque de novo: o orçamento atual será salvo antes':'Abrir e editar')+'</button>'+(apx?'':'<button type="button" class="btn" data-s="done">✓ Serviço executado</button>')+'<button type="button" class="btn" data-s="rm">'+(svRm===q.id?'Toque de novo para apagar':'Apagar')+'</button></div></div>'}
-function renderSaved(){var f=$('#svSearch').value.trim().toLowerCase();
- var list=sv.filter(function(q){return!f||String(q.name||'').toLowerCase().indexOf(f)>-1||String(q.no).indexOf(f)>-1});
- $('#svList').innerHTML=list.length?list.map(svCard).join(''):'<p class="muted">'+(sv.length?'Nenhum orçamento encontrado.':'Nenhum orçamento salvo ainda.')+'</p>'}
+var svF='all';
+function svCard(q){var apx=apOf(q.no),sm=svSumOf(q);
+ return'<div class="qc tap sv" data-id="'+esc(q.id)+'"><div class="qm"><div class="l1"><b>'+esc(q.name||'Sem nome')+'</b><span class="v">'+money(+q.total||0)+'</span></div>'+
+ '<div class="l2">Nº '+esc(q.no)+' · '+esc(dOnly(q.updated))+(sm?' · '+esc(sm):'')+'</div>'+
+ '<div class="l3">'+stOf(apx)+(q.pdf&&!apx?'<span class="st in">PDF gerado</span>':'')+'</div>'+
+ (svOpen===q.id?'<div class="warnl">Toque de novo para abrir. O orçamento que está na tela será salvo antes.</div>':'')+
+ '</div><button type="button" class="more" data-s="more" aria-label="Mais opções">⋯</button></div>'}
+function renderSaved(){var f=nrm($('#svSearch').value);
+ document.querySelectorAll('#svF button').forEach(function(bt){bt.setAttribute('aria-pressed',String(bt.dataset.f===svF))});
+ var list=sv.filter(function(q){var d=!!apOf(q.no);if(svF==='pend'&&d||svF==='done'&&!d)return false;return!f||nrm([q.name,q.no,q.addr,svSumOf(q)].join(' ')).indexOf(f)>-1});
+ $('#svList').innerHTML=list.length?list.map(svCard).join(''):(sv.length?'<div class="empty">Nenhum orçamento encontrado.</div>':'<div class="empty"><b>Nenhum orçamento salvo ainda</b>Monte um orçamento e toque em “Salvar” ou “Ver prévia”.</div>')}
 $('#svSearch').addEventListener('input',renderSaved);
-$('#svList').addEventListener('click',function(e){var bt=e.target.closest('[data-s]'),card=e.target.closest('.sv');if(!bt||!card)return;
+$('#svF').addEventListener('click',function(e){var bt=e.target.closest('[data-f]');if(!bt)return;svF=bt.dataset.f;renderSaved()});
+function svDone(q){var qb=q.b||{};markDone({no:q.no,cid:q.cid,name:q.name,addr:qb.addr||'',bairro:qb.bairro||'',phone:qb.phone||'',total:+q.total||0,mat:matOfB(qb)});saveAp();renderSaved();toast('Nº '+q.no+' foi para Executados, a receber')}
+$('#svList').addEventListener('click',function(e){var card=e.target.closest('.sv');if(!card)return;
  var q=sv.filter(function(x){return x.id===card.dataset.id})[0];if(!q)return;
- if(bt.dataset.s==='open'){openSaved(q,svOpen===q.id);return}
- if(bt.dataset.s==='done'){var qb=q.b||{};markDone({no:q.no,name:q.name,addr:qb.addr||'',bairro:qb.bairro||'',phone:qb.phone||'',total:+q.total||0,mat:matOfB(qb)});saveAp();renderSaved();
-  var nt=$('#svNote');nt.textContent='Orçamento nº '+q.no+' foi para Serviços executados, como aguardando pagamento.';nt.hidden=false;return}
- if(svRm===q.id){sv=sv.filter(function(x){return x!==q});svRm=null;saveSv();renderSvState()}else{svRm=q.id;setTimeout(function(){if(svRm===q.id){svRm=null;renderSaved()}},4000)}
- renderSaved()});
+ if(!e.target.closest('[data-s="more"]')){openSaved(q,svOpen===q.id);return}
+ var apx=apOf(q.no),c2=clById(q.cid),op=[{t:'Abrir e editar',fn:function(){openSaved(q,true)}}];
+ if(!apx)op.push({t:'Marcar como serviço executado',fn:function(){svDone(q)}});
+ if(c2)op.push({t:'Ver cliente',fn:function(){openCli(c2.id)}});
+ op.push({t:'Apagar orçamento',d:1,fn:function(){sv=sv.filter(function(x){return x!==q});saveSv();renderSvState();renderSaved();toast('Orçamento nº '+q.no+' apagado')}});
+ actSheet('Nº '+q.no+' · '+(q.name||'Sem nome'),op)});
+
+/* ---------- Clientes ---------- */
+// Texto sem acento, minúsculo, para comparar e buscar
+function nrm(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function phKey(p){var d=String(p||'').replace(/\D/g,'');return d.length>=8?d.slice(-8):''}
+function clById(id){return id?cl.filter(function(x){return x.id===id})[0]||null:null}
+// Mesmo cliente: mesmo telefone; sem telefone igual, mesmo nome (se telefone e endereço não forem diferentes)
+function clMatch(d){var pk=phKey(d.phone),nk=nrm(d.name),ak=nrm(d.addr),r=null;
+ if(pk)r=cl.filter(function(x){return phKey(x.phone)===pk})[0];
+ if(!r&&nk)r=cl.filter(function(x){if(nrm(x.name)!==nk)return false;var xp=phKey(x.phone),xa=nrm(x.addr);return!(pk&&xp&&xp!==pk)&&!(ak&&xa&&xa!==ak)})[0];
+ return r||null}
+// Cria ou atualiza o cliente. Campo vazio não apaga o que já estava guardado.
+function clUpsert(d,when,pref){var nk=nrm(d.name);if(!nk&&!phKey(d.phone))return null;
+ var r=clMatch(d);
+ if(!r&&pref){var pr=clById(pref);if(pr){var pk=phKey(d.phone),xp=phKey(pr.phone);if(!(pk&&xp&&pk!==xp)&&nk&&nk.split(' ')[0]===nrm(pr.name).split(' ')[0])r=pr}}
+ var t=when||new Date().toISOString();
+ if(!r){r={id:uid()+uid(),name:'',phone:'',addr:'',bairro:'',doc:'',notes:'',created:t,updated:t};cl.unshift(r)}
+ ['name','phone','addr','bairro','doc'].forEach(function(k){var v=String(d[k]||'').trim();if(v&&!(k==='name'&&nrm(v)===nrm(r.name)&&r.name!==r.name.toLowerCase()))r[k]=v});
+ if(!r.updated||t>r.updated)r.updated=t;
+ return r}
+function clFix(){var ch=false;cl=cl.filter(function(x){if(x&&typeof x==='object')return true;ch=true;return false});
+ cl.forEach(function(x){if(!x.id){x.id=uid()+uid();ch=true}['name','phone','addr','bairro','doc','notes'].forEach(function(k){if(typeof x[k]!=='string'){x[k]=x[k]==null?'':String(x[k]);ch=true}})});return ch}
+// Liga cada orçamento salvo e cada serviço executado ao seu cliente (uma vez só; roda de novo só para o que ainda não tem ligação)
+function clLink(){var ch=clFix(),cs=false,ca=false;
+ sv.slice().reverse().forEach(function(q){if(!q.sum&&q.b){q.sum=qSum(q.b);cs=true}if(q.cid!==undefined)return;var bb=q.b||{};
+  var r=clUpsert({name:q.name||bb.name,phone:bb.phone,addr:bb.addr,bairro:bb.bairro,doc:bb.doc},q.updated||q.created);q.cid=r?r.id:'';cs=true;if(r)ch=true});
+ ap.slice().reverse().forEach(function(x){if(x.cid!==undefined)return;var s=findSaved(x.no),r=s&&s.cid?clById(s.cid):null;
+  if(!r){var dd=apDate(x);r=clUpsert({name:x.name,phone:x.phone,addr:x.addr,bairro:x.bairro||''},x.dt||(dd?dd.toISOString():''));if(r)ch=true}
+  x.cid=r?r.id:'';ca=true});
+ if(cs)saveSv();if(ca)saveAp();if(ch)saveCl()}
+// Histórico de cada cliente: orçamentos salvos e executados
+function clHist(){var m={},apNo={},svNo={};ap.forEach(function(x){if(x.no)apNo[x.no]=x});sv.forEach(function(q){svNo[q.no]=1});
+ var add=function(cid,e){if(cid)(m[cid]=m[cid]||[]).push(e)};
+ sv.forEach(function(q){var x=apNo[q.no];add(q.cid,{q:q,x:x,no:q.no,dt:q.updated||q.created||'',total:x?+x.total||0:+q.total||0,sum:svSumOf(q)})});
+ ap.forEach(function(x){if(x.no&&svNo[x.no])return;var dd=apDate(x);add(x.cid,{x:x,no:x.no,dt:x.dt||(dd?dd.toISOString():''),total:+x.total||0,sum:''})});
+ Object.keys(m).forEach(function(k){m[k].sort(function(a,c){return String(c.dt).localeCompare(String(a.dt))})});return m}
+function clStat(c,H){var h=H[c.id]||[],t=0,w=0,ex=0;h.forEach(function(e){t+=e.total;if(e.x){ex++;if(!isPaid(e.x))w+=e.total}});
+ var last=h.length?h[0].dt:'';if(c.updated&&c.updated>last)last=c.updated;return{h:h,n:h.length,ex:ex,total:t,wait:w,last:last}}
+function ini(n){var p=String(n||'').trim().split(/\s+/).filter(Boolean);return((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase()}
+var AVC=['#5b86c0','#5f9e6e','#c0845b','#8f76c0','#c0687c','#4f9ea3','#7e8795'];
+function avBg(n){var h=0,s=String(n||'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return AVC[h%AVC.length]}
+var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Tem fotos"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+function ddmm(t){var d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:d.getFullYear()===new Date().getFullYear()?undefined:'2-digit'})}
+function clAddr(c){return[c.addr,c.bairro].filter(Boolean).join(' · ')}
+function renderCli(){var f=nrm($('#clSearch').value),H=clHist(),fd=String($('#clSearch').value).replace(/\D/g,'');
+ var L=cl.map(function(c){return{c:c,s:clStat(c,H)}}).filter(function(o){if(!f)return true;var c=o.c;
+  if(fd.length>=3&&String(c.phone).replace(/\D/g,'').indexOf(fd)>-1)return true;
+  return nrm([c.name,c.phone,c.addr,c.bairro,c.notes].concat(o.s.h.map(function(e){return e.sum+' '+e.no})).join(' ')).indexOf(f)>-1});
+ L.sort(function(a,c){return String(c.s.last).localeCompare(String(a.s.last))});
+ $('#clList').innerHTML=L.length?'<div class="glist">'+L.map(function(o){var c=o.c,s=o.s,ls=s.h.length&&s.h[0].sum;
+  return'<button class="crow" type="button" data-cid="'+esc(c.id)+'"><span class="av" style="background:'+avBg(c.name)+'">'+esc(ini(c.name))+'</span><span class="ct"><span class="cn"><span>'+esc(c.name||c.phone||'Sem nome')+'</span>'+(phCnt[c.id]?CAM:'')+'</span>'+
+  '<span class="c2">'+esc(clAddr(c)||c.phone||'Sem endereço')+'</span>'+
+  (s.n?'<span class="c3">Último: '+ddmm(s.h[0].dt)+' · '+s.n+' serviço'+(s.n===1?'':'s')+' · '+money(s.total)+'</span>':'')+
+  (ls?'<span class="c2">'+esc(ls)+'</span>':'')+'</span><span class="chev">›</span></button>'}).join('')+'</div>'
+  :(cl.length?'<div class="empty">Nenhum cliente encontrado.</div>':'<div class="empty"><b>Nenhum cliente ainda</b>Ao salvar um orçamento com o nome do cliente, ele aparece aqui com endereço e um resumo do serviço feito.</div>');
+ $('#clFoot').hidden=!cl.length}
+$('#clSearch').addEventListener('input',renderCli);
+$('#clList').addEventListener('click',function(e){var r=e.target.closest('[data-cid]');if(r)openCli(r.dataset.cid)});
+var curCid=null,cdView='h';
+function openCli(id){curCid=id;cdView='h';$('#cdEdit').hidden=true;showTab('cdet')}
+var IC={tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ nw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg>'};
+function renderCdet(){var c=clById(curCid);if(!c){showTab('cli');return}
+ var H=clHist(),s=clStat(c,H),tel=String(c.phone).replace(/\D/g,''),wn=cliWa(c.phone),ad=[c.addr,c.bairro].filter(Boolean).join(', ');
+ var mq=ad?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ad+', Montes Claros - MG'):'';
+ $('#ttl').textContent='';
+ $('#cdHead').innerHTML='<div class="chd"><div class="av" style="background:'+avBg(c.name)+'">'+esc(ini(c.name))+'</div><div class="nmx">'+esc(c.name||'Sem nome')+'</div>'+
+  (ad?'<div class="sub">'+esc(clAddr(c))+'</div>':'')+(c.phone?'<div class="sub">'+esc(c.phone)+(c.doc?' · '+esc(c.doc):'')+'</div>':'')+
+  '<button class="link" type="button" id="cdEditB">Editar dados</button>'+
+  '<div class="qa"><a'+(tel?' href="tel:'+tel+'"':' class="off"')+'>'+IC.tel+'Ligar</a><a target="_blank" rel="noopener"'+(wn?' href="https://wa.me/'+wn+'"':' class="off"')+'>'+IC.wa+'WhatsApp</a><a target="_blank" rel="noopener"'+(mq?' href="'+esc(mq)+'"':' class="off"')+'>'+IC.map+'Mapa</a><button type="button" id="cdNew">'+IC.nw+'Orçamento</button></div></div>';
+ $('#cdKpi').innerHTML='<div><small>Total</small><b>'+money(s.total)+'</b></div><div><small>Serviços</small><b>'+s.n+'</b></div><div><small>A receber</small><b'+(s.wait?' class="wt"':'')+'>'+money(s.wait)+'</b></div>';
+ $('#cdH').innerHTML=s.n?'<div class="glist">'+s.h.map(function(e,i){return'<button class="hr" type="button" data-hi="'+i+'"><span class="hm"><span class="h1"><span>Nº '+esc(e.no||'—')+' · '+esc(dOnly(e.dt))+'</span></span><span class="h2">'+esc(e.sum||'Serviço executado')+'</span><span class="h3">'+stOf(e.x)+'<b>'+money(e.total)+'</b></span></span><span class="chev">›</span></button>'}).join('')+'</div>'
+  :'<div class="empty">Nenhum orçamento salvo para este cliente.</div>';
+ cdHist=s.h;$('#cdNotes').value=c.notes||'';$('#cdNotesMsg').textContent='';
+ cdSeg();phRender()}
+var cdHist=[];
+function cdSeg(){document.querySelectorAll('#cdSeg button').forEach(function(bt){bt.setAttribute('aria-pressed',String(bt.dataset.v===cdView))});
+ $('#cdH').hidden=cdView!=='h';$('#cdF').hidden=cdView!=='f';$('#cdN').hidden=cdView!=='n'}
+$('#cdSeg').addEventListener('click',function(e){var bt=e.target.closest('[data-v]');if(!bt)return;cdView=bt.dataset.v;cdSeg()});
+$('#cdH').addEventListener('click',function(e){var r=e.target.closest('[data-hi]');if(!r)return;var en=cdHist[+r.dataset.hi];if(!en)return;
+ if(en.q){var nb2=hasContent()&&isDirty()&&curNo()!==en.q.no;openSaved(en.q,true);if(nb2)toast('O orçamento que estava na tela foi salvo')}
+ else{exF='all';$('#exPer').value='all';$('#exSearch').value=en.no||en.x.name||'';showTab('aprov')}});
+$('#cdHead').addEventListener('click',function(e){
+ if(e.target.closest('#cdNew')){var c=clById(curCid);if(!c)return;var s2=newQuote();b.name=c.name;b.phone=c.phone;b.addr=c.addr;b.bairro=c.bairro;b.doc=c.doc||'';fillForm();showTab('orc');$('#newTopMsg').textContent=s2?'O orçamento anterior foi guardado em Salvos.':'';return}
+ if(e.target.closest('#cdEditB')){var c2=clById(curCid),ed=$('#cdEdit');if(!c2)return;
+  ed.innerHTML='<div class="card fcard">'+[['name','Nome'],['phone','Telefone'],['addr','Endereço'],['bairro','Bairro'],['doc','CPF/CNPJ']].map(function(f){return'<div class="fld"><label class="f" for="ce_'+f[0]+'">'+f[1]+'</label><input type="text" id="ce_'+f[0]+'" data-ce="'+f[0]+'"'+(f[0]==='bairro'?' list="bairros"':'')+(f[0]==='phone'?' inputmode="tel"':'')+' autocomplete="off" value="'+esc(c2[f[0]]||'')+'"></div>'}).join('')+
+  '<div class="two"><button class="btn" type="button" data-ce-x>Cancelar</button><button class="btn primary" type="button" data-ce-ok>Salvar</button></div></div>';ed.hidden=false;$('#ce_name').focus()}});
+$('#cdEdit').addEventListener('click',function(e){var c=clById(curCid);if(!c)return;
+ if(e.target.closest('[data-ce-x]')){$('#cdEdit').hidden=true;return}
+ if(!e.target.closest('[data-ce-ok]'))return;var nm=$('#ce_name').value.trim();if(!nm){toast('Informe o nome do cliente');return}
+ document.querySelectorAll('[data-ce]').forEach(function(i){c[i.dataset.ce]=i.value.trim()});saveCl();renderCl();$('#cdEdit').hidden=true;renderCdet();toast('Dados do cliente salvos')});
+var notesT=0;
+$('#cdNotes').addEventListener('input',function(e){var c=clById(curCid);if(!c)return;c.notes=e.target.value;clearTimeout(notesT);notesT=setTimeout(function(){saveCl();$('#cdNotesMsg').textContent='✓ Nota salva'},400);$('#cdNotesMsg').textContent=''});
+$('#cdDel').addEventListener('click',function(){var c=clById(curCid);if(!c)return;var n=phCnt[c.id]||0;
+ actSheet('Apagar '+(c.name||'este cliente')+'? Os orçamentos continuam em Salvos e Executados.',[{t:'Apagar cliente'+(n?' e '+n+' foto'+(n===1?'':'s'):''),d:1,fn:function(){
+  cl=cl.filter(function(x){return x!==c});sv.forEach(function(q){if(q.cid===c.id)q.cid=''});ap.forEach(function(x){if(x.cid===c.id)x.cid=''});saveCl();saveSv();saveAp();renderCl();
+  if(n)phList(c.id).then(function(L){return Promise.all(L.map(function(r){return phDel(r.id)}))}).then(phRefresh,phRefresh);
+  showTab('cli');toast('Cliente apagado')}}])});
+
+/* ---------- Fotos dos clientes (ficam no IndexedDB do aparelho, não no localStorage) ---------- */
+var phP=null,phCnt={},phOk=true;
+function phDb(){if(phP)return phP;
+ phP=new Promise(function(ok,no){try{if(!window.indexedDB)throw new Error('sem IndexedDB');var r=indexedDB.open('p2_fotos',1);
+  r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('fotos'))d.createObjectStore('fotos',{keyPath:'id'}).createIndex('cid','cid',{unique:false})};
+  r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error||new Error('erro'))};r.onblocked=function(){no(new Error('bloqueado'))}}catch(e){no(e)}});
+ phP.then(function(){phOk=true},function(){phP=null;phOk=false});return phP}
+function phTx(mode,fn){return phDb().then(function(d){return new Promise(function(ok,no){var t=d.transaction('fotos',mode),res,r=fn(t.objectStore('fotos'));if(r)r.onsuccess=function(){res=r.result};t.oncomplete=function(){ok(res)};t.onerror=function(){no(t.error)};t.onabort=function(){no(t.error||new Error('abort'))}})})}
+function phList(cid){return phTx('readonly',function(st){return st.index('cid').getAll(cid)})}
+function phAll(){return phTx('readonly',function(st){return st.getAll()})}
+function phGet(id){return phTx('readonly',function(st){return st.get(id)})}
+function phPut(rec){return phTx('readwrite',function(st){return st.put(rec)})}
+function phDel(id){return phTx('readwrite',function(st){return st.delete(id)})}
+function phCounts(){return phDb().then(function(d){return new Promise(function(ok,no){var m={},t=d.transaction('fotos','readonly'),ix=t.objectStore('fotos').index('cid'),r=ix.openKeyCursor?ix.openKeyCursor():ix.openCursor();
+ r.onsuccess=function(){var c=r.result;if(c){m[c.key]=(m[c.key]||0)+1;c['continue']()}};t.oncomplete=function(){ok(m)};t.onerror=function(){no(t.error)}})})}
+function phRefresh(){return phCounts().then(function(m){phCnt=m;if(cur==='cli')renderCli();if(cur==='bk')renderBk()},function(){})}
+function dataBlob(u){var m=/^data:([^;,]+);base64,(.*)$/.exec(u||'');if(!m)return null;var bin=atob(m[2]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m[1]})}
+function blobData(bl){return new Promise(function(ok,no){if(typeof bl==='string'){ok(bl);return}var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(r.error)};r.readAsDataURL(bl)})}
+// Reduz a foto (lado maior 1600 px, JPEG) e faz a miniatura quadrada de 240 px
+function phMake(file,cid){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){try{var W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,1600/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),cv=document.createElement('canvas');
+  cv.width=w;cv.height=h;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+  var tc=document.createElement('canvas'),T=240,m=Math.min(W,H);tc.width=tc.height=T;var tx=tc.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,T,T);tx.drawImage(im,(W-m)/2,(H-m)/2,m,m,0,0,T,T);
+  var rec={id:uid()+uid(),cid:cid,oid:'',dt:new Date().toISOString(),cap:'',thumb:tc.toDataURL('image/jpeg',0.7)};URL.revokeObjectURL(u);
+  var done=function(bl){if(!bl){no(new Error('foto'));return}rec.blob=bl;ok(rec)};
+  if(cv.toBlob)cv.toBlob(done,'image/jpeg',0.72);else done(dataBlob(cv.toDataURL('image/jpeg',0.72)))}catch(e){URL.revokeObjectURL(u);no(e)}};
+ im.onerror=function(){URL.revokeObjectURL(u);no(new Error('imagem'))};im.src=u})}
+// Grava; se o aparelho não aceitar o arquivo direto, grava como texto
+function phSave(rec){return phPut(rec)['catch'](function(){return blobData(rec.blob).then(function(d){rec.blob=d;return phPut(rec)})})}
+function phLbl(oid){if(!oid)return'';return'Nº '+oid}
+function phRender(){var g=$('#phGrid'),cid=curCid;$('#cdSeg [data-v="f"]').textContent='Fotos'+(phCnt[cid]?' ('+phCnt[cid]+')':'');
+ if(!phOk&&!phP){}
+ phList(cid).then(function(L){if(cid!==curCid)return;L.sort(function(a,c){return String(c.dt).localeCompare(String(a.dt))});
+  g.innerHTML=L.map(function(r){return'<button type="button" data-ph="'+esc(r.id)+'" aria-label="Abrir foto" style="background-image:url('+esc(r.thumb||'')+')">'+(r.oid?'<span class="pl">'+esc(phLbl(r.oid))+'</span>':'')+'</button>'}).join('');
+  if(!L.length)g.innerHTML='';$('#phMsg').textContent=L.length?'':'Nenhuma foto ainda. Guarde fotos do quadro, da instalação ou do serviço pronto.';
+  phCnt[cid]=L.length;$('#cdSeg [data-v="f"]').textContent='Fotos'+(L.length?' ('+L.length+')':'')},
+ function(){g.innerHTML='';$('#phMsg').textContent='As fotos não funcionam neste navegador (armazenamento indisponível). Use o app instalado pelo Safari.';$('#phAdd').disabled=true})}
+$('#phAdd').addEventListener('click',function(){$('#phIn').click()});
+$('#phIn').addEventListener('change',function(e){var fs=Array.prototype.slice.call(e.target.files||[]),cid=curCid,i=0,okN=0,msg=$('#phMsg');e.target.value='';if(!fs.length||!cid)return;
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
+ var next=function(){if(i>=fs.length){msg.textContent=okN===fs.length?'':(fs.length-okN)+' foto(s) não puderam ser salvas.';if(okN)toast(okN+' foto'+(okN===1?' salva':'s salvas'));phRefresh();if(cur==='cdet')phRender();return}
+  msg.textContent='Salvando foto '+(i+1)+' de '+fs.length+'…';var f=fs[i++];
+  phMake(f,cid).then(phSave).then(function(){okN++;next()},function(){next()})};next()});
+var pvUrl='',pvRec=null,capT=0;
+function pvClose(){var p=pvRec?(clearTimeout(capT),pvSave()):null;if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl='';pvRec=null;$('#pv').hidden=true;$('#pv').innerHTML='';
+ Promise.resolve(p).then(function(){if(cur==='cdet')phRender()},function(){})}
+function pvOpen(id){phGet(id).then(function(r){if(!r)return;pvRec=r;if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl='';var src=typeof r.blob==='string'?r.blob:(pvUrl=URL.createObjectURL(r.blob));
+ var opts='<option value="">Sem ligação com orçamento</option>'+cdHist.filter(function(e){return e.no}).map(function(e){return'<option value="'+esc(e.no)+'"'+(e.no===r.oid?' selected':'')+'>Orçamento nº '+esc(e.no)+' · '+esc(dOnly(e.dt))+'</option>'}).join('');
+ if(r.oid&&!cdHist.some(function(e){return e.no===r.oid}))opts+='<option value="'+esc(r.oid)+'" selected>Orçamento nº '+esc(r.oid)+'</option>';
+ $('#pv').innerHTML='<div class="pvt"><button type="button" data-pv="x">Fechar</button><span class="sub">'+esc(dOnly(r.dt))+'</span><button type="button" class="d" data-pv="del">Apagar</button></div><div class="pvi"><img alt="Foto do cliente" src="'+esc(src)+'"></div>'+
+  '<div class="pvb"><input type="text" id="pvCap" placeholder="Legenda (opcional)" aria-label="Legenda" value="'+esc(r.cap||'')+'"><select id="pvOid" aria-label="Orçamento ligado à foto">'+opts+'</select></div>';
+ $('#pv').hidden=false})}
+$('#phGrid').addEventListener('click',function(e){var t=e.target.closest('[data-ph]');if(t)pvOpen(t.dataset.ph)});
+$('#pv').addEventListener('click',function(e){var t=e.target.closest('[data-pv]');if(!t)return;
+ if(t.dataset.pv==='x'){pvClose();return}
+ var r=pvRec;if(!r)return;actSheet('Apagar esta foto?',[{t:'Apagar foto',d:1,fn:function(){phDel(r.id).then(function(){pvRec=null;pvClose();phRefresh();toast('Foto apagada')})}}])});
+function pvSave(){var r=pvRec;if(!r||!$('#pvCap'))return null;r.cap=$('#pvCap').value;r.oid=$('#pvOid').value;return phPut(r)['catch'](function(){toast('Não foi possível salvar a legenda')})}
+$('#pv').addEventListener('change',function(e){if(e.target.id==='pvOid'||e.target.id==='pvCap')pvSave()});
+$('#pv').addEventListener('input',function(e){if(e.target.id==='pvCap'){clearTimeout(capT);capT=setTimeout(pvSave,400)}});
 
 /* ---------- Logo ---------- */
 var LOGO_OK=/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/;
@@ -963,17 +1389,28 @@ $('#logoRm').addEventListener('click',function(){cfg.logo='';cfg.logoR=1;save();
 
 /* ---------- Backup ---------- */
 var pend=null;
-function renderBk(){$('#bkLast').textContent=cfg.lastBk?'Último backup: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum backup feito ainda neste aparelho.'}
+function renderBk(){$('#bkLast').textContent=cfg.lastBk?'Último backup: '+new Date(cfg.lastBk).toLocaleDateString('pt-BR'):'Nenhum backup feito ainda neste aparelho.';
+ phCounts().then(function(m){var n=0;Object.keys(m).forEach(function(k){n+=m[k]});$('#bkPh').textContent=n?'Fotos neste aparelho: '+n+'. O backup normal não leva as fotos; use “Exportar com fotos” (arquivo maior).':'Nenhuma foto de cliente neste aparelho.';$('#bkExpF').disabled=!n},
+ function(){$('#bkPh').textContent='As fotos não estão disponíveis neste navegador.';$('#bkExpF').disabled=true})}
 function bkCheck(){
  var has=sv.length||ap.length||cl.length||ag.length,days=cfg.lastBk?(Date.now()-new Date(cfg.lastBk).getTime())/864e5:Infinity;
  var show=!!has&&days>15;$('#bkRemind').hidden=!show;$('#hBk').hidden=!show;
  if(show)$('#hBkTxt').textContent=$('#bkRemindTxt').textContent=cfg.lastBk?'Seu último backup foi há '+Math.floor(days)+' dias.':'Você ainda não fez backup dos seus dados.'}
 $('#bkGo').addEventListener('click',function(){showTab('bk')});
-$('#bkExp').addEventListener('click',function(){
- var out=$('#bkMsg'),data={app:'orcamentos-p2',ver:1,date:new Date().toISOString(),cfg:cfg,salvos:sv,aprovados:ap,clientes:cl,agenda:ag};
- saveFile('Backup-Orcamentos-'+todayStr()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}),function(r){
-  if(r==='ok'||r==='shared'||r==='dl'){cfg.lastBk=new Date().toISOString();save();renderBk();bkCheck();out.textContent=(r==='ok'?'Backup salvo.':r==='shared'?'Backup enviado.':'Backup baixado. Confira a pasta de downloads.')+' Guarde o arquivo fora deste aparelho.'}
-  else out.textContent=r==='declined'?'Cancelado.':'Não foi possível salvar o backup neste aparelho.'})});
+function bkData(){return{app:'orcamentos-p2',ver:1,date:new Date().toISOString(),cfg:cfg,salvos:sv,aprovados:ap,clientes:cl,agenda:ag}}
+function bkSave(name,data,extra){var out=$('#bkMsg');
+ saveFile(name,new Blob([JSON.stringify(data)],{type:'application/json'}),function(r){
+  if(r==='ok'||r==='shared'||r==='dl'){cfg.lastBk=new Date().toISOString();save();renderBk();bkCheck();out.textContent=(r==='ok'?'Backup salvo':r==='shared'?'Backup enviado':'Backup baixado. Confira a pasta de downloads')+(extra||'')+'. Guarde o arquivo fora deste aparelho.'}
+  else out.textContent=r==='declined'?'Cancelado.':'Não foi possível salvar o backup neste aparelho.'})}
+$('#bkExp').addEventListener('click',function(){bkSave('Backup-Orcamentos-'+todayStr()+'.json',bkData())});
+$('#bkExpF').addEventListener('click',function(){var out=$('#bkMsg');out.textContent='Preparando as fotos…';
+ phAll().then(function(L){return Promise.all(L.map(function(r){return blobData(r.blob).then(function(d){return{id:r.id,cid:r.cid,oid:r.oid||'',dt:r.dt,cap:r.cap||'',data:d,thumb:r.thumb||''}})}))}).then(function(F){
+  var d=bkData();d.fotos=F;bkSave('Backup-Orcamentos-com-fotos-'+todayStr()+'.json',d,' com '+F.length+' foto'+(F.length===1?'':'s'))},
+ function(){out.textContent='Não foi possível ler as fotos deste aparelho.'})});
+var IMG_OK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+// Soma as fotos do arquivo às do aparelho, sem repetir (pelo id)
+function phImport(F){var n=0;return F.reduce(function(p,f){return p.then(function(){if(!f||typeof f!=='object'||!IMG_OK.test(str(f.data))||!f.id||!f.cid)return;var id=sid(f.id);
+  return phGet(id).then(function(ex){if(ex)return;var bl=dataBlob(f.data);if(!bl)return;n++;return phSave({id:id,cid:str(f.cid),oid:str(f.oid),dt:isNaN(new Date(f.dt))?new Date().toISOString():new Date(f.dt).toISOString(),cap:str(f.cap),blob:bl,thumb:IMG_OK.test(str(f.thumb))?f.thumb:''})})})},Promise.resolve()).then(function(){return n})}
 $('#bkImp').addEventListener('click',function(){$('#bkMsg').textContent='';$('#bkIn').click()});
 $('#bkIn').addEventListener('change',function(e){
  var f=e.target.files&&e.target.files[0],out=$('#bkMsg');e.target.value='';if(!f)return;
@@ -981,7 +1418,7 @@ $('#bkIn').addEventListener('change',function(e){
  rd.onload=function(){var d=null;try{d=JSON.parse(rd.result)}catch(x){}
   if(!d||d.app!=='orcamentos-p2'||!d.cfg||!Array.isArray(d.cfg.services)||!Array.isArray(d.cfg.materials)){out.textContent='Este arquivo não é um backup válido deste aplicativo.';return}
   pend=d;var dt=new Date(d.date),arr=function(a){return Array.isArray(a)?a.length:0};
-  $('#bkInfo').textContent='Backup de '+(isNaN(dt)?'data desconhecida':dt.toLocaleString('pt-BR'))+': '+d.cfg.services.length+' serviço(s), '+arr(d.salvos)+' orçamento(s) salvo(s), '+arr(d.clientes)+' cliente(s), '+arr(d.aprovados)+' aprovado(s) e '+arr(d.agenda)+' agendamento(s). Escolha o que importar.';
+  $('#bkInfo').textContent='Backup de '+(isNaN(dt)?'data desconhecida':dt.toLocaleString('pt-BR'))+': '+d.cfg.services.length+' serviço(s), '+arr(d.salvos)+' orçamento(s) salvo(s), '+arr(d.aprovados)+' executado(s), '+arr(d.clientes)+' cliente(s)'+(arr(d.fotos)?' e '+arr(d.fotos)+' foto(s)':'')+'. Escolha o que importar.';
   $('#bkConfirm').hidden=false;$('#bkConfirm').scrollIntoView({block:'center'})};
  rd.onerror=function(){out.textContent='Não foi possível ler o arquivo.'};
  rd.readAsText(f)});
@@ -1011,14 +1448,15 @@ $('#bkOkP').addEventListener('click',function(){
 $('#bkOk').addEventListener('click',function(){
  var d=pend;pend=null;$('#bkConfirm').hidden=true;if(!d)return;
  cfg=fill(cleanCfg(d.cfg));pd=null;pdDirty=false;pdKeep();
- ap=objs(d.aprovados).map(function(x){return{mat:Math.max(0,+x.mat||0),help:Math.max(0,+x.help||0),id:sid(x.id),no:str(x.no),date:str(x.date),dt:x.dt&&!isNaN(new Date(x.dt))?new Date(x.dt).toISOString():undefined,name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
- cl=objs(d.clientes).filter(function(x){return x.name}).map(function(x){return{name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc)}});
+ ap=objs(d.aprovados).map(function(x){return{cid:x.cid==null?undefined:str(x.cid),mat:Math.max(0,+x.mat||0),help:Math.max(0,+x.help||0),id:sid(x.id),no:str(x.no),date:str(x.date),dt:x.dt&&!isNaN(new Date(x.dt))?new Date(x.dt).toISOString():undefined,name:str(x.name),addr:str(x.addr),bairro:x.bairro===undefined?undefined:str(x.bairro),phone:str(x.phone),total:+x.total||0,done:!!x.done,pay:x.pay==='paid'||x.pay==='wait'?x.pay:''}});
+ cl=objs(d.clientes).filter(function(x){return x.name||x.phone}).map(function(x){var o={id:x.id?sid(x.id):uid()+uid(),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),doc:str(x.doc),notes:str(x.notes)};['created','updated'].forEach(function(k){if(x[k]&&!isNaN(new Date(x[k])))o[k]=new Date(x[k]).toISOString()});return o});
  ag=objs(d.agenda).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{2}:\d{2}$/.test(x.time)}).map(function(x){return{id:sid(x.id),name:str(x.name),phone:str(x.phone),addr:str(x.addr),bairro:str(x.bairro),type:x.type==='srv'?'srv':'orc',date:x.date,time:x.time,note:str(x.note),status:x.status==='off'?'off':'on',seq:+x.seq||0,prev:str(x.prev)}});
- sv=objs(d.salvos).filter(function(x){return x.no!=null}).map(function(x){var t=new Date(x.updated);return{id:sid(x.id),no:str(x.no),created:str(x.created),updated:isNaN(t)?new Date().toISOString():t.toISOString(),pdf:x.pdf&&!isNaN(new Date(x.pdf))?str(x.pdf):'',name:str(x.name),addr:str(x.addr),total:+x.total||0,b:cleanB(x.b)}});
- var ok=save();saveAp();saveCl();saveAg();saveSv();
+ sv=objs(d.salvos).filter(function(x){return x.no!=null}).map(function(x){var t=new Date(x.updated);var o={id:sid(x.id),no:str(x.no),created:str(x.created),updated:isNaN(t)?new Date().toISOString():t.toISOString(),pdf:x.pdf&&!isNaN(new Date(x.pdf))?str(x.pdf):'',name:str(x.name),addr:str(x.addr),total:+x.total||0,b:cleanB(x.b)};if(x.cid!=null)o.cid=str(x.cid);if(x.sum)o.sum=str(x.sum);return o});
+ var ok=save();saveAp();saveCl();saveAg();saveSv();clLink();
  b.qty={};b.m={};if(!b.no||b.no===String(DEFS.nextNo))b.no=String(cfg.nextNo);$('#qno').value=b.no;
- renderPre();renderPreCl();renderCl();renderSvc();renderCat();sum();bkCheck();
- $('#bkMsg').textContent=ok?'Backup importado. Seus dados foram restaurados.':'Os dados foram carregados, mas não couberam no armazenamento deste aparelho.'});
+ renderPre();renderCl();renderSvc();renderCat();sum();bkCheck();
+ var msg=ok?'Backup importado. Seus dados foram restaurados.':'Os dados foram carregados, mas não couberam no armazenamento deste aparelho.';$('#bkMsg').textContent=msg;
+ if(Array.isArray(d.fotos)&&d.fotos.length){$('#bkMsg').textContent=msg+' Importando fotos…';phImport(d.fotos).then(function(n){$('#bkMsg').textContent=msg+' '+n+' foto(s) adicionada(s).';phRefresh()},function(){$('#bkMsg').textContent=msg+' As fotos não puderam ser importadas neste navegador.'})}});
 
 function n2(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function dsc(i){return i.name+(i.inc?' ('+(i.meters>i.inc?fm(i.meters)+' m':'até '+fm(i.inc)+' m')+')':'')+(i.promo?' ('+fm(i.pp)+'% de desconto)':'')}
@@ -1050,8 +1488,8 @@ function build(){
  if(c.acr)t+='\nAcréscimo'+(c.acrP?' ('+c.acrP+'%)':'')+': + '+money(c.acr);
  t+='\n*Total: '+money(c.total)+'*'+(cfg.obs?'\n\nObservação: '+cfg.obs:'');
  $('#sheet').innerHTML=h;$('#wa').value=t;$('#copied').textContent='';$('#pdfmsg').textContent='';
- rememberClient();return true}
-$('#gen').addEventListener('click',function(){if(build())showTab('prev')});
+ $('#waSend').href='https://wa.me/'+cliWa(b.phone)+'?text='+encodeURIComponent(t);return true}
+$('#gen').addEventListener('click',function(){if(build()){saveQuote({});showTab('prev')}else{window.scrollTo(0,0)}});
 function fileName(){var n=(b.name||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';return 'Orcamento-'+n+'-'+new Date().toLocaleDateString('pt-BR').split('/').join('-')+'.pdf'}
 function makePdf(L){
  var c=L.c,d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=14,X=W-M,w=X-M,y=14;
@@ -1120,8 +1558,8 @@ function renderHome(){
  $('#hSub').textContent=[cfg.phone,cfg.insta].filter(Boolean).join(' · ')||'Orçamentos elétricos';
  $('#hHi').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';var mn=new Date().toLocaleDateString('pt-BR',{month:'long'});$('#hMonT').textContent='Resumo de '+mn;
  var dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#hDate').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
- var hc=hasContent();$('#hCont').hidden=!hc;if(hc)$('#hContN').textContent='Nº '+curNo()+(b.name.trim()?' · '+b.name.trim():'')+' · '+money(calc().total);
- $('#hSv').textContent=String(sv.length);
+ var cn=curNo(),hc=hasContent()&&!ap.some(function(x){return x.no===cn});$('#hCont').hidden=!hc;if(hc)$('#hContN').textContent='Nº '+curNo()+(b.name.trim()?' · '+b.name.trim():'')+' · '+money(calc().total);
+ $('#hSv').textContent=String(sv.length);$('#hCl').textContent=String(cl.length);$('#hPr').textContent=cfg.services.length+' serviços';
  var mon=ap.filter(function(x){return inPer(x,'m')}),wt=ap.filter(function(x){return!isPaid(x)}),sm=function(a){return a.reduce(function(t,x){return t+x.total},0)};
  $('#hEx').textContent=String(ap.length);
  $('#hMon').textContent=money(sm(mon));$('#hMonN').textContent=mon.length+' serviço'+(mon.length===1?'':'s');
@@ -1136,14 +1574,14 @@ document.addEventListener('click',function(e){var g=e.target.closest('[data-go]'
 function fillForm(){[['cname','name'],['cphone','phone'],['caddr','addr'],['cbairro','bairro'],['cdoc','doc'],['km','km'],['disc','disc'],['acr','acr'],['qno','no']].forEach(function(q){$('#'+q[0]).value=b[q[1]]||''});$('#round').checked=b.round}
 loadDraft();if(!b.no||!hasContent()){b.no=String(freshNo());b.sid=''}
 try{var opd=JSON.parse(localStorage.getItem('orc_pd'));if(opd&&Array.isArray(opd.services)&&Array.isArray(opd.materials)){pd=opd;pdDirty=true}}catch(e){}
-fillForm();
-renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();
+fillForm();clLink();
+renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();renderPreBar();phRefresh();
 (function(){var t=0;try{t=+localStorage.getItem('orc_draft_t_prev')||0}catch(e){}
  if(t&&Date.now()-t>IDLE_MS&&hasContent()){var sv2=newQuote();$('#newTopMsg').textContent='';if(sv2){var n=$('#autoNew');n.hidden=false}}})();
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.7.2',swReg=null;
+var APP_VER='1.8.0',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');

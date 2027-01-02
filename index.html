@@ -216,11 +216,24 @@ input[type=file]{font-size:15px;color:var(--muted);max-width:100%}
 input[type=file]::file-selector-button{border:0;border-radius:10px;background:var(--fill);color:var(--tint);font:600 15px -apple-system,system-ui,sans-serif;padding:9px 14px;margin-right:10px}
 .prm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--muted)}.prm input[type=text]{width:58px;padding:8px 4px;text-align:center}.prm .chk{color:var(--ink)}
 .dragtip{margin:-4px 0 4px;font-size:13px}
-#svcList > .row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;background:var(--panel)}
-#svcList > .row.shift{transition:transform .18s ease}
-#svcList > .row.lift{z-index:5;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:box-shadow .15s}
+.dgbox > .dgi{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;background:var(--panel)}
+.dgbox > .dgi.shift{transition:transform .18s ease}
+.dgbox > .dgi.lift{z-index:5;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:box-shadow .15s}
+.dgbox > .dgi.moved{background:var(--fill);transition:background .6s}
+.cath{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#svcList > .cath{color:var(--tint);padding:16px 0 6px;border:0}#svcList > .cath:first-child{padding-top:2px}
+#svcList > .cath + .row{border-top:0}
+#preSvc{background:transparent;overflow:visible}
+#preSvc > .cath{background:var(--bg)!important;padding:18px 4px 6px 16px;min-height:22px}#preSvc > .cath:first-child{padding-top:4px}
+#preSvc > .grow,#preSvc > .cate{border-radius:0}
+#preSvc > .cath + .dgi{border-top-left-radius:12px;border-top-right-radius:12px}
+#preSvc > .dgi.lt{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
+#preSvc > .cath + .grow::before,#preSvc > .cath + .cate::before{display:none}
+#preSvc > .cate{padding:14px 16px;font-size:15px;color:var(--muted)}
+.catm{border:0;background:transparent;color:var(--tint);font-size:16px;font-weight:700;padding:4px 10px;border-radius:8px;letter-spacing:.05em}
+.catin{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);flex:1;padding:8px 10px;border-radius:10px;border:2px solid var(--tint);background:var(--panel)}
 body.dragging{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-#svcList > .row.moved{background:var(--fill);transition:background .5s}
+
 /* ===== 1.8: barra do topo, seções numeradas, listas e telas novas ===== */
 header.top{display:flex;align-items:center;min-height:44px;padding:0;margin:0;border:0}
 header.top .sp{flex:1}
@@ -428,7 +441,7 @@ details.cost .two{gap:8px}details.cost label.f{margin-top:2px}details.cost .finl
 
 <div class="sech"><span class="sn">2</span><span class="stt">Serviços</span><span class="sx" id="svcSum"></span></div>
 <div class="sub dragtip">Segure um serviço e arraste para mudar a ordem.</div>
-<div class="card lcard"><div id="svcList"></div><div id="extraList"></div>
+<div class="card lcard"><div id="svcList" class="dgbox"></div><div id="extraList"></div>
 <div id="xBtns"><button class="btn" type="button" id="addItem">+ Adicionar item</button></div>
 <div id="tForm" hidden>
 <div class="fh">Serviço por tempo</div>
@@ -598,9 +611,10 @@ details.cost .two{gap:8px}details.cost label.f{margin-top:2px}details.cost .finl
 </section>
 
 <section id="tab-psv" class="ajs" hidden>
-<div class="sub" style="margin:2px 4px 10px">Toque num serviço para mudar nome, preço e desconto por quantidade. A ordem é a mesma do orçamento: lá você segura e arrasta para mudar.</div>
-<div class="glist" id="preSvc"></div>
+<div class="sub" style="margin:2px 4px 10px">Toque num serviço para editar. <b>Segure e arraste</b> para mudar a ordem ou levar para outro tópico. A mesma ordem aparece no orçamento.</div>
+<div class="glist dgbox" id="preSvc"></div>
 <button class="btn" type="button" id="addSvc">+ Adicionar serviço</button>
+<button class="btn tinted" type="button" id="addCat">+ Novo tópico</button>
 </section>
 
 <section id="tab-svced" class="ajs" hidden>
@@ -674,8 +688,16 @@ var DEFS={company:'P2 Elétrica | Técnico Eletricista',doc:'',addr:'Avenida F, 
 function seed(){return{v:3,obs:OBS,company:'',kmRate:1,materials:[],services:[['Troca de lâmpada',18],['Instalação de lâmpada',28],['Instalação de tomada simples',41],['Instalação de tomada dupla',48],['Instalação de tomada tripla',54],['Troca de disjuntor monopolar',90],['Troca de disjuntor bipolar',120],['Troca de disjuntor tripolar',160],['Montagem de infraestrutura',18,'metro'],['Sensor de presença',45],['Corte no gesso para instalar lâmpada',0],['Corte em parede de alvenaria',0]].map(function(a){return{id:uid(),name:a[0],price:a[1],unit:a[2]||'',promo:PROMO.test(a[0])}})}}
 function load(){try{var c=JSON.parse(localStorage.getItem('orc_cfg2'));if(c&&Array.isArray(c.services)&&Array.isArray(c.materials)){if(!c.v){c.v=2;if(!c.kmRate)c.kmRate=1}if(c.v<3){c.v=3;c.services.forEach(function(s){s.promo=PROMO.test(s.name)})}if(typeof c.obs!=='string')c.obs=OBS;return c}}catch(e){}return seed()}
 function save(){try{localStorage.setItem('orc_cfg2',JSON.stringify(cfg));return true}catch(e){return false}}
-function fill(c){Object.keys(DEFS).forEach(function(k){if(c[k]===undefined||c[k]===null||(k==='company'&&!c.company))c[k]=DEFS[k]});if((c.v||0)<4){if(c.obs===OLDOBS)c.obs=OBS;c.v=4}if(c.v<5){[['Lançamento de circuito para tomada',70,5],['Lançamento de circuito do ar-condicionado',90,10]].forEach(function(a){if(!c.services.some(function(x){return x.name===a[0]}))c.services.push({id:uid(),name:a[0],price:a[1],unit:'',promo:false,inc:a[2]})});c.v=5}if(c.v<6){[['Cabo flex 2,5mm²',4.2,'m'],['Cabo flex 10mm²',12.5,'m']].forEach(function(a){if(!c.materials.some(function(x){return x.name===a[0]}))c.materials.push({id:uid(),name:a[0],price:a[1],unit:a[2]})});c.v=6}return c}
+function fill(c){Object.keys(DEFS).forEach(function(k){if(c[k]===undefined||c[k]===null||(k==='company'&&!c.company))c[k]=DEFS[k]});if((c.v||0)<4){if(c.obs===OLDOBS)c.obs=OBS;c.v=4}if(c.v<5){[['Lançamento de circuito para tomada',70,5],['Lançamento de circuito do ar-condicionado',90,10]].forEach(function(a){if(!c.services.some(function(x){return x.name===a[0]}))c.services.push({id:uid(),name:a[0],price:a[1],unit:'',promo:false,inc:a[2]})});c.v=5}if(c.v<6){[['Cabo flex 2,5mm²',4.2,'m'],['Cabo flex 10mm²',12.5,'m']].forEach(function(a){if(!c.materials.some(function(x){return x.name===a[0]}))c.materials.push({id:uid(),name:a[0],price:a[1],unit:a[2]})});c.v=6}if(!Array.isArray(c.cats)){c.cats=CATS0.map(function(a){return{id:a[0],name:a[1]}});c.services.forEach(function(x){if(x.cat==null)x.cat=guessCat(x.name)})}c.services.forEach(function(x){if(typeof x.cat!=='string')x.cat=''});return c}
+/* Tópicos da tabela de serviços */
+var CATS0=[['c_ilu','Iluminação'],['c_tom','Tomadas'],['c_inf','Montagem de infraestrutura'],['c_dq','Disjuntores e quadros']];
+function guessCat(n){n=String(n||'');if(/disjuntor|quadro|\bDR\b|\bDPS\b|barramento|padr[ãa]o de entrada/i.test(n))return'c_dq';
+ if(/infraestrutura|eletroduto|eletrocalha|canaleta|condu[ií]te|lan[çc]amento|circuito|corte |alvenaria|passagem de (cabo|fio)/i.test(n))return'c_inf';
+ if(/l[âa]mpada|lumin|ilumina|sensor|spot|refletor|plafon|\bled\b|arandela|pendente|lustre/i.test(n))return'c_ilu';
+ if(/tomada|interruptor/i.test(n))return'c_tom';return''}
 var cfg=fill(load());
+// Grava logo na primeira abertura, para os serviços manterem a mesma identificação
+try{if(!localStorage.getItem('orc_cfg2'))save()}catch(e){}
 var BAIRROS='Acácias|Alcides Rabelo|Alice Maia|Alterosas|Alto da Boa Vista|Alto Floresta|Alto São João|Amazonas|Antônio Pimenta|Área Rural de Montes Claros|Augusta Mota|Barcelona Park|Bela Paisagem|Bela Vista|Belvedere|Camilo Prates|Cândida Câmara|Canelas|Carmelo|Centro|Chácara Ceres|Chácara Recanto dos Araçás|Chácaras Paineiras|Chácaras Paraíso|Cidade Industrial|Cidade Nova|Cidade Santa Maria|Cintra|Clarindo Lopes|Colorado|Condomínio Pai João|Conjunto Chiquinho Guimarães|Conjunto Ciro dos Anjos|Conjunto Clarice Alves Vieira|Conjunto Cristo Rei|Conjunto Havaí|Conjunto Joaquim Costa|Conjunto Olga Benário|Conjunto Residencial JK|Delfino Magalhães|Distrito Industrial|Dona Gregória|Dos Mangues|Duque de Caxias|Edgar Pereira|Eldorado|Esplanada|Francisco Peres I|Funcionários|Guarujá|Ibituruna|Inconfidentes|Independência|Interlagos|Ipiranga|Jaraguá|Jardim Alegre|Jardim Alvorada|Jardim Brasil|Jardim Itália|Jardim Liberdade|Jardim Olímpico|Jardim Palmeiras|Jardim Panorama|Jardim Parque Morada do Sol|Jardim Planalto|Jardim Primavera|Jardim São Geraldo|Jardim São Luiz|João Alves|João Botelho|João Gordo|José Carlos Vale de Lima|José Correia Machado|Juscelino Kubitschek|Loteamento Jardim Niemeyer|Loteamento Novo Jaraguá|Loteamento Recanto das Águas|Loteamento Reserva Real|Lourdes|Major Prates|Maracanã|Melo|Monte Alegre|Monte Carmelo|Morada da Serra|Morada do Parque|Morada do Sol|Morada do Sol II|Morrinhos|Nossa Senhora Aparecida|Nossa Senhora das Graças|Nossa Senhora de Fátima|Nova América|Nova Morada|Nova Suíça|Novo Delfino|Panorama II|Parque Pampulha|Planalto|Raul Lourenço|Regina Peres|Renascença|Residencial Minas Gerais|Residencial Monte Sião|Residencial Sul Ipês|Residencial Vitória|Roxo Verde|Sagrada Família|Santa Cecília|Santa Eugênia|Santa Laura|Santa Lúcia|Santa Rafaela|Santa Rita I|Santa Rita II|Santo Amaro|Santo Antônio|Santo Expedito|Santo Inácio|Santo Inácio II|Santos Dumont|Santos Reis|São Bento|São Geraldo|São Geraldo II|São José|São Judas Tadeu|São Lucas|São Mateus|Sapucaia|Tancredo Neves|Todos os Santos|Universitário|Vargem Grande II|Veneza Parque|Vera Cruz|Vila Anália|Vila Antônio Narciso|Vila Atlântida|Vila Áurea|Vila Brasília|Vila Campos|Vila Castelo Branco|Vila Exposição|Vila Fenix|Vila Greice|Vila Guilhermina|Vila Ipiranga|Vila Itatiaia|Vila Luiza|Vila Maria Cândida|Vila Mauricéia|Vila Oliveira|Vila Real|Vila Regina|Vila Santa Cruz|Vila Santa Mônica|Vila Senhor do Bonfim|Vila Sion|Vila Sumaré|Vila Telma|Vila Tiradentes|Vila Toncheff|Vila Tupã|Village do Lago I|Village do Lago II'.split('|');
 var b={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',acr:'',discP:0,acrP:0,name:'',phone:'',addr:'',bairro:'',doc:'',no:''};
 // Tela aberta agora e telas que fazem parte de Ajustes
@@ -685,10 +707,16 @@ function fm(x){return String(x).replace('.',',')}
 function exRate(s){return s.xr>0?s.xr:s.price/s.inc}
 function circInfo(s){var m=b.m[s.id]>0?b.m[s.id]:s.inc,ex=Math.max(0,m-s.inc);return ex>0?fm(m)+' m: '+fm(ex)+' m a mais × '+money(exRate(s))+' = '+money(ex*exRate(s))+' → '+money(s.price+ex*exRate(s))+' por circuito':'Até '+fm(s.inc)+' m, sem acréscimo (metro extra: '+money(exRate(s))+')'}
 function mrow(s,q){if(!(s.inc>0)||!q)return'';return'<div class="mt" style="grid-column:1/-1"><label class="f" for="m_'+s.id+'" style="margin:0 0 4px">Metragem do circuito (m)</label><input type="text" id="m_'+s.id+'" data-mi="'+s.id+'" inputmode="decimal" placeholder="'+fm(s.inc)+'" value="'+(b.m[s.id]?fm(b.m[s.id]):'')+'"><div class="sub minfo">'+circInfo(s)+'</div></div>'}
+/* Agrupa os serviços pelos tópicos, na ordem dos tópicos */
+function groups(P,all){var out=P.cats.map(function(c){return{id:c.id,name:c.name,it:[]}}),ix={};out.forEach(function(g,i){ix[g.id]=i});
+ var oth={id:'',name:'Outros',it:[]};P.services.forEach(function(x){var i=ix[x.cat];if(i==null)oth.it.push(x);else out[i].it.push(x)});
+ if(oth.it.length||!out.length)out.push(oth);return all?out:out.filter(function(g){return g.it.length})}
+function catHead(g,menu){return'<div class="cath dgi" data-cat="'+esc(g.id)+'"><span class="ctn">'+esc(g.name||'Sem nome')+'</span>'+(menu&&g.id?'<button type="button" class="catm" data-catm="'+esc(g.id)+'" aria-label="Opções do tópico '+esc(g.name)+'">•••</button>':'')+'</div>'}
 function renderSvc(){
- $('#svcList').innerHTML=cfg.services.length?cfg.services.map(function(s){var q=b.qty[s.id]||0;
-  return '<div class="row'+(q?' on':'')+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' / '+esc(s.unit):'')+(s.inc?'<span class="pb">até '+fm(s.inc)+' m</span>':'')+(s.promo?'<span class="pb'+(q>pN(s)?' on':'')+'">'+fm(pP(s))+'% acima de '+fm(pN(s))+'</span>':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}).join(''):'<p class="muted">Nenhum serviço cadastrado. Toque na engrenagem no alto e abra Serviços e preços.</p>';
+ $('#svcList').innerHTML=cfg.services.length?groups(cfg).map(function(g){return catHead(g)+g.it.map(svcRowHtml).join('')}).join(''):'<p class="muted">Nenhum serviço cadastrado. Toque na engrenagem no alto e abra Serviços e preços.</p>';
 }
+function svcRowHtml(s){var q=b.qty[s.id]||0;
+  return '<div class="dgi row'+(q?' on':'')+'" data-sid="'+esc(s.id)+'"><div><div class="nm">'+esc(s.name||'Sem nome')+'</div><div class="sub">'+money(s.price)+(s.unit?' / '+esc(s.unit):'')+(s.inc?'<span class="pb">até '+fm(s.inc)+' m</span>':'')+(s.promo?'<span class="pb'+(q>pN(s)?' on':'')+'">'+fm(pP(s))+'% acima de '+fm(pN(s))+'</span>':'')+'</div></div><div class="step"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="Diminuir '+esc(s.name)+'">−</button><input type="text" class="q" inputmode="decimal" data-qi="'+s.id+'" aria-label="Quantidade de '+esc(s.name)+'" value="'+String(q).replace('.',',')+'"><button type="button" data-id="'+s.id+'" data-d="1" aria-label="Aumentar '+esc(s.name)+'">+</button></div>'+mrow(s,q)+'</div>'}
 function matAmt(m){var q=num(m.qty),p=num(m.price);return q&&p?fm(q)+' '+(m.unit==='m'?'m':'un')+' × '+money(p)+' = '+money(q*p):''}
 function matSavable(m){var n=m.name.trim().toLowerCase(),p=num(m.price);if(!n||!p)return false;var ex=cfg.materials.filter(function(x){return x.name.toLowerCase()===n})[0];return!ex||ex.price!==p||(ex.unit==='m'?'m':'un')!==(m.unit==='m'?'m':'un')}
 function msvHtml(i,m){return matSavable(m)?'<button type="button" class="link" data-save="'+i+'">Salvar na lista de materiais</button>':''}
@@ -698,10 +726,12 @@ function renderMats(){
 function renderCat(){$('#matcat').innerHTML=cfg.materials.filter(function(m){return m.name}).map(function(m){return '<option value="'+esc(m.name)+'">'}).join('')}
 function prow(s,k){var u=s.unit==='m'?'m':'un';return '<div class="prow" data-k="'+k+'" data-id="'+esc(s.id)+'"><input type="text" data-f="name" aria-label="Nome do material" placeholder="Nome do material" value="'+esc(s.name)+'"><div class="mrow3"><input type="text" data-f="price" inputmode="decimal" aria-label="Preço em reais" placeholder="Preço R$" value="'+esc(dec(s.price))+'"><select data-f="unit" aria-label="Cobrado por"><option value="un"'+(u==='un'?' selected':'')+'>por unidade</option><option value="m"'+(u==='m'?' selected':'')+'>por metro</option></select><button type="button" class="x" data-rm aria-label="Remover material">×</button></div></div>'}
 function svInfo(s){return money(+s.price||0)+(s.unit?' / '+esc(s.unit):'')+(s.inc?'<span class="pb">até '+fm(s.inc)+' m</span>':'')+(s.promo?'<span class="pb">'+fm(pP(s))+'% acima de '+fm(pN(s))+'</span>':'')}
-function psvRow(s){return'<button class="grow" type="button" data-ed="'+esc(s.id)+'"><span class="gt two-l"><span class="g1">'+esc(s.name||'Sem nome')+'</span><span class="g2">'+svInfo(s)+'</span></span><span class="chev">›</span></button>'}
+function psvRow(s){return'<button class="grow dgi" type="button" data-sid="'+esc(s.id)+'" data-ed="'+esc(s.id)+'"><span class="gt two-l"><span class="g1">'+esc(s.name||'Sem nome')+'</span><span class="g2">'+svInfo(s)+'</span></span><span class="chev">›</span></button>'}
 function renderPre(){var P=pd||cfg;
  $('#company').value=P.company;$('#kmRate').value=dec(P.kmRate);$('#obs').value=P.obs;document.querySelectorAll('[data-cfg]').forEach(function(el){var v=P[el.dataset.cfg];el.value=v==null?'':el.dataset.n?dec(v):v});
- $('#preSvc').innerHTML=P.services.length?P.services.map(psvRow).join(''):'<div class="empty">Nenhum serviço cadastrado.</div>';
+ $('#preSvc').innerHTML=groups(P,1).map(function(g){return catHead(g,1)+(g.id===catEditId?'':'')+(g.it.length?g.it.map(psvRow).join(''):'<div class="cate dgi">Nenhum serviço. Segure um serviço e arraste para cá.</div>')}).join('');
+ var its=dgItems($('#preSvc'));its.forEach(function(el,k){var nx=its[k+1];el.classList.toggle('lt',!el.classList.contains('cath')&&(!nx||nx.classList.contains('cath')))});
+ if(catEditId){var h=document.querySelector('#preSvc .cath[data-cat="'+catEditId+'"]');if(h){var c=catById(catEditId);h.querySelector('.ctn').outerHTML='<input type="text" class="catin" maxlength="60" aria-label="Nome do tópico" value="'+esc(c?c.name:'')+'">';var inp=h.querySelector('.catin');inp.focus();inp.select()}}
  $('#preMat').innerHTML=P.materials.length?P.materials.map(function(s){return prow(s,'m')}).join(''):'<p class="muted">Nenhum material cadastrado.</p>';
  $('#preClaude').hidden=!IN_CLAUDE;renderPreBar();
  renderLogo();renderAjMenu();if(cur==='svced')renderSvEd();
@@ -717,7 +747,8 @@ function renderSvEd(){var s=edSvc();if(!s){$('#svEd').innerHTML='<div class="emp
  var circ=s.inc>0;
  $('#svEd').innerHTML='<div class="card fcard"><div class="fld"><label class="f" for="ed_name">Nome do serviço (o cliente vê)</label><input type="text" id="ed_name" data-e="name" value="'+esc(s.name)+'" placeholder="Ex.: Instalação de tomada simples"></div>'+
   '<div class="two"><div class="fld"><label class="f" for="ed_price">Preço (R$)</label><input type="text" id="ed_price" data-e="price" inputmode="decimal" placeholder="0,00" value="'+esc(dec(s.price))+'"></div>'+
-  '<div class="fld"><label class="f" for="ed_unit">Cobrado por</label><select id="ed_unit" data-e="unit"><option value=""'+(s.unit==='metro'?'':' selected')+'>unidade</option><option value="metro"'+(s.unit==='metro'?' selected':'')+'>metro</option></select></div></div></div>'+
+  '<div class="fld"><label class="f" for="ed_unit">Cobrado por</label><select id="ed_unit" data-e="unit"><option value=""'+(s.unit==='metro'?'':' selected')+'>unidade</option><option value="metro"'+(s.unit==='metro'?' selected':'')+'>metro</option></select></div></div>'+
+  '<div class="fld"><label class="f" for="ed_cat">Tópico</label><select id="ed_cat" data-e="cat">'+(pd||cfg).cats.map(function(c){return'<option value="'+esc(c.id)+'"'+(c.id===s.cat?' selected':'')+'>'+esc(c.name||'Sem nome')+'</option>'}).join('')+'<option value=""'+(catById(s.cat)?'':' selected')+'>Outros</option></select></div></div>'+
   '<div class="card fcard"><label class="sw"><span>Desconto por quantidade</span><input type="checkbox" data-e="promo"'+(s.promo?' checked':'')+'></label>'+
   '<div id="edPromo"'+(s.promo?'':' hidden')+'><div class="two"><div class="fld"><label class="f" for="ed_pp">Desconto (%)</label><input type="text" id="ed_pp" data-e="pp" inputmode="decimal" value="'+esc(dec(pP(s)))+'"></div>'+
   '<div class="fld"><label class="f" for="ed_pn">Acima de (quantidade)</label><input type="text" id="ed_pn" data-e="pn" inputmode="decimal" value="'+esc(dec(pN(s))||'0')+'"></div></div>'+
@@ -730,6 +761,7 @@ function renderSvEd(){var s=edSvc();if(!s){$('#svEd').innerHTML='<div class="emp
  edPromoTx(s)}
 function edPromoTx(s){var el=$('#edPromoTx');if(el)el.textContent='A partir de '+fm(pN(s)+1)+' unidades o cliente paga '+fm(pP(s))+'% a menos neste serviço.'}
 function edInput(e){var t=e.target,f=t.dataset.e;if(!f)return;var tog=t.type==='checkbox'||t.tagName==='SELECT';if(tog!==(e.type==='change'))return;
+ if(f==='cat'){orgCat(edId,t.value);return}
  pdStart();var it=pd.services.filter(function(x){return x.id===edId})[0];if(!it)return;
  if(f==='name')it.name=t.value;else if(f==='price')it.price=num(t.value);else if(f==='unit')it.unit=t.value;
  else if(f==='promo'){it.promo=t.checked;$('#edPromo').hidden=!t.checked}
@@ -740,8 +772,8 @@ function edInput(e){var t=e.target,f=t.dataset.e;if(!f)return;var tog=t.type==='
 $('#svEd').addEventListener('input',edInput);$('#svEd').addEventListener('change',edInput);
 $('#svEd').addEventListener('click',function(e){if(!e.target.closest('[data-edrm]'))return;var s=edSvc();if(!s)return;
  actSheet('Apagar “'+(s.name||'Sem nome')+'” da tabela de preços?',[{t:'Apagar serviço',d:1,fn:function(){pdStart();pd.services=pd.services.filter(function(x){return x.id!==edId});pdTouch();showTab('psv')}}])});
-$('#preSvc').addEventListener('click',function(e){var r=e.target.closest('[data-ed]');if(!r)return;edId=r.dataset.ed;showTab('svced')});
-$('#addSvc').addEventListener('click',function(){pdStart();var ns={id:uid(),name:'',price:0,unit:'',promo:false};pd.services.push(ns);pdTouch();edId=ns.id;showTab('svced');$('#ed_name').focus()});
+$('#preSvc').addEventListener('click',function(e){var cm=e.target.closest('[data-catm]');if(cm){catMenu(cm.dataset.catm);return}if(Date.now()-dgJust<400)return;var r=e.target.closest('[data-ed]');if(!r)return;edId=r.dataset.ed;showTab('svced')});
+$('#addSvc').addEventListener('click',function(){pdStart();var ns={id:uid(),name:'',price:0,unit:'',promo:false,cat:(pd.cats[0]||{}).id||''};pd.services.push(ns);pdTouch();edId=ns.id;showTab('svced');$('#ed_name').focus()});
 $('#addPreMat').addEventListener('click',function(){pdStart();pd.materials.push({id:uid(),name:'',price:0,unit:'un'});pdTouch();renderPre();var r=document.querySelectorAll('#preMat .prow');r[r.length-1].querySelector('input').focus()});
 $('#preMat').addEventListener('click',function(e){var bt=e.target.closest('[data-rm]');if(!bt)return;var row=bt.closest('.prow'),id=row.dataset.id;pdStart();pd.materials=pd.materials.filter(function(x){return x.id!==id});pdTouch();renderPre()});
 
@@ -794,39 +826,63 @@ function cleanB(d){var o={qty:{},m:{},extra:[],mats:[],km:'',round:true,disc:'',
 var IDLE_MS=30*60*1000;
 function loadDraft(){try{localStorage.setItem('orc_draft_t_prev',localStorage.getItem('orc_draft_t')||'');b=cleanB(JSON.parse(localStorage.getItem('orc_draft')))}catch(e){}}
 
-/* ---------- Segurar e arrastar para mudar a ordem dos serviços ---------- */
-var dg=null;
-function dgSync(){if(!pd)return;var pos={};cfg.services.forEach(function(x,k){pos[x.id]=k});pd.services.sort(function(a,c){return(pos[a.id]==null?1e9:pos[a.id])-(pos[c.id]==null?1e9:pos[c.id])});pdKeep()}
-function dgRows(){return Array.prototype.slice.call(document.querySelectorAll('#svcList > .row'))}
+/* ---------- Segurar e arrastar: ordem dos serviços e tópico de cada um ---------- */
+var dg=null,dgJust=0;
+function catById(id){return(pd||cfg).cats.filter(function(c){return c.id===id})[0]}
+// Aplica a nova ordem/tópico direto (vale na hora, sem precisar "Salvar alterações")
+function orgApply(list){var pos={},ct={};list.forEach(function(x,k){pos[x.id]=k;ct[x.id]=x.cat});
+ function fix(a){a.forEach(function(x){if(x.id in ct)x.cat=ct[x.id]});a.sort(function(p,q){return(pos[p.id]==null?1e9:pos[p.id])-(pos[q.id]==null?1e9:pos[q.id])})}
+ fix(cfg.services);save();if(pd){fix(pd.services);pdKeep()}}
+function orgCat(id,cat){[cfg].concat(pd?[pd]:[]).forEach(function(P){P.services.forEach(function(x){if(x.id===id)x.cat=cat})});save();if(pd)pdKeep();renderSvc()}
+function orgCats(fn){fn(cfg.cats);save();if(pd){fn(pd.cats);pdKeep()}renderSvc();renderPre()}
+function dgItems(box){return Array.prototype.slice.call(box.children).filter(function(el){return el.classList.contains('dgi')})}
+function dgMin(){return dg.rows[0]&&dg.rows[0].classList.contains('cath')?1:0}
 function dgMove(){if(!dg||!dg.on)return;var y=dg.y+window.scrollY,dy=y-dg.y0;dg.el.style.transform='translateY('+dy+'px) scale(1.02)';
  var c=dg.r[dg.from].top+dg.r[dg.from].h/2+dy,to=dg.from,i;
  for(i=0;i<dg.from;i++)if(c<dg.r[i].top+dg.r[i].h/2){to=i;break}
  if(to===dg.from)for(i=dg.r.length-1;i>dg.from;i--)if(c>dg.r[i].top+dg.r[i].h/2){to=i;break}
- dg.to=to;dg.rows.forEach(function(r,k){if(k===dg.from)return;var t=0;if(dg.from<to&&k>dg.from&&k<=to)t=-dg.r[dg.from].h;else if(to<dg.from&&k>=to&&k<dg.from)t=dg.r[dg.from].h;r.style.transform=t?'translateY('+t+'px)':''})}
-function dgTick(){if(!dg||!dg.on)return;var v=0,top=90,qb=$('#qbar'),bot=(qb&&!qb.hidden?qb.getBoundingClientRect().top:window.innerHeight-60)-60;if(dg.y<top)v=-Math.min(14,(top-dg.y)/4+2);else if(dg.y>bot)v=Math.min(14,(dg.y-bot)/4+2);if(v){window.scrollBy(0,v);dgMove()}dg.raf=requestAnimationFrame(dgTick)}
-function dgStart(){var rows=dgRows();dg.rows=rows;dg.from=rows.indexOf(dg.row);if(dg.from<0){dg=null;return}dg.to=dg.from;
+ to=Math.max(dgMin(),to);dg.to=to;var hh=dg.r[dg.from].h;
+ dg.rows.forEach(function(r,k){if(k===dg.from)return;var t=0;if(dg.from<to&&k>dg.from&&k<=to)t=-hh;else if(to<dg.from&&k>=to&&k<dg.from)t=hh;r.style.transform=t?'translateY('+t+'px)':''})}
+function dgBottom(){var m=window.innerHeight;['#qbar','#preBar','#bnav'].forEach(function(q){var el=$(q);if(el&&!el.hidden&&el.offsetParent!==null){var t=el.getBoundingClientRect().top;if(t>0&&t<m)m=t}});return m-50}
+function dgTick(){if(!dg||!dg.on)return;var v=0,top=90,bot=dgBottom();if(dg.y<top)v=-Math.min(14,(top-dg.y)/4+2);else if(dg.y>bot)v=Math.min(14,(dg.y-bot)/4+2);if(v){window.scrollBy(0,v);dgMove()}dg.raf=requestAnimationFrame(dgTick)}
+function dgStart(){var rows=dgItems(dg.box);dg.rows=rows;dg.from=rows.indexOf(dg.row);if(dg.from<0){dg=null;return}dg.to=dg.from;
  dg.r=rows.map(function(r){var b2=r.getBoundingClientRect();return{top:b2.top+window.scrollY,h:b2.height}});dg.y0=dg.y+window.scrollY;
  dg.on=true;dg.el=dg.row;document.body.classList.add('dragging');dg.el.classList.add('lift');rows.forEach(function(r){if(r!==dg.el)r.classList.add('shift')});
  if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}dgMove();dg.raf=requestAnimationFrame(dgTick)}
-function dgEnd(){if(!dg)return;var d=dg;dg=null;clearTimeout(d.t);if(!d.on)return;cancelAnimationFrame(d.raf);document.body.classList.remove('dragging');
+function dgEnd(){if(!dg)return;var d=dg;dg=null;clearTimeout(d.t);if(!d.on)return;cancelAnimationFrame(d.raf);document.body.classList.remove('dragging');dgJust=Date.now();
  d.rows.forEach(function(r){r.style.transform='';r.classList.remove('shift','lift')});
- if(d.to!==d.from){var L=cfg.services,it=L.splice(d.from,1)[0];L.splice(d.to,0,it);save();dgSync()}
- renderSvc();var nr=dgRows()[d.to];if(nr&&d.to!==d.from){nr.classList.add('moved');setTimeout(function(){nr.classList.remove('moved')},500)}}
-function dgDown(t,x,y,mouse){
- if(dg||t.closest('button,input,select,textarea,.mt'))return;var row=t.closest('#svcList > .row');if(!row)return;
- dg={row:row,x:x,y:y,on:false};dg.t=setTimeout(function(){if(dg&&!dg.on)dgStart()},mouse?200:380)}
+ var id=d.row.dataset.sid,moved=d.to!==d.from;
+ if(moved){var seq=d.rows.slice();seq.splice(d.from,1);seq.splice(d.to,0,d.row);var cat='',list=[];
+  seq.forEach(function(el){if(el.classList.contains('cath'))cat=el.dataset.cat;else if(el.dataset.sid)list.push({id:el.dataset.sid,cat:cat})});orgApply(list)}
+ renderSvc();if(d.box.id==='preSvc')renderPre();
+ if(moved){var nr=d.box.querySelector('[data-sid="'+id+'"]');if(nr){nr.classList.add('moved');setTimeout(function(){nr.classList.remove('moved')},600)}}}
+function dgDown(box,t,x,y,mouse){
+ if(dg||t.closest('input,select,textarea,.mt,.step,.catm'))return;var row=t.closest('.dgi[data-sid]');if(!row||row.parentNode!==box)return;
+ dg={box:box,row:row,x:x,y:y,on:false};dg.t=setTimeout(function(){if(dg&&!dg.on)dgStart()},mouse?200:380)}
 function dgOver(x,y){if(!dg)return false;if(!dg.on){if(Math.abs(x-dg.x)>8||Math.abs(y-dg.y)>8){clearTimeout(dg.t);dg=null}return false}dg.y=y;dgMove();return true}
 function dgStop(){if(!dg)return;if(dg.on)dgEnd();else{clearTimeout(dg.t);dg=null}}
-// Toque (iPhone): eventos de toque, para poder segurar a tela enquanto arrasta
-$('#svcList').addEventListener('touchstart',function(e){if(e.touches.length!==1){dgStop();return}var p2=e.touches[0];dgDown(e.target,p2.clientX,p2.clientY,false)},{passive:true});
+['#svcList','#preSvc'].forEach(function(q){var box=$(q);
+ // Toque (iPhone): eventos de toque, para poder segurar a tela enquanto arrasta
+ box.addEventListener('touchstart',function(e){if(e.touches.length!==1){dgStop();return}var p2=e.touches[0];dgDown(box,e.target,p2.clientX,p2.clientY,false)},{passive:true});
+ // Mouse (computador)
+ box.addEventListener('mousedown',function(e){if(e.button===0)dgDown(box,e.target,e.clientX,e.clientY,true)});
+ box.addEventListener('contextmenu',function(e){if(e.target.closest('.dgi'))e.preventDefault()})});
 document.addEventListener('touchmove',function(e){if(!dg)return;var p2=e.touches[0];if(dgOver(p2.clientX,p2.clientY))e.preventDefault()},{passive:false});
 document.addEventListener('touchend',dgStop);document.addEventListener('touchcancel',dgStop);
-// Mouse (computador)
-$('#svcList').addEventListener('mousedown',function(e){if(e.button===0)dgDown(e.target,e.clientX,e.clientY,true)});
 document.addEventListener('mousemove',function(e){if(dg&&dgOver(e.clientX,e.clientY))e.preventDefault()});
 document.addEventListener('mouseup',dgStop);
-$('#svcList').addEventListener('contextmenu',function(e){if(e.target.closest('.row'))e.preventDefault()});
-$('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
+// Tópicos: renomear, mudar de posição, apagar, criar
+var catEditId=null;
+function catRename(id,name){name=String(name||'').trim();catEditId=null;orgCats(function(L){L.forEach(function(c){if(c.id===id&&name)c.name=name})})}
+$('#preSvc').addEventListener('keydown',function(e){if(e.target.classList.contains('catin')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#preSvc').addEventListener('focusout',function(e){if(e.target.classList.contains('catin')&&catEditId)catRename(catEditId,e.target.value)});
+$('#addCat').addEventListener('click',function(){var id='c_'+uid();orgCats(function(L){L.push({id:id,name:'Novo tópico'})});catEditId=id;renderPre();var h=document.querySelector('#preSvc .cath[data-cat="'+id+'"]');if(h)h.scrollIntoView({block:'center'})});
+function catMenu(id){var L=cfg.cats,k=-1;L.forEach(function(c,i){if(c.id===id)k=i});if(k<0)return;var c=L[k],o=[{t:'Renomear',fn:function(){catEditId=id;renderPre()}}];
+ if(k>0)o.push({t:'Subir tópico',fn:function(){orgCats(function(A){var i=A.map(function(x){return x.id}).indexOf(id);if(i>0)A.splice(i-1,0,A.splice(i,1)[0])})}});
+ if(k<L.length-1)o.push({t:'Descer tópico',fn:function(){orgCats(function(A){var i=A.map(function(x){return x.id}).indexOf(id);if(i>-1&&i<A.length-1)A.splice(i+1,0,A.splice(i,1)[0])})}});
+ o.push({t:'Apagar tópico',d:1,fn:function(){orgCats(function(A){var i=A.map(function(x){return x.id}).indexOf(id);if(i>-1)A.splice(i,1)});[cfg].concat(pd?[pd]:[]).forEach(function(P){P.services.forEach(function(x){if(x.cat===id)x.cat=''})});save();if(pd)pdKeep();renderSvc();renderPre()}});
+ actSheet('Tópico “'+(c.name||'Sem nome')+'”. Ao apagar, os serviços dele vão para “Outros” (nada é apagado).',o)}
+$('#svcList').addEventListener('click',function(e){var bt=e.target.closest('button[data-d]');if(!bt)return;var id=bt.dataset.id;b.qty[id]=Math.max(0,Math.round(((b.qty[id]||0)+Number(bt.dataset.d))*100)/100);renderSvc();sum()});
 $('#svcList').addEventListener('input',function(e){var mi=e.target.dataset.mi;if(mi){b.m[mi]=num(e.target.value);var sv=cfg.services.filter(function(x){return x.id===mi})[0],inf=e.target.closest('.mt').querySelector('.minfo');if(sv&&inf)inf.textContent=circInfo(sv);sum();return}var id=e.target.dataset.qi;if(!id)return;b.qty[id]=num(e.target.value);
  var row=e.target.closest('.row'),q=b.qty[id];row.classList.toggle('on',q>0);
  // Mostra ou esconde o campo de metragem sem redesenhar a lista (o cursor continua no campo)
@@ -850,7 +906,7 @@ document.querySelectorAll('.pct').forEach(function(el){el.addEventListener('clic
 ['disc','acr'].forEach(function(k){$('#'+k).addEventListener('input',function(){if(num(b[k])>0&&b[k+'P']){b[k+'P']=0;sum()}})});
 
 /* ---------- Preços: as alterações ficam pendentes até tocar em "Salvar alterações" ---------- */
-var PRE_KEYS=['company','doc','addr','phone','waself','email','insta','validity','kmRate','obs','services','materials','hourRate','minVisit','addHard','addUrg'];
+var PRE_KEYS=['cats','company','doc','addr','phone','waself','email','insta','validity','kmRate','obs','services','materials','hourRate','minVisit','addHard','addUrg'];
 var pd=null,pdDirty=false;
 function pdFrom(c){var o={};PRE_KEYS.forEach(function(k){o[k]=c[k]});return JSON.parse(JSON.stringify(o))}
 function pdStart(){if(!pd)pd=pdFrom(cfg)}
@@ -1428,7 +1484,8 @@ function sid(v){return str(v).replace(/[^\w-]/g,'')||uid()}
 function objs(a){return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'}):[]}
 function cleanCfg(c){
  // Confere cada campo antes de gravar, para um arquivo alterado não quebrar o app
- c.services=objs(c.services).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,pp:s.pp>0?+s.pp:10,pn:+s.pn>=0?+s.pn:5,inc:+s.inc||0,xr:+s.xr||0}});
+ c.services=objs(c.services).map(function(s){var o={id:sid(s.id),name:str(s.name),price:+s.price||0,unit:str(s.unit),promo:!!s.promo,pp:s.pp>0?+s.pp:10,pn:+s.pn>=0?+s.pn:5,inc:+s.inc||0,xr:+s.xr||0};if(s.cat!=null)o.cat=str(s.cat).replace(/[^\w-]/g,'');return o});
+ if(Array.isArray(c.cats))c.cats=objs(c.cats).map(function(x){return{id:sid(x.id),name:str(x.name).slice(0,60)}});else delete c.cats;
  c.materials=objs(c.materials).map(function(s){return{id:sid(s.id),name:str(s.name),price:+s.price||0,unit:s.unit==='m'?'m':'un'}});
  ['company','doc','addr','phone','waself','email','insta','obs'].forEach(function(k){if(c[k]!=null)c[k]=str(c[k])});
  c.kmRate=+c.kmRate||0;['hourRate','minVisit','addHard','addUrg'].forEach(function(k){if(c[k]!=null)c[k]=Math.max(0,+c[k]||0)});c.validity=+c.validity||10;c.nextNo=+c.nextNo||1;c.v=+c.v||6;c.logoR=+c.logoR||1;
@@ -1581,7 +1638,7 @@ renderSvc();renderExtra();renderMats();renderCat();renderCl();sum();bkCheck();re
 showTab('home');
 
 /* ---------- Aplicativo: funcionamento offline e atualizações ---------- */
-var APP_VER='1.8.0',swReg=null;
+var APP_VER='1.8.1',swReg=null;
 var STANDALONE=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 function renderApp(){
  $('#appInfo').textContent='Versão '+APP_VER+' · '+(navigator.onLine?'Com internet':'Sem internet (tudo funciona normalmente)')+(STANDALONE?' · Instalado na Tela de Início':'');
